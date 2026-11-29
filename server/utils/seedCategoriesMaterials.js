@@ -28,13 +28,15 @@ const insertMat = db.prepare(`
     VALUES (?)
 `)
 
-for(const [gender, names] of Object.entries(categories)){
-    for(const name of names)
+for (const [gender, names] of Object.entries(categories)) {
+    for (const name of names)
         insertCat.run(name, gender)
 }
 
-materials.forEach(mat=>{
+materials.forEach(mat => {
     insertMat.run(mat)
 })
 
-console.log('Categories and materials seeded successfully!')
+db.exec(`INSERT INTO gold_rates DEFAULT VALUES`)
+
+console.log('Categories, gold rates and materials seeded successfully!')

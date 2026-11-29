@@ -1,6 +1,6 @@
 
 
-export default function InventoryCard({ item, isProduct, handleDelete, handleFeature, inFeature= false}) {
+export default function InventoryCard({ item, isProduct, handleDelete, handleFeature, inFeature = false }) {
 
 
     return (
@@ -40,12 +40,11 @@ export default function InventoryCard({ item, isProduct, handleDelete, handleFea
                     </div>
 
                     <button className="product-action featured"
-                        onClick={() => handleFeature(item.id, item.isFeatured, isProduct)}
+                        onClick={() => handleFeature(item, isProduct)}
                     >
                         {item.isFeatured ? 'Unmark Featured' : 'Mark Featured'}
                     </button>
-                    {!inFeature && <button className="product-action delete" onClick={() => handleDelete(item.id, isProduct)}>Delete</button>}
-
+                    {!inFeature && <button className="product-action delete" onClick={() => handleDelete(item, isProduct)}>Delete</button>}
 
                 </div>
                 <p className='time'>{item.time}</p>

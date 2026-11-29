@@ -1,10 +1,7 @@
-import ProductGallery from '../../../shared/ProductGallery.jsx'
-import BarInfo from '../componants/BarInfo.jsx';
+import BarDetails from '../../../shared/BarDetails.jsx'
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import Loader from '../componants/Loader.jsx';
 import { apiFetch } from '../api.js';
-import BreadCrumbs from '../../../shared/BreadCrumbs.jsx';
 
 export default function BarDetail() {
 
@@ -16,7 +13,7 @@ export default function BarDetail() {
 
         async function getBar() {
             try {
-                
+
                 const response = await apiFetch(`/client/bar/${id}`)
 
                 if (!response.ok) {
@@ -60,28 +57,11 @@ export default function BarDetail() {
     ]
 
     return (
-        <section className="product-details">
+        <BarDetails
+            loading={loading}
+            breadCrumbs={breadCrumbs}
+            bar={bar}
+        />
 
-            <BreadCrumbs
-                breadCrumbs={breadCrumbs}
-            />
-
-            <div className="product-layout">
-
-                {loading ? <Loader /> :
-                    <>
-                        <ProductGallery
-                            images={[{image_url: bar.image_url}]}
-                        />
-
-                        <BarInfo
-                            bar={bar}
-                        />
-                    </>
-                }
-
-            </div>
-
-        </section>
     );
 }

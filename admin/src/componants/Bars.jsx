@@ -4,6 +4,7 @@ import ImageUpload from "./ImageUpload"
 import Actions from "./Actions"
 import Loader from "./Loader"
 import { apiFetch } from "../api"
+import PreviewBar from "./PreviewBar"
 export default function () {
 
     const [selectedMetal, setSelectedMetal] = useState('gold')
@@ -85,6 +86,7 @@ export default function () {
         } finally {
             setLoading(false)
         }
+        handleCancel()
 
     }
     return (
@@ -214,7 +216,7 @@ export default function () {
                             </select>
 
                         </div>
-                        
+
                     </section>
 
                     <ImageUpload
@@ -232,64 +234,14 @@ export default function () {
                     />
 
                     {showPreview &&
-
-                        <div className="modal">
-
-                            <button className="x">×</button>
-
-                            <div className="tag">{selectedMetal} BAR</div>
-
-                            <div className="model-img">
-
-                                <img src={previewImages[0]} alt='bar Image' className='open-img cover preview' />
-
-                            </div>
-
-                            <div className="model-body bar-model">
-
-                                <h2 className="bar-name">{form.weight} {form.weight_unit} {form.brand != '' ? form.brand : ''} {selectedMetal} bar </h2>
-                                <h3 className="price" >Code: {form.code} -/Rs</h3>
-                                <h2>Bar Details</h2>
-
-                                <table className="info">
-
-                                    <tbody>
-
-                                        {selectedMetal == 'gold' &&
-                                            <tr>
-                                                <td>Purity: </td>
-                                                <td>{form.karat}K</td>
-                                            </tr>
-                                        }
-                                        <tr>
-                                            <td>Weight: </td>
-                                            <td>{form.weight} {form.weight_unit}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Fineness: </td>
-                                            <td>{form.fineness}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Brand: </td>
-                                            <td>{form.brand}</td>
-                                        </tr>
-
-                                    </tbody>
-
-                                </table>
-
-
-                                <div className="row">
-                                    <button className="btn">
-                                        Add to cart
-                                    </button>
-                                    <a className="btn whatsapp">Ask on WhatsApp</a>
-                                </div>
-
-                            </div>
-                        </div>
-
+                        <PreviewBar
+                            form={form}
+                            metal={selectedMetal}
+                            images={previewImages}
+                        />
                     }
+
+
 
                 </form>
             </div>

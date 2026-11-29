@@ -164,7 +164,7 @@ rounter.get('/allBars', (req, res) => {
 
 rounter.patch('/updateFeatureProduct', (req, res) => {
 
-    const { id, isFeatured} = req.body
+    const { id, isFeatured } = req.body
 
     try {
 
@@ -172,23 +172,23 @@ rounter.patch('/updateFeatureProduct', (req, res) => {
             UPDATE products
             SET is_featured = ?
             WHERE id = ?
-        `).run(isFeatured? 1:0, id)
+        `).run(isFeatured ? 1 : 0, id)
 
-        if(result.changes == 0)
-            return res.json({message: 'Could not update feature status'})
+        if (result.changes == 0)
+            return res.json({ message: 'Could not update feature status' })
         else
-            return res.json({message: 'Product featured status updated'})
+            return res.json({ message: 'Product featured status updated' })
 
     } catch (error) {
         console.log(error)
-        return res.json({message: 'Database error, Could not update feature status'})
+        return res.json({ message: 'Database error, Could not update feature status' })
     }
 
 })
 
-rounter.patch('/updateFeatureBars', (req, res) => {
+rounter.patch('/updateFeatureBar', (req, res) => {
 
-    const { id, isFeatured} = req.body
+    const { id, isFeatured } = req.body
 
     try {
 
@@ -196,16 +196,16 @@ rounter.patch('/updateFeatureBars', (req, res) => {
             UPDATE bars
             SET is_featured = ?
             WHERE id = ?
-        `).run(isFeatured? 1:0, id)
+        `).run(isFeatured ? 1 : 0, id)
 
-        if(result.changes == 0)
-            return res.json({message: 'Could not update feature status'})
+        if (result.changes == 0)
+            return res.json({ message: 'Could not update feature status' })
         else
-            return res.json({message: 'Product featured status updated'})
+            return res.json({ message: 'Product featured status updated' })
 
     } catch (error) {
         console.log(error)
-        return res.json({message: 'Database error, Could not update feature status'})
+        return res.json({ message: 'Database error, Could not update feature status' })
     }
 
 })
@@ -276,7 +276,7 @@ rounter.delete('/bar/:id', async (req, res) => {
             WHERE id = ?
         `).run(id)
 
-        const responce = await deleteImage(imagesID.public_id).catch((error) => {
+        const responce = await deleteMedia(imagesID.public_id).catch((error) => {
             console.log('cannot delete', error)
             return null;
         })
@@ -322,6 +322,98 @@ rounter.get('/inventory', (req, res) => {
         res.status(500).json({
             message: 'Failed to retrieve inventory'
         })
+    }
+
+})
+
+rounter.post('/changeGoldRate', (req, res) => {
+
+    const { purity, rate } = req.body
+    let query;
+
+    if (purity == 18)
+        query = db.prepare(`
+            UPDATE gold_rates SET price_18 = ?
+        `)
+    else if (purity == 20)
+        query = db.prepare(`
+            UPDATE gold_rates SET price_20 = ?
+        `)
+    else if (purity == 21)
+        query = db.prepare(`
+            UPDATE gold_rates SET price_21 = ?
+        `)
+    else if (purity == 22)
+        query = db.prepare(`
+            UPDATE gold_rates SET price_22 = ?
+        `)
+    else if (purity == 24)
+        query = db.prepare(`
+            UPDATE gold_rates SET price_24 = ?
+        `)
+    try {
+        query.run(rate)
+        res.json({ message: 'Updated successfully' })
+    } catch (error) {
+        console.log('rate change', error)
+        res.json({ message: 'Updation failed' })
+    }
+
+})
+
+rounter.post('/changeIGoldRate', (req, res) => {
+
+    const { rate } = req.body
+
+    try {
+        db.prepare(`
+            UPDATE gold_rates SET international_rate = ?
+        `).run(rate);
+        res.json({ message: 'Updated successfully' })
+    } catch (error) {
+        console.log('rate change', error)
+        res.json({ message: 'Updation failed' })
+    }
+
+})
+
+rounter.post('/changeExcRate', (req, res) => {
+
+    const { rate } = req.body
+
+    try {
+        db.prepare(`
+            UPDATE gold_rates SET exchange_rate = ?
+        `).run(rate);
+        res.json({ message: 'Updated successfully' })
+    } catch (error) {
+        console.log('rate change', error)
+        res.json({ message: 'Updation failed' })
+    }
+
+})
+
+rounter.get('/getRates', (req, res) => {
+
+    try {
+        const rates = db.prepare(`
+    SELECT
+        price_18 AS price_18,
+        price_20 AS price_20,
+        price_21 AS price_21,
+        price_22 AS price_22,
+        price_24 AS price_24,
+        international_rate,
+        exchange_rate
+    FROM gold_rates
+    LIMIT 1
+        `).get()
+
+        res.json(rates)
+
+    } catch (error) {
+        console.log('rate error ', error)
+        res.json({})
     }
 
 })
@@ -385,6 +477,70 @@ rounter.delete('/category/:id', (req, res) => {
     }
 })
 
+rounter.get('/featureItems', (req, res) => {
+    try {
+        const { products, bars } = getFeatureItems()
+        res.json({ products, bars })
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            message: 'Failed to retrieve featured items'
+        })
+    }
+})
+
+function getFeatureItems(limit) {
+
+    const products = db.prepare(`
+        SELECT
+            p.id,
+            p.name,
+            p.product_code AS code,
+            p.gender AS audience,
+            c.name AS category,
+            p.is_featured AS isFeatured,
+            created_at AS time,
+
+        (SELECT GROUP_CONCAT(m.name, ', ')
+        FROM product_metal pm
+        JOIN metals m ON m.id = pm.metal_id
+        WHERE pm.product_id = p.id) AS metals,
+
+        (SELECT pi.image_url
+        FROM product_images pi
+        WHERE pi.product_id = p.id
+        ORDER BY pi.is_primary DESC
+        LIMIT 1) AS image_url
+
+        FROM products p
+        JOIN categories c
+        ON c.id = p.category_id
+
+        WHERE p.is_featured = 1
+        ORDER BY p.id DESC;
+        `).all()
+
+    const bars = db.prepare(`
+            SELECT
+                id,
+                name,
+                image_url,
+                bar_code AS code,
+                metal,
+                brand,
+                weight,
+                weight_unit AS unit,
+                created_at AS time,
+                is_featured AS isFeatured
+            FROM bars
+            WHERE is_featured = 1
+            ORDER BY id DESC;
+        `).all()
+
+    return { products, bars }
+
+}
 
 function getInventoryProducts(limit) {
 
@@ -418,7 +574,6 @@ function getInventoryProducts(limit) {
         `).all(limit)
 
     return products
-
 }
 
 function getInventoryBars(limit) {

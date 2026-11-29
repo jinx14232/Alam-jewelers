@@ -2,7 +2,7 @@ import BasicInfo from './BasicInfo.jsx'
 import MaterialInfo from './MaterialInfo.jsx'
 import ImageUpload from '../ImageUpload.jsx'
 import Actions from '../Actions.jsx'
-import PreviewModel from './PreviewModel.jsx'
+import PreviewProduct from './PreviewProduct.jsx'
 import Loader from '../Loader.jsx'
 import VideoUpload from '../VideoUpload.jsx'
 
@@ -61,7 +61,7 @@ export default function ({ metals }) {
 
                 if (!responce.ok) {
                     console.log('responce is incorrect')
-                    return 
+                    return
                 }
 
                 const categoriesData = await responce.json()
@@ -101,15 +101,12 @@ export default function ({ metals }) {
             data.append('images', image)
         })
 
-        if(video)
+        if (video)
             data.append('video', video)
 
         return data
     }
-
-
     //---------------------------
-
     async function handleSubmit(e) {
         e.preventDefault()
         setShowPreview(false)
@@ -164,10 +161,10 @@ export default function ({ metals }) {
         setSelectedMetals([])
     }
     //for preview
-    function getCategoryNameFromId(id){
-       return categoriesGroup[basicInfo.gender]?.find(cV => cV.id == id)?.name || '';
+    function getCategoryNameFromId(id) {
+        return categoriesGroup[basicInfo.gender]?.find(cV => cV.id == id)?.name || '';
     }
-    
+
     return (
         <>
             {loading && <Loader />}
@@ -209,9 +206,9 @@ export default function ({ metals }) {
                 />
 
                 {showPreview &&
-                    <PreviewModel
+                    <PreviewProduct
                         basicInfo={basicInfo}
-                        category = {getCategoryNameFromId(basicInfo.category_id)}
+                        category={getCategoryNameFromId(basicInfo.category_id)}
                         metals={metalInfo}
                         images={previewImages}
                         video_url={previewVideo}

@@ -6,6 +6,7 @@ import SplashScreen from './componants/Splash.jsx'
 import Cart from './componants/Cart.jsx'
 import Sidebar from './componants/Sidebar.jsx'
 import { useEffect, useState } from 'react'
+import AnnouncementBar from './componants/AnnouncementBar.jsx'
 
 export default function () {
 
@@ -52,6 +53,7 @@ export default function () {
     return (
         <>
             <SplashScreen />
+            <AnnouncementBar />
             <Header
                 onCartClick={() => setShowCart(true)}
                 setMenuOpen={setMenuOpen}

@@ -1,19 +1,20 @@
 import { useOutletContext } from 'react-router-dom'
 
-export default function BarInfo({ bar }) {
+export default function BarInfo({ bar, preview = false }) {
 
     const {
         addItemInCart,
         removeItemInCart,
         cartItems
-    } = useOutletContext()
+    } = preview ? {} : useOutletContext()
 
-    const isInCart = cartItems.some(
+    const isInCart = preview ? false : cartItems?.some(
         item => item.code === bar.code
     )
 
     const whatsappNumber = "923135452115"
     const handleWhatsAppCheckout = () => {
+        if (preview) return
         console.log('sending')
         const productUrl = `${window.location.origin}/bar/${bar.id}`;
         const message = `
@@ -38,16 +39,19 @@ export default function BarInfo({ bar }) {
 
             <div className="product-heading bar-name">
                 <h1>{bar.name}</h1>
-
-                <h2>
+                <span>
                     {bar.code}
-                </h2>
+                </span>
+            </div>
+
+            <div className="product-price">
+                <a href="">Calculate price</a>
             </div>
 
             <div className="metal-details">
                 <h2>Bar Details</h2>
                 <div className="spec-container">
-                     <table className="info">
+                    <table className="info">
 
                         <tbody>
 
@@ -83,6 +87,7 @@ export default function BarInfo({ bar }) {
                 <div className="buttons">
                     <button
                         className="action-btn add-cart"
+                        disabled={preview}
                         onClick={
                             () => {
                                 isInCart ?
@@ -100,6 +105,7 @@ export default function BarInfo({ bar }) {
 
                     <button
                         className="action-btn whatsapp"
+                        disabled={preview}
                         onClick={handleWhatsAppCheckout}
                     >
                         Ask On Whatsapp

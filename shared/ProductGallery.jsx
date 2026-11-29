@@ -77,7 +77,7 @@ export default function ProductGallery({ images = [], videoUrl = '', preview = f
 
                 </div>
 
-                {(images.length > 1 || videoUrl != '') && (
+                {(images.length > 1 || videoUrl) && (
                     <div className="gallery-more">
 
                         <p>Take a deeper look</p>
@@ -181,24 +181,24 @@ export default function ProductGallery({ images = [], videoUrl = '', preview = f
             </div>
         );
     }
-    else{
+    else {
         return (
             <div className="product-gallery">
 
                 <div className="gallery-primary">
 
-                        <button
-                            type="button"
-                            
-                        >
-                            <img
-                                src={images[0]?.image_url}
-                                alt="Product"
-                            />
-                            <span className="gallery-zoom-hint">
-                                Click to inspect
-                            </span>
-                        </button>
+                    <button
+                        type="button"
+
+                    >
+                        <img
+                            src={images[0]?.image_url}
+                            alt="Product"
+                        />
+                        <span className="gallery-zoom-hint">
+                            Click to inspect
+                        </span>
+                    </button>
 
                 </div>
 
@@ -213,7 +213,7 @@ export default function ProductGallery({ images = [], videoUrl = '', preview = f
                                 <div
                                     key={index}
                                     className='gallery-thumbnail'
-                                    
+
                                 >
                                     <img
                                         src={image?.image_url}

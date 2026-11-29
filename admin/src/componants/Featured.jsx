@@ -3,7 +3,7 @@ import InventoryCard from './InventoryCard'
 import Loader from './Loader'
 
 export default function Featured({ products, bars, onFeature }) {
-
+    console.log('feature bars: ', bars)
     return (
         <section className="add-form">
 

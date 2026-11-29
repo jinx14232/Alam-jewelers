@@ -78,7 +78,7 @@ router.get('/productCard', (req, res) => {
 })
 
 router.get('/home', (req, res) => {
-   try {
+    try {
         const limit = 3
         const products = getDetailCardProducts(limit)
         const bars = getDetailCardBars(limit)
@@ -98,7 +98,7 @@ router.get('/home', (req, res) => {
 })
 
 router.get('/featured', (req, res) => {
-   try {
+    try {
         const limit = 3
         const products = getFeatureProducts()
         const bars = getFeatureBars()
@@ -186,8 +186,24 @@ router.get('/product/:id', (req, res) => {
 
 })
 
+router.get('/goldRates', (req, res) => {
+    try {
+        const rates = db.prepare(`
+            SELECT * FROM gold_rates
+        `).all()
+
+        res.json(rates);
+    } catch (error) {
+        console.error('Gold rates error:', error.message);
+        res.status(500).json({
+            message: 'Unable to fetch gold rates'
+        });
+    }
+})
+
+
 router.get('/bar/:id', (req, res) => {
-    
+
     try {
         const { id } = req.params;
 

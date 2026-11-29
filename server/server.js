@@ -2,7 +2,6 @@ import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import db from './config/db.js'
-import { getGoldRates } from './getRates.js'
 import adminRoutes from './routes/admin/adminRoutes.js'
 import clientRoutes from './routes/client/clientRoutes.js'
 
@@ -25,18 +24,6 @@ app.get('/', (req, res) => {
 
 app.use('/admin', adminRoutes)
 app.use('/client', clientRoutes)
-
-app.get('/goldRates', async (req, res) => {
-    try {
-        const rates = await getGoldRates();
-        res.json(rates);
-    } catch (error) {
-        console.error('Gold rates error:', error.message);
-        res.status(500).json({
-            message: 'Unable to fetch gold rates'
-        });
-    }
-})
 
 app.get('/rawCategories', (req, res) => {
 
@@ -74,10 +61,6 @@ app.get('/metals', (req, res) => {
         })
     }
 })
-
-
-
-//for cards--------------------
 
 
 

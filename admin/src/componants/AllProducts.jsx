@@ -43,12 +43,12 @@ export default function () {
 
     }, [tracker])
 
-    async function handleDelete(id, _) {
+    async function handleDelete(item, _) {
 
         setDeletingItems(true)
         try {
 
-            const response = await apiFetch(`/admin/product/${id}`, {
+            const response = await apiFetch(`/admin/product/${item.id}`, {
                 method: 'DELETE'
             })
 
@@ -76,10 +76,9 @@ export default function () {
         }
     }
 
-    async function handleFeature(id, isFeatured, _) {
-
+    async function handleFeature(product, _) {
         setFeaturing(true)
-
+        product = { ...product, isFeatured: !product.isFeatured }
         try {
 
             const response = await apiFetch(`/admin/updateFeatureProduct`, {
@@ -88,8 +87,8 @@ export default function () {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    id,
-                    isFeatured: !isFeatured
+                    id: product.id,
+                    isFeatured: product.isFeatured
                 })
             })
 
@@ -101,7 +100,7 @@ export default function () {
             const res = await response.json()
             alert(res.message)
 
-            onFeature(id, _, !isFeatured)
+            onFeature(product)
 
         } catch (error) {
 
@@ -112,12 +111,13 @@ export default function () {
             setFeaturing(false)
         }
     }
-    function onFeature(id, _, isFeatured) {
+
+    function onFeature(pro) {
 
         setProducts(prev =>
             prev.map(product =>
-                product.id === id
-                    ? { ...product, isFeatured: isFeatured }
+                product.id === pro.id
+                    ? { ...product, isFeatured: pro.isFeatured }
                     : product
             )
         )
@@ -125,7 +125,7 @@ export default function () {
 
     return (
         <>
-            {(deletingItems||featuring) && <Loader />}
+            {(deletingItems || featuring) && <Loader />}
 
             <div className="admin-page">
                 <div className="bread-crumbs">

@@ -13,6 +13,17 @@ db.exec(`
 
     PRAGMA foreign_keys = ON;
 
+    CREATE TABLE IF NOT EXISTS gold_rates(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        international_rate REAL NOT NULL DEFAULT 0.0,
+        exchange_rate REAL NOT NULL DEFAULT 0.0,
+        price_18 REAL NOT NULL DEFAULT 0.0,
+        price_20 REAL NOT NULL DEFAULT 0.0, 
+        price_21 REAL NOT NULL DEFAULT 0.0,
+        price_22 REAL NOT NULL DEFAULT 0.0,
+        price_24 REAL NOT NULL DEFAULT 0.0
+    );
+
     CREATE TABLE IF NOT EXISTS categories (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,

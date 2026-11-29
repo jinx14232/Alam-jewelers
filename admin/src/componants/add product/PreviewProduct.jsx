@@ -5,7 +5,7 @@ export default function ({
     category,
     metals,
     images,
-    video_url
+    video_url = ''
 }) {
     const product = {
         ...basicInfo,
@@ -40,7 +40,7 @@ export default function ({
                 loading={false}
                 breadCrumbs={breadCrumbs}
                 product={product}
-                preview = {true}
+                preview={true}
             />
         </>
     )

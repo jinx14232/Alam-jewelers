@@ -41,12 +41,12 @@ export default function () {
 
     }, [tracker])
 
-    async function handleDelete(id, _) {
+    async function handleDelete(item, _) {
 
         setDeletingItems(true)
         try {
 
-            const response = await apiFetch(`/admin/bar/${id}`, {
+            const response = await apiFetch(`/admin/bar/${item.id}`, {
                 method: 'DELETE'
             })
 
@@ -74,10 +74,10 @@ export default function () {
         }
     }
 
-    async function handleFeature(id, isFeatured, _) {
+    async function handleFeature(bar, _) {
 
         setFeaturing(true)
-
+        bar = { ...bar, isFeatured: !bar.isFeatured }
         try {
 
             const response = await apiFetch(`/admin/updateFeatureBar`, {
@@ -86,8 +86,8 @@ export default function () {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    id,
-                    isFeatured: !isFeatured
+                    id: bar.id,
+                    isFeatured: bar.isFeatured
                 })
             })
 
@@ -99,7 +99,7 @@ export default function () {
             const res = await response.json()
             alert(res.message)
 
-            onFeature(id, _, !isFeatured)
+            onFeature(bar)
 
         } catch (error) {
 
@@ -110,17 +110,16 @@ export default function () {
             setFeaturing(false)
         }
     }
-    function onFeature(id, _, isFeatured) {
+    function onFeature(bar) {
 
         setBars(prev =>
             prev.map(product =>
-                product.id === id
-                    ? { ...product, isFeatured: isFeatured }
+                product.id === bar.id
+                    ? { ...product, isFeatured: bar.isFeatured }
                     : product
             )
         )
     }
-
 
     return (
         <>
@@ -158,10 +157,8 @@ export default function () {
                                                     handleDelete={handleDelete}
                                                     handleFeature={handleFeature}
                                                 />
-
                                             ))
                                         }
-
                                     </div>
                                     :
                                     <p className="empty-inventory">
@@ -170,7 +167,6 @@ export default function () {
                                 }
                             </>
                         }
-
                     </section>
                 </section>
 
