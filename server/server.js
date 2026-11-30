@@ -4,6 +4,7 @@ import cors from 'cors'
 import db from './config/db.js'
 import adminRoutes from './routes/admin/adminRoutes.js'
 import clientRoutes from './routes/client/clientRoutes.js'
+import { successResponse, errorResponse } from './utils/response.js'
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -27,22 +28,39 @@ app.use('/client', clientRoutes)
 
 app.get('/rawCategories', (req, res) => {
 
-    const categories = db.prepare(`
-        SELECT * FROM categories
-    `).all()
+    try {
+        const categories = db.prepare(`
+            SELECT * FROM categories
+        `).all()
 
-    res.json(categories)
+        return successResponse(res, "Fetched Raw Categories", categories)
+
+    } catch (error) {
+        console.log(error)
+        return errorResponse(res, "Failed Fetched Raw Categories")
+
+    }
+
 })
 
 app.get('/genderCategories', (req, res) => {
 
     const audience = req.query.gender
 
-    const categories = db.prepare(`
-        SELECT name, id FROM categories where audience = ?
-    `).all(audience)
+    if (!audience)
+        return errorResponse(res, "No gender provided!", 400)
 
-    res.json(categories)
+    try {
+        const categories = db.prepare(`
+            SELECT name, id FROM categories where audience = ?
+        `).all(audience)
+
+        return successResponse(res, "Fetched gender Category", categories)
+
+    } catch (error) {
+        console.log(error)
+        return errorResponse(res, "Failed Fetched gender Categories")
+    }
 })
 
 app.get('/metals', (req, res) => {
@@ -52,18 +70,14 @@ app.get('/metals', (req, res) => {
             SELECT * FROM metals
         `).all()
 
-        res.json(metals)
+        return successResponse(res, "Fetched Metals", metals)
 
     } catch (error) {
         console.error(error)
-        res.status(500).json({
-            message: 'Failed to retrieve metals'
-        })
+        return errorResponse(res, "Failed to fetch metals!")
+
     }
 })
-
-
-
 
 app.listen(PORT, () => {
     console.log("server is active")

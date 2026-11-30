@@ -2,6 +2,8 @@ import express from "express"
 import db from "../../config/db.js"
 import multer from 'multer'
 import { uploadMedia, deleteMedia } from '../../utils/uploadImage.js'
+import { successResponse, errorResponse } from './utils/response.js'
+import e from "express"
 
 const rounter = express.Router()
 
@@ -28,27 +30,28 @@ rounter.post('/addproduct', upload.fields([
 
     try {
 
-        console.log('images and video uploading')
-
         const imagesData = await Promise.all(
             req.files.images.map(file => uploadMedia(file))
         )
-        console.log('images done')
 
         const videoData = req.files.video ?
             await uploadMedia(req.files.video[0], 'video') :
             null
 
-        console.log('video uploaded')
-        insertProduct({ name, code, description, gender, category_id }, metals, imagesData, videoData)
+        const productId = insertProduct({ name, code, description, gender, category_id }, metals, imagesData, videoData)
 
-        res.json({
-            message: 'Product Added',
-        })
+        return successResponse(
+            res,
+            'Product added successfully',
+            { productId }
+        )
 
     } catch (e) {
-        console.error(e)
-        res.status(500).json({ error: 'Upload failed! Check internet connection!' })
+        console.error('Insert product error:', error)
+        return errorResponse(
+            res,
+            'Could not insert product'
+        )
     }
 
 })
@@ -67,51 +70,61 @@ rounter.post('/addbar', upload.array('image', 1), async (req, res) => {
 
     const name = weight + ' ' + weight_unit + ' ' + brand + ' ' + metal + ' bar'
 
+    db.exec('BEGIN TRANSACTION')
     try {
 
         const imageData = await Promise.all(
             req.files.map(file => uploadMedia(file))
         )
 
-        db.prepare(`
+        const barId = db.prepare(`
             INSERT INTO bars(name, metal, weight, weight_unit, brand, fineness, karat, bar_code, image_url, public_id) VALUES 
             (?,?,?,?,?,?,?,?,?, ?)
         `).run(name, metal, weight, weight_unit, brand, fineness, karat, code, imageData[0].url, imageData[0].public_id)
 
-        res.json({
-            message: 'Bar Added',
-        })
+        db.exec('COMMIT')
+
+        return successResponse(
+            res,
+            'Bar added successfully',
+            { barId }
+        )
 
     } catch (e) {
-        console.error(e)
-        res.status(500).json({ error: 'Upload failed! Check internet connection!' })
+        db.exec('ROLLBACK')
+        console.error('Insert bar error:', e)
+        return errorResponse(
+            res,
+            'Could not insert bar'
+        )
     }
 
 })
 
 rounter.get('/overview', (req, res) => {
 
-    //total product
-    const totalProducts = db.prepare(`
+    try {
+        //total product
+        const totalProducts = db.prepare(`
             SELECT COUNT(*) AS totalProducts FROM products
-    `).all()
+        `).all()
 
-    //total bars
-    const totalBars = db.prepare(`
+        //total bars
+        const totalBars = db.prepare(`
             SELECT COUNT(*) AS totalBars FROM bars
-    `).all()
+        `).all()
 
-    //total cats
-    const totalCat = db.prepare(`
+        //total cats
+        const totalCat = db.prepare(`
             SELECT COUNT(*) AS totalCat FROM categories
-    `).all()
+        `).all()
 
-    //total metals
-    const totalMetals = db.prepare(`
+        //total metals
+        const totalMetals = db.prepare(`
             SELECT COUNT(*) AS totalMetals FROM metals
-    `).all()
+        `).all()
 
-    const categoryGroup = db.prepare(`
+        const categoryGroup = db.prepare(`
         SELECT
         a.audience,
         COUNT(p.id) AS total
@@ -123,42 +136,64 @@ rounter.get('/overview', (req, res) => {
         LEFT JOIN products p
         ON p.gender = a.audience
         GROUP BY a.audience;
-    `).all()
+        `).all()
 
-    res.json({
-        totalProducts,
-        totalBars,
-        totalCat,
-        totalMetals,
-        categoryGroup
-    })
+        return successResponse(
+            res,
+            'Overview data',
+            {
+                totalProducts,
+                totalBars,
+                totalCat,
+                totalMetals,
+                categoryGroup
+            }
+        )
+    } catch (e) {
+        console.error('overview error:', e)
+        return errorResponse(
+            res,
+            'Could not fetch overview data'
+        )
+    }
 
 })
 
 rounter.get('/allProducts', (_, res) => {
     try {
         const products = getInventoryProducts(-1)
-        res.json({ products })
+        return successResponse(
+            res,
+            'All Products Data',
+            products
+        )
 
-    } catch (e) {
-        console.log(error)
-        res.status(500).json({
-            message: 'Failed to retrieve jewellery'
-        })
+    } catch (error) {
+
+        console.log('all products error', error)
+        return errorResponse(
+            res,
+            'Could not fetch all products'
+        )
     }
 })
 
-rounter.get('/allBars', (req, res) => {
+rounter.get('/allBars', (_, res) => {
     try {
 
         const bars = getInventoryBars(-1)
-        res.json({ bars })
+        return successResponse(
+            res,
+            'All Bars Data',
+            bars
+        )
 
     } catch (e) {
-        console.log(error)
-        res.status(500).json({
-            message: 'Failed to retrieve bars'
-        })
+        console.log('all bars error', error)
+        return errorResponse(
+            res,
+            'Could not fetch all bars'
+        )
     }
 })
 
@@ -166,6 +201,7 @@ rounter.patch('/updateFeatureProduct', (req, res) => {
 
     const { id, isFeatured } = req.body
 
+    db.exec('BEGIN TRANSACTION')
     try {
 
         const result = db.prepare(`
@@ -174,14 +210,25 @@ rounter.patch('/updateFeatureProduct', (req, res) => {
             WHERE id = ?
         `).run(isFeatured ? 1 : 0, id)
 
-        if (result.changes == 0)
-            return res.json({ message: 'Could not update feature status' })
-        else
-            return res.json({ message: 'Product featured status updated' })
+        if (result.changes == 0) {
+            throw new Error('Could not update feature status, result.changes is 0')
+        }
+        else {
+            db.exec('COMMIT')
+            return successResponse(
+                res,
+                'Updated feature status successfully',
+            )
+        }
 
     } catch (error) {
-        console.log(error)
-        return res.json({ message: 'Database error, Could not update feature status' })
+        db.exec('ROLLBACK')
+        console.log('feature update error ', error)
+        return errorResponse(
+            res,
+            'Could not update feature status'
+        )
+
     }
 
 })
@@ -190,6 +237,7 @@ rounter.patch('/updateFeatureBar', (req, res) => {
 
     const { id, isFeatured } = req.body
 
+    db.exec('BEGIN TRANSACTION')
     try {
 
         const result = db.prepare(`
@@ -198,14 +246,24 @@ rounter.patch('/updateFeatureBar', (req, res) => {
             WHERE id = ?
         `).run(isFeatured ? 1 : 0, id)
 
-        if (result.changes == 0)
-            return res.json({ message: 'Could not update feature status' })
-        else
-            return res.json({ message: 'Product featured status updated' })
+        if (result.changes == 0) {
+            throw new Error('Could not update feature status, result.changes is 0')
+        }
+        else {
+            db.exec('COMMIT')
+            return successResponse(
+                res,
+                'Updated feature status successfully',
+            )
+        }
 
     } catch (error) {
-        console.log(error)
-        return res.json({ message: 'Database error, Could not update feature status' })
+        db.exec('ROLLBACK')
+        console.log('feature update error ', error)
+        return errorResponse(
+            res,
+            'Could not update feature status'
+        )
     }
 
 })
@@ -213,6 +271,7 @@ rounter.patch('/updateFeatureBar', (req, res) => {
 rounter.delete('/product/:id', async (req, res) => {
     const { id } = req.params
 
+    db.exec('BEGIN TRANSACTION')
     try {
 
         const imagesID = db.prepare(`
@@ -233,9 +292,7 @@ rounter.delete('/product/:id', async (req, res) => {
         `).run(id)
 
         if (result.changes === 0) {
-            return res.status(404).json({
-                error: 'Product not found'
-            });
+            throw new Error('Product not found')
         }
 
         for (const image of imagesID) {
@@ -247,22 +304,26 @@ rounter.delete('/product/:id', async (req, res) => {
         if (videoID && videoID.video_public_id)
             await deleteMedia(videoID.video_public_id);
 
-        res.json({
-            message: 'Product deleted successfully'
-        });
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Product deleted successfully',
+        )
 
     } catch (err) {
-        console.error(err);
-
-        res.status(500).json({
-            error: 'Failed to delete product'
-        });
+        db.exec('ROLLBACK')
+        console.log('product deletion ', err)
+        return errorResponse(
+            res,
+            'Could not delete product'
+        )
     }
 
 })
 rounter.delete('/bar/:id', async (req, res) => {
     const { id } = req.params
 
+    db.exec('BEGIN TRANSACTION')
     try {
 
         const imagesID = db.prepare(`
@@ -282,21 +343,22 @@ rounter.delete('/bar/:id', async (req, res) => {
         })
 
         if (result.changes === 0 || responce == null) {
-            return res.status(404).json({
-                message: 'Product not found'
-            });
+            throw new Error('bar not found')
         }
 
-        res.json({
-            message: 'Product deleted successfully'
-        });
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Bar deleted successfully',
+        )
 
     } catch (err) {
-        console.error(err);
-
-        res.status(500).json({
-            message: 'Failed to delete product'
-        });
+        db.exec('ROLLBACK')
+        console.log('bar deletion ', err)
+        return errorResponse(
+            res,
+            'Could not delete bar'
+        )
     }
 
 })
@@ -311,17 +373,18 @@ rounter.get('/inventory', (req, res) => {
         const products = getInventoryProducts(limit)
         const bars = getInventoryBars(limit)
 
-        res.json({
-            products,
-            bars
-        })
+        return successResponse(
+            res,
+            'Inventory Data',
+            { products, bars }
+        )
 
     } catch (e) {
-        console.error(e)
-
-        res.status(500).json({
-            message: 'Failed to retrieve inventory'
-        })
+        console.log('inventory error', e)
+        return errorResponse(
+            res,
+            'Could not fetch inventory'
+        )
     }
 
 })
@@ -351,12 +414,24 @@ rounter.post('/changeGoldRate', (req, res) => {
         query = db.prepare(`
             UPDATE gold_rates SET price_24 = ?
         `)
+
+    db.exec('BEGIN TRANSACTION')
     try {
         query.run(rate)
-        res.json({ message: 'Updated successfully' })
+        db.exec('COMMIT')
+
+        return successResponse(
+            res,
+            'Rate changed',
+        )
     } catch (error) {
-        console.log('rate change', error)
-        res.json({ message: 'Updation failed' })
+        db.exec('ROLLBACK')
+        console.log('rate change error', error)
+
+        return errorResponse(
+            res,
+            'Could not change rate'
+        )
     }
 
 })
@@ -365,14 +440,26 @@ rounter.post('/changeIGoldRate', (req, res) => {
 
     const { rate } = req.body
 
+    db.exec('BEGIN TRANSACTION')
     try {
         db.prepare(`
             UPDATE gold_rates SET international_rate = ?
         `).run(rate);
-        res.json({ message: 'Updated successfully' })
+
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Rate changed',
+        )
+
     } catch (error) {
-        console.log('rate change', error)
-        res.json({ message: 'Updation failed' })
+        db.exec('ROLLBACK')
+        console.log('rate change error', error)
+
+        return errorResponse(
+            res,
+            'Could not change rate'
+        )
     }
 
 })
@@ -381,14 +468,25 @@ rounter.post('/changeExcRate', (req, res) => {
 
     const { rate } = req.body
 
+    db.exec('BEGIN TRANSACTION')
     try {
         db.prepare(`
             UPDATE gold_rates SET exchange_rate = ?
         `).run(rate);
-        res.json({ message: 'Updated successfully' })
+
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Rate changed',
+        )
     } catch (error) {
-        console.log('rate change', error)
-        res.json({ message: 'Updation failed' })
+        db.exec('ROLLBACK')
+        console.log('rate change error', error)
+
+        return errorResponse(
+            res,
+            'Could not change rate'
+        )
     }
 
 })
@@ -409,11 +507,19 @@ rounter.get('/getRates', (req, res) => {
     LIMIT 1
         `).get()
 
-        res.json(rates)
+        return successResponse(
+            res,
+            'Fetched rates',
+            { rates }
+        )
 
     } catch (error) {
-        console.log('rate error ', error)
-        res.json({})
+        console.log('cannot get rates ', error)
+
+        return errorResponse(
+            res,
+            'Could not fetch rate'
+        )
     }
 
 })
@@ -421,78 +527,94 @@ rounter.get('/getRates', (req, res) => {
 rounter.post('/addCategory', (req, res) => {
     const { name, audience } = req.body;
 
+    db.exec('BEGIN TRANSACTION')
     try {
         const result = db.prepare(`
             INSERT INTO categories (name, audience)
             VALUES (?, ?)
         `).run(name, audience);
 
-        res.status(201).json({
-            message: 'Category added successfully',
-            id: result.lastInsertRowid
-        });
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Category added successfully',
+            result.lastInsertRowid
+        )
+
 
     } catch (err) {
+        db.exec('ROLLBACK')
 
         if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') {
-            return res.status(409).json({
-                message: 'This category already exists for this audience'
-            });
+            return errorResponse(
+                res,
+                'This category already exists for this audience'
+            )
         }
 
-        console.error(err);
+        console.log('category added error', err)
 
-        res.status(500).json({
-            message: 'Something went wrong'
-        });
+        return errorResponse(
+            res,
+            'Could not add category'
+        )
+
     }
 })
+
+
 rounter.delete('/category/:id', (req, res) => {
 
     const { id } = req.params
 
+    db.exec('BEGIN TRANSACTION')
     try {
         const result = db.prepare(`
             DELETE FROM categories WHERE id = ?
         `).run(id);
 
-        res.status(201).json({
-            message: 'Category deleted successfully',
-            id: result.lastInsertRowid
-        });
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Category deleted successfully',
+            result.lastInsertRowid
+        )
 
     } catch (err) {
+        db.exec('ROLLBACK')
+        console.log('category deletion error', err)
 
-        if (result.changes === 0) {
-            return res.status(404).json({
-                message: 'category not found'
-            });
-        }
-
-        console.error(err);
-
-        res.status(500).json({
-            message: 'Something went wrong'
-        });
+        return errorResponse(
+            res,
+            'Could not delete category'
+        )
     }
 })
 
-rounter.get('/featureItems', (req, res) => {
+rounter.get('/featureItems', (_, res) => {
+
     try {
         const { products, bars } = getFeatureItems()
-        res.json({ products, bars })
+
+        return successResponse(
+            res,
+            'Feature items',
+            { products, bars }
+        )
 
     } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            message: 'Failed to retrieve featured items'
-        })
+        console.log('category deletion error', error)
+        return errorResponse(
+            res,
+            'Failed to retrieve featured items'
+        )
     }
 })
 
-function getFeatureItems(limit) {
+function getFeatureItems() {
 
-    const products = db.prepare(`
+    try {
+        const products = db.prepare(`
         SELECT
             p.id,
             p.name,
@@ -521,7 +643,7 @@ function getFeatureItems(limit) {
         ORDER BY p.id DESC;
         `).all()
 
-    const bars = db.prepare(`
+        const bars = db.prepare(`
             SELECT
                 id,
                 name,
@@ -538,13 +660,19 @@ function getFeatureItems(limit) {
             ORDER BY id DESC;
         `).all()
 
-    return { products, bars }
+        return { products, bars }
+
+    } catch (error) {
+        throw error
+    }
+
 
 }
 
 function getInventoryProducts(limit) {
 
-    const products = db.prepare(`
+    try {
+        const products = db.prepare(`
         SELECT
             p.id,
             p.name,
@@ -573,11 +701,17 @@ function getInventoryProducts(limit) {
         LIMIT ?;
         `).all(limit)
 
-    return products
+        return products
+    } catch (error) {
+        console.log('all product error', error)
+        throw error
+    }
 }
 
 function getInventoryBars(limit) {
-    const bars = db.prepare(`
+
+    try {
+        const bars = db.prepare(`
             SELECT
                 id,
                 name,
@@ -594,43 +728,57 @@ function getInventoryBars(limit) {
             LIMIT ?;
         `).all(limit)
 
-    return bars
+        return bars
+    } catch (error) {
+        console.log('all bars error', error)
+        throw error
+    }
 
 }
 
 
 function insertProduct(product, metals, imageData, videoData) {
+    db.exec('BEGIN TRANSACTION')
+    try {
 
-    const result = db.prepare(
-        `INSERT INTO products(name, product_code, description, category_id, gender, video_url, video_public_id) 
+        const result = db.prepare(
+            `INSERT INTO products(name, product_code, description, category_id, gender, video_url, video_public_id) 
         VALUES (?,?,?,?,?,?,?)
         `
-    ).run(
-        product.name, product.code, product.description, product.category_id, product.gender, videoData?.url || null, videoData?.public_id || null
-    )
+        ).run(
+            product.name, product.code, product.description, product.category_id, product.gender, videoData?.url || null, videoData?.public_id || null
+        )
 
-    const lastRowID = result.lastInsertRowid;
+        const lastRowID = result.lastInsertRowid;
 
-    const insertImages = db.prepare(
-        `INSERT INTO product_images(product_id, image_url, public_id, is_primary) 
+        const insertImages = db.prepare(
+            `INSERT INTO product_images(product_id, image_url, public_id, is_primary) 
         VALUES (?, ?, ?, ?)
         `
-    )
+        )
 
-    imageData.forEach((image, idx) => {
-        insertImages.run(lastRowID, image.url, image.public_id, idx == 0 ? 1 : 0)
-    })
+        imageData.forEach((image, idx) => {
+            insertImages.run(lastRowID, image.url, image.public_id, idx == 0 ? 1 : 0)
+        })
 
-    const insertMetalInfo = db.prepare(
-        `INSERT INTO product_metal(product_id, metal_id, details) 
+        const insertMetalInfo = db.prepare(
+            `INSERT INTO product_metal(product_id, metal_id, details) 
         VALUES (?,?,?)
-        `
-    )
-    metals.forEach(metal => {
-        insertMetalInfo.run(lastRowID, metal.metal_id, JSON.stringify(metal.details))
-    })
+        `)
 
-    console.log('inserted into database')
+        metals.forEach(metal => {
+            insertMetalInfo.run(lastRowID, metal.metal_id, JSON.stringify(metal.details))
+        })
+
+        db.exec('COMMIT')
+
+        return lastRowID
+
+    } catch (error) {
+
+        db.exec('ROLLBACK')
+        throw error
+    }
 }
 
 export default rounter
