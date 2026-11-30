@@ -1,4 +1,4 @@
-import { apiFetch } from "../api"
+import { apiFetch } from '../../../shared/api'
 import Header from "./Header"
 import react from 'react'
 import Rates from "./Rates"
@@ -11,19 +11,15 @@ export default function () {
 
         async function getMetals() {
             try {
-                const response = await apiFetch(
+                const result = await apiFetch(
                     `/metals`
                 )
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch products')
-                }
-
-                const data = await response.json()
-                setCurrentMetals(data)
+                setCurrentMetals(result.data)
 
             } catch (error) {
                 console.error(error)
+                alert(error.message)
             }
 
         }

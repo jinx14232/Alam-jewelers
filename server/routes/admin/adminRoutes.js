@@ -2,9 +2,7 @@ import express from "express"
 import db from "../../config/db.js"
 import multer from 'multer'
 import { uploadMedia, deleteMedia } from '../../utils/uploadImage.js'
-import { successResponse, errorResponse } from './utils/response.js'
-import e from "express"
-
+import { successResponse, errorResponse } from '../../utils/response.js'
 const rounter = express.Router()
 
 const upload = multer({
@@ -510,7 +508,7 @@ rounter.get('/getRates', (req, res) => {
         return successResponse(
             res,
             'Fetched rates',
-            { rates }
+            rates
         )
 
     } catch (error) {

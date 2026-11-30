@@ -2,7 +2,7 @@ import Header from "./Header"
 import react from "react"
 import Loader from "./Loader"
 import Inventory from "./Inventory"
-import { apiFetch } from "../api"
+import { apiFetch } from '../../../shared/api'
 import Overview from "./Overview"
 import Featured from "./Featured"
 import { useState } from "react"
@@ -27,22 +27,17 @@ export default function () {
 
             try {
 
-                const response = await apiFetch(
+                const result = await apiFetch(
                     '/admin/inventory?limit=5'
                 )
 
-                if (!response.ok) {
-                    throw new Error('Something went wrong in request! Failed to get inventory')
-                }
-
-                const res = await response.json()
-                console.log('recieved data: ', res)
-                setProducts(res.products)
-                setBras(res.bars)
+                console.log('recieved data: ', result)
+                setProducts(result.data.products)
+                setBras(result.data.bars)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occored in inventory')
+                alert(error.message)
             } finally {
                 setLoadingInv(false)
             }
@@ -57,22 +52,17 @@ export default function () {
 
             try {
 
-                const response = await apiFetch(
+                const result = await apiFetch(
                     '/admin/featureItems'
                 )
 
-                if (!response.ok) {
-                    throw new Error('Something went wrong in request! Failed to get inventory')
-                }
-
-                const data = await response.json()
-                console.log('recieved features: ', data)
-                setFtProducts(data.products)
-                setFtBras(data.bars)
+                console.log('recieved features: ', result)
+                setFtProducts(result.data.products)
+                setFtBras(result.data.bars)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occored in featured products')
+                alert(error.message)
             } finally {
                 setLoadingFeat(false)
             }
@@ -87,7 +77,7 @@ export default function () {
         item = { ...item, isFeatured: !item.isFeatured }
         try {
 
-            const response = await apiFetch(isProduct ? `/admin/updateFeatureProduct` : `/admin/updateFeatureBar`, {
+            const result = await apiFetch(isProduct ? `/admin/updateFeatureProduct` : `/admin/updateFeatureBar`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -98,21 +88,15 @@ export default function () {
                 })
             })
 
-            if (!response.ok) {
-                alert('Error occoured')
-                throw new Error('Failed to feature product')
-            }
-
-            const res = await response.json()
-            alert(res.message)
+            alert(result.message)
 
             //set local inventory
             onFeature(item, isProduct)
 
         } catch (error) {
 
-            console.log(error)
-            alert('Error occoured')
+            console.error(error)
+            alert(error.message)
 
         } finally {
             setFeaturing(false)

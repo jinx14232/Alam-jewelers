@@ -1,6 +1,6 @@
 import React from "react"
 import Loader from "./Loader.jsx"
-import { apiFetch } from '../api.js'
+import { apiFetch } from '../../../shared/api'
 
 export default function Rates() {
 
@@ -29,21 +29,19 @@ export default function Rates() {
             try {
                 setChanging(true)
                 const res = await apiFetch(`/admin/getRates`)
-                if (!res.ok) {
-                    throw new Error('Failed to update gold rate');
-                }
-                const data = await res.json()
+                console.log('rates data ', res)
                 setGoldRates(
                     [18, 20, 21, 22, 24].map(purity => ({
                         purity,
-                        rate: data[`price_${purity}`]
+                        rate: res.data[`price_${purity}`]
                     }))
                 )
-                setIGoldRate(data['international_rate'])
-                setExRate(data['exchange_rate'])
+                setIGoldRate(res.data['international_rate'])
+                setExRate(res.data['exchange_rate'])
 
             } catch (error) {
                 console.log(error)
+                alert(error.message)
             } finally {
                 setChanging(false)
             }
@@ -66,7 +64,7 @@ export default function Rates() {
 
         try {
             setChanging(true)
-            const res = await apiFetch('/admin/changeGoldRate', {
+            const result = await apiFetch('/admin/changeGoldRate', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -77,14 +75,11 @@ export default function Rates() {
                 })
 
             })
-            if (!res.ok) {
-                throw new Error('Failed to update gold rate');
-            }
-            const data = await res.json();
-            alert(data.message)
+
+            alert(result.message)
 
         } catch (error) {
-            alert('error occured')
+            alert(error.message)
             console.log(error)
         } finally {
             setChanging(false)
@@ -107,14 +102,10 @@ export default function Rates() {
                 })
 
             })
-            if (!res.ok) {
-                throw new Error('Failed to update gold rate');
-            }
-            const data = await res.json();
-            alert(data.message)
+            alert(res.message)
 
         } catch (error) {
-            alert('error occured')
+            alert(error.message)
             console.log(error)
         } finally {
             setChanging(false)
@@ -138,14 +129,11 @@ export default function Rates() {
                 })
 
             })
-            if (!res.ok) {
-                throw new Error('Failed to update gold rate');
-            }
-            const data = await res.json();
-            alert(data.message)
+
+            alert(res.message)
 
         } catch (error) {
-            alert('error occured')
+            alert(error.message)
             console.log(error)
         } finally {
             setChanging(false)

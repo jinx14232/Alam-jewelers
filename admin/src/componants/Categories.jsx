@@ -1,4 +1,4 @@
-import { apiFetch } from "../api"
+import { apiFetch } from '../../../shared/api'
 import Header from "./Header"
 import react from "react"
 
@@ -18,7 +18,7 @@ export default function () {
 
         async function addCategory() {
             try {
-                const res = await apiFetch(
+                const result = await apiFetch(
                     '/admin/addCategory',
                     {
                         method: 'POST',
@@ -27,19 +27,15 @@ export default function () {
                         },
                         body: JSON.stringify(categories)
                     }
-                );
-                if (!res.ok) {
-                    throw new Error(data.message);
-                }
-                const data = await res.json();
+                )
 
-                alert(data.message);
+                alert(result.message)
 
                 // Refresh categories
                 window.location.reload()
 
             } catch (err) {
-                alert(err.message);
+                alert(err.message)
             }
             finally {
                 setLoading(false)
@@ -53,18 +49,14 @@ export default function () {
         setLoading(true)
 
         try {
-            const res = await apiFetch(
+            const result = await apiFetch(
                 `/admin/category/${id}`,
                 {
                     method: 'DELETE'
                 }
             )
 
-            if (!res.ok) {
-                throw new Error(data.message);
-            }
-            const data = await res.json()
-            alert(data.message);
+            alert(result.message)
 
             // Refresh categories
             window.location.reload()
@@ -83,17 +75,11 @@ export default function () {
     react.useEffect(() => {
         async function getCategory() {
             try {
-                const response = await apiFetch(
+                const result = await apiFetch(
                     `/rawCategories`
                 )
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch products')
-                }
-
-                const data = await response.json()
-
-                const groupedCategories = data.reduce((acc, cat) => {
+                const groupedCategories = result.data.reduce((acc, cat) => {
                     if (!acc[cat.audience]) {
                         acc[cat.audience] = [];
                     }
@@ -107,6 +93,7 @@ export default function () {
 
             } catch (error) {
                 console.error(error)
+                alert(error.message)
             }
             finally {
                 setLoading(false)

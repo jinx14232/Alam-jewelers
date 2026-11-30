@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import InventoryCard from './InventoryCard';
 import Loader from './Loader';
-import { apiFetch } from '../api';
+import { apiFetch } from '../../../shared/api'
 
 function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, setFeatureItems }) {
 
@@ -17,26 +17,11 @@ function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, set
         setDeletingItems(true)
         try {
 
-            const response = await apiFetch(`/admin/${isProduct ? 'product' : 'bar'}/${item.id}`, {
+            const result = await apiFetch(`/admin/${isProduct ? 'product' : 'bar'}/${item.id}`, {
                 method: 'DELETE'
             })
 
-            if (!response.ok) {
-                alert('Error occoured')
-                throw new Error('Failed to delete product/bar')
-            }
-
-            const res = await response.json()
-
-            if (res.error) {
-                setDeletingItems(false)
-                alert(res.error)
-                return
-            }
-
-            alert(res.message)
-
-            setDeletingItems(false)
+            alert(result.message)
 
             //filtering existing featured items, because items will not change otherwise
             if (item.isFeatured)
@@ -47,7 +32,9 @@ function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, set
 
         } catch (error) {
             console.log(error)
-            alert('Error occoured')
+            alert(error.message)
+        }
+        finally {
             setDeletingItems(false)
         }
     }

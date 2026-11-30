@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import Header from '../Header.jsx'
 import Form from './Form.jsx'
-import { apiFetch } from '../../api.js'
+import { apiFetch } from '../../../../shared/api.js'
 
 export default function AddProduct() {
 
@@ -12,12 +12,12 @@ export default function AddProduct() {
 
         async function getMetals() {
             try {
-                const responce = await apiFetch('/metals')
-                const data = await responce.json()
-                setMetals(data)
+                const data = await apiFetch('/metals')
+                setMetals(data.data)
             }
             catch (e) {
-                console.log('error mateials', e)
+                console.error('error mateials', e.message)
+                alert(e.message)
             }
         }
 

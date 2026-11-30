@@ -5,9 +5,8 @@ import Actions from '../Actions.jsx'
 import PreviewProduct from './PreviewProduct.jsx'
 import Loader from '../Loader.jsx'
 import VideoUpload from '../VideoUpload.jsx'
-
+import { apiFetch } from '../../../../shared/api.js'
 import { useState, useEffect } from 'react'
-import { apiFetch } from '../../api.js'
 
 export default function ({ metals }) {
 
@@ -55,26 +54,20 @@ export default function ({ metals }) {
         async function getCategories() {
             try {
 
-                const responce = await apiFetch('/rawCategories', {
+                const categoriesData = await apiFetch('/rawCategories', {
                     method: 'GET',
                 })
 
-                if (!responce.ok) {
-                    console.log('responce is incorrect')
-                    return
-                }
-
-                const categoriesData = await responce.json()
-
                 const _categories = Object.groupBy(
-                    categoriesData,
+                    categoriesData.data,
                     data => data.audience
                 )
 
                 setCategories(_categories)
 
-            } catch {
-                console.log('error getting categories by group')
+            } catch (e) {
+                alert(e.message)
+
             }
         }
         getCategories()
@@ -122,26 +115,21 @@ export default function ({ metals }) {
         const data = createProductData()
 
         try {
-            const responce = await apiFetch('/admin/addproduct',
+            const result = await apiFetch('/admin/addproduct',
                 {
                     method: 'POST',
                     body: data
                 }
             )
 
-            const suc = await responce.json()
+            alert(result.message)
 
-            if (suc.error) {
-                alert(suc.error)
-            } else {
-                alert(suc.message)
+            if (result.success) {
                 handleCancel()
-
             }
 
-        } catch {
-            console.log('error sending product')
-            alert('Upload failed! error in request')
+        } catch (e) {
+            alert(e.message)
         } finally {
             setLoading(false)
         }

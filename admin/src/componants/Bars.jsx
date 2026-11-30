@@ -3,7 +3,7 @@ import { useState } from "react"
 import ImageUpload from "./ImageUpload"
 import Actions from "./Actions"
 import Loader from "./Loader"
-import { apiFetch } from "../api"
+import { apiFetch } from '../../../shared/api'
 import PreviewBar from "./PreviewBar"
 export default function () {
 
@@ -64,25 +64,21 @@ export default function () {
         data.append('image', images[0])
 
         try {
-            const responce = await apiFetch('/admin/addbar',
+            const result = await apiFetch('/admin/addbar',
                 {
                     method: 'POST',
                     body: data
                 }
             )
+            alert(result.message)
 
-            const suc = await responce.json()
-
-            if (suc.error) {
-                alert(suc.error)
+            if (result.success) {
                 handleCancel()
-            } else {
-                alert(suc.message)
             }
 
-        } catch {
+        } catch (e) {
             console.log('error sending product')
-            alert('Upload failed! error in request!')
+            alert(e.error)
         } finally {
             setLoading(false)
         }

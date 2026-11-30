@@ -4,8 +4,7 @@ import Header from './Header'
 import react from 'react'
 import Loader from './Loader'
 import InventoryCard from './InventoryCard'
-import { apiFetch } from '../api'
-
+import { apiFetch } from '../../../shared/api'
 
 export default function () {
 
@@ -20,19 +19,13 @@ export default function () {
 
         async function getBars() {
             try {
-                const response = await apiFetch(`/admin/allBars`)
+                const result = await apiFetch(`/admin/allBars`)
 
-                if (!response.ok) {
-                    alert('Error occoured')
-                    throw new Error('Failed to fetch bars')
-                }
-
-                const res = await response.json()
-                setBars(res.bars)
+                setBars(result.data)
 
             } catch (e) {
                 console.log(error)
-                alert('Error occoured')
+                alert(e.message)
             } finally {
                 setLoading(false)
             }
@@ -46,30 +39,18 @@ export default function () {
         setDeletingItems(true)
         try {
 
-            const response = await apiFetch(`/admin/bar/${item.id}`, {
+            const result = await apiFetch(`/admin/bar/${item.id}`, {
                 method: 'DELETE'
             })
 
-            if (!response.ok) {
-                alert('Error occoured')
-                throw new Error('Failed to delete product/bar')
-            }
-
-            const res = await response.json()
-
-            if (res.error) {
-                setDeletingItems(false)
-                alert(res.error)
-                return
-            }
-
-            setDeletingItems(false)
-            alert(res.message)
+            alert(result.message)
             setTracker(prev => prev + 1)
 
         } catch (error) {
             console.log(error)
-            alert('Error occoured')
+            alert(error.message)
+        }
+        finally {
             setDeletingItems(false)
         }
     }
@@ -80,7 +61,7 @@ export default function () {
         bar = { ...bar, isFeatured: !bar.isFeatured }
         try {
 
-            const response = await apiFetch(`/admin/updateFeatureBar`, {
+            const result = await apiFetch(`/admin/updateFeatureBar`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -91,20 +72,14 @@ export default function () {
                 })
             })
 
-            if (!response.ok) {
-                alert('Error occoured')
-                throw new Error('Failed to feature product')
-            }
-
-            const res = await response.json()
-            alert(res.message)
+            alert(result.message)
 
             onFeature(bar)
 
         } catch (error) {
 
             console.log(error)
-            alert('Error occoured')
+            alert(e.message)
 
         } finally {
             setFeaturing(false)

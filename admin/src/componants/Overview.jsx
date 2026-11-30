@@ -1,39 +1,33 @@
 import react from "react"
 import Loader from "./Loader"
-import { apiFetch } from "../api"
+import { apiFetch } from '../../../shared/api'
 
-export default function Overview({tracker}) {
+export default function Overview({ tracker }) {
 
     const [data, setData] = react.useState({})
     const [loading, setLoading] = react.useState(true)
 
     react.useEffect(() => {
-            async function gettData() {
-                try {
-    
-                    const response = await apiFetch(
-                        '/admin/overview'
-                    )
-    
-                    if (!response.ok) {
-                        throw new Error('Something went wrong in request! Failed to get overview')
-                    }
-    
-                    const res = await response.json()
-                    setData(res)
-    
-                } catch (error) {
-                    console.error(error)
-                    alert('Something went wrong! Failed to get overview')
-                } finally {
-                    setLoading(false)
-                }
-    
-            }
-            gettData()
-        }, [tracker])
+        async function gettData() {
+            try {
 
-        const labels = {
+                const result = await apiFetch(
+                    '/admin/overview'
+                )
+                setData(result.data)
+
+            } catch (error) {
+                console.error(error)
+                alert(error.message)
+            } finally {
+                setLoading(false)
+            }
+
+        }
+        gettData()
+    }, [tracker])
+
+    const labels = {
         women: 'Women',
         men: 'Men',
         newBorn: 'New Born'
