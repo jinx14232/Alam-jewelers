@@ -1,10 +1,14 @@
 import express from "express"
 import db from "../../config/db.js"
+import { successResponse, errorResponse } from '../../utils/response.js'
 
 const router = express.Router()
 
 router.get('/barCard', (req, res) => {
-    const bars = db.prepare(`
+
+    try {
+
+        const bars = db.prepare(`
         SELECT 
             id, 
             name, 
@@ -14,8 +18,22 @@ router.get('/barCard', (req, res) => {
             weight,
             weight_unit as unit
         FROM bars
-    `).all()
-    res.send(bars)
+        `).all()
+
+        return successResponse(
+            res,
+            'Bar card Data',
+            bars
+        )
+
+    } catch (error) {
+        console.error('Bar card error', error)
+        return errorResponse(
+            res,
+            'Could not fetch bar card data'
+        )
+    }
+
 })
 
 router.get('/productCard', (req, res) => {
@@ -65,14 +83,18 @@ router.get('/productCard', (req, res) => {
             metals: metal_product.get(product.id) || []
         }))
 
-
-        res.json(result)
+        return successResponse(
+            res,
+            'Product card Data',
+            result
+        )
 
     } catch (error) {
-        console.error(error)
-        res.status(500).json({
-            message: 'Failed to retrieve products'
-        })
+        console.error('product card error', error)
+        return errorResponse(
+            res,
+            'Could not fetch bproductar card data'
+        )
     }
 
 })
@@ -80,40 +102,47 @@ router.get('/productCard', (req, res) => {
 router.get('/home', (req, res) => {
     try {
         const limit = 3
+
         const products = getDetailCardProducts(limit)
         const bars = getDetailCardBars(limit)
 
-        res.json({
-            products,
-            bars
-        })
+        return successResponse(
+            res,
+            'Home Data',
+            {
+                products,
+                bars
+            }
+        )
 
-    } catch (e) {
-        console.error(e)
-
-        res.status(500).json({
-            message: 'Failed to retrieve inventory'
-        })
+    } catch (error) {
+        console.error(error)
+        return errorResponse(
+            res,
+            'Home Data Failed'
+        )
     }
 })
 
 router.get('/featured', (req, res) => {
     try {
-        const limit = 3
         const products = getFeatureProducts()
         const bars = getFeatureBars()
-
-        res.json({
-            products,
-            bars
-        })
+        return successResponse(
+            res,
+            'Home Data',
+            {
+                products,
+                bars
+            }
+        )
 
     } catch (e) {
-        console.error(e)
-
-        res.status(500).json({
-            message: 'Failed to retrieve inventory'
-        })
+        console.error(error)
+        return errorResponse(
+            res,
+            'Featured Data Failed'
+        )
     }
 })
 
@@ -139,9 +168,10 @@ router.get('/product/:id', (req, res) => {
 
         // Check if product exists
         if (!product) {
-            return res.status(404).json({
-                message: 'Product not found'
-            });
+            return errorResponse(
+                res,
+                'Product nor found'
+            )
         }
 
         // Get product images
@@ -174,14 +204,18 @@ router.get('/product/:id', (req, res) => {
             }))
         };
 
-        res.json(result);
+        return successResponse(
+            res,
+            'Product Data',
+            result
+        )
 
     } catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            message: 'Failed to retrieve product'
-        });
+        console.error(error)
+        return errorResponse(
+            res,
+            'Product failed'
+        )
     }
 
 })
@@ -192,12 +226,19 @@ router.get('/goldRates', (req, res) => {
             SELECT * FROM gold_rates
         `).all()
 
-        res.json(rates);
+        return successResponse(
+            res,
+            'GOld Rate',
+            rates
+        )
+
     } catch (error) {
-        console.error('Gold rates error:', error.message);
-        res.status(500).json({
-            message: 'Unable to fetch gold rates'
-        });
+        console.error(error)
+        return errorResponse(
+            res,
+            'Unable to fetch gold rates'
+        )
+
     }
 })
 
@@ -219,26 +260,33 @@ router.get('/bar/:id', (req, res) => {
 
         // Check if product exists
         if (!bar) {
-            return res.status(404).json({
-                message: 'Bar not found'
-            });
+            return errorResponse(
+                res,
+                'Bar not found'
+            )
         }
 
-        res.json(bar);
+        return successResponse(
+            res,
+            'Bar Data',
+            bar
+        )
 
     } catch (error) {
         console.error(error);
+        return errorResponse(
+            res,
+            'Failed to retrieve bar'
+        )
 
-        res.status(500).json({
-            message: 'Failed to retrieve bar'
-        });
     }
 
 })
 
 function getDetailCardProducts(limit) {
 
-    const products = db.prepare(`
+    try {
+        const products = db.prepare(`
         SELECT
             p.id,
             p.name,
@@ -265,11 +313,17 @@ function getDetailCardProducts(limit) {
         LIMIT ?;
         `).all(limit)
 
-    return products
+        return products
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+
 }
 
 function getDetailCardBars(limit) {
-    const bars = db.prepare(`
+    try {
+        const bars = db.prepare(`
             SELECT
                 id,
                 name,
@@ -281,11 +335,16 @@ function getDetailCardBars(limit) {
             LIMIT ?;
         `).all(limit)
 
-    return bars
+        return bars
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
 
 }
 function getFeatureBars() {
-    const bars = db.prepare(`
+    try {
+        const bars = db.prepare(`
             SELECT
                 id,
                 name,
@@ -297,13 +356,18 @@ function getFeatureBars() {
             ORDER BY id DESC
         `).all()
 
-    return bars
+        return bars
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
 
 }
 
 function getFeatureProducts() {
 
-    const products = db.prepare(`
+    try {
+        const products = db.prepare(`
         SELECT
             p.id,
             p.name,
@@ -330,70 +394,11 @@ function getFeatureProducts() {
         ORDER BY p.id DESC;
         `).all()
 
-    return products
+        return products
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
 }
-
-// router.get('/productCard', (req, res) => {
-
-//     try {
-//         const products = db.prepare(`
-//             SELECT
-//                 p.id,
-//                 p.name,
-//                 p.product_code AS code,
-//                 p.gender,
-//                 p.category_id,
-
-//                 (
-//                     SELECT pi.image_url
-//                     FROM product_images pi
-//                     WHERE pi.product_id = p.id
-//                     ORDER BY pi.is_primary DESC
-//                     LIMIT 1
-//                 ) AS image_url
-
-//             FROM products p
-//             JOIN categories c
-//                 ON p.category_id = c.id
-
-//             ORDER BY p.id DESC
-//         `).all();
-
-//         const metals = db.prepare(`
-//             SELECT
-//                 product_id,
-//                 metal_id
-//             FROM product_metal
-//         `).all();
-
-//         const metal_product = new Map();
-
-//         metals.forEach(metal => {
-//             if (!metal_product.has(metal.product_id)) {
-//                 metal_product.set(metal.product_id, []);
-//             }
-
-//             metal_product.get(metal.product_id).push(metal.metal_id);
-//         });
-
-//         const result = products.map(product => ({
-//             ...product,
-//             metals: metal_product.get(product.id) || []
-//         }));
-
-//         console.log('products ', result)
-
-//         res.json(result)
-
-//     } catch (error) {
-//         console.error(error)
-//         res.status(500).json({
-//             message: 'Failed to retrieve products'
-//         })
-
-//     }
-
-// })
-
 
 export default router

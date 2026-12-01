@@ -1,9 +1,8 @@
 import Card from './Card.jsx'
-import Model from './Model.jsx'
 import Loader from './Loader.jsx'
 import React from 'react'
 import Filter from './Filter.jsx'
-import { apiFetch } from '../api.js'
+import { apiFetch } from '../../../shared/api'
 
 function ProductCatelog(props) {
 
@@ -18,19 +17,13 @@ function ProductCatelog(props) {
     React.useEffect(() => {
         async function getCategory() {
             try {
-                
-                const response = await apiFetch(`/genderCategories?gender=${props.currentTab}`)
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch products')
-                }
-
-                const data = await response.json()
-                // console.log('gender Categories ', data)
-                setCategories(data) // [{name, id}, ..]
+                const result = await apiFetch(`/genderCategories?gender=${props.currentTab}`)
+                setCategories(result.data) // [{name, id}, ..]
 
             } catch (error) {
                 console.error(error)
+                alert(error.message)
             }
             finally {
                 setLoadingCat(false)
@@ -49,14 +42,12 @@ function ProductCatelog(props) {
 
         async function getMetals() {
             try {
-                const responce = await apiFetch('/metals')
-
-                const data = await responce.json()
-                // console.log('all metals ', data)
-                setMetals(data) // [{name, id}, ..]
+                const result = await apiFetch('/metals')
+                setMetals(result.data) // [{name, id}, ..]
             }
             catch (e) {
                 console.log('error mateials', e)
+                alert(e.message)
             }
         }
 
@@ -70,19 +61,13 @@ function ProductCatelog(props) {
     React.useEffect(() => {
         async function getProducts() {
             try {
-                const response = await apiFetch('/client/productCard')
-
-                if (!response.ok) {
-                    throw new Error('Failed to fetch products')
-                }
-
-                const data = await response.json()
-                console.log('card products: ', data)
-                setProducts(data)
+                const result = await apiFetch('/client/productCard')
+                console.log('card products: ', result.data)
+                setProducts(result.data)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occured')
+                alert(error.message)
             }
             finally {
                 setLoadingPro(false)
@@ -156,8 +141,8 @@ function ProductCatelog(props) {
                                             <Card
                                                 key={idx}
                                                 product={p}
-                                                link= {`/product/${p.id}`}
-        
+                                                link={`/product/${p.id}`}
+
                                             />
                                         )}
                                     </div>
@@ -171,7 +156,7 @@ function ProductCatelog(props) {
                 }) : <Loader />}
 
             </section>
-            
+
 
         </>
 

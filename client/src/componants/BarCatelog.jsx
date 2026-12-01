@@ -1,9 +1,8 @@
 import Card from './Card.jsx'
 import Loader from './Loader.jsx'
 import React from 'react'
-import { apiFetch } from '../api.js'
-
-function BarCatelog({currentTab}) {
+import { apiFetch } from '../../../shared/api.js'
+function BarCatelog({ currentTab }) {
 
     //loading
     const [loadingBars, setLoadingBars] = React.useState(true)
@@ -14,19 +13,14 @@ function BarCatelog({currentTab}) {
     React.useEffect(() => {
         async function getBars() {
             try {
-                const response = await apiFetch('/client/barCard')
+                const result = await apiFetch('/client/barCard')
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch bars')
-                }
-
-                const data = await response.json()
-                console.log('recieved bars: ', data)
-                setBars(data)
+                console.log('recieved bars: ', result)
+                setBars(result.data)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occured')
+                alert(error.message)
             }
             finally {
                 setLoadingBars(false)
@@ -55,7 +49,7 @@ function BarCatelog({currentTab}) {
                                     <Card
                                         key={idx}
                                         product={bar}
-                                        link= {`/bar/${bar.id}`}
+                                        link={`/bar/${bar.id}`}
                                     />
                                 )}
                             </div>

@@ -1,7 +1,7 @@
 import BarDetails from '../../../shared/BarDetails.jsx'
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { apiFetch } from '../api.js';
+import { apiFetch } from '../../../shared/api.js';
 
 export default function BarDetail() {
 
@@ -14,19 +14,13 @@ export default function BarDetail() {
         async function getBar() {
             try {
 
-                const response = await apiFetch(`/client/bar/${id}`)
-
-                if (!response.ok) {
-                    throw new Error('Failed to fetch bars')
-                }
-
-                const data = await response.json()
-                console.log('recieved bar: ', data)
-                setBar(data)
+                const result = await apiFetch(`/client/bar/${id}`)
+                console.log('recieved bar: ', result.data)
+                setBar(result.data)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occured')
+                alert(error.message)
             }
             finally {
                 setLoading(false)

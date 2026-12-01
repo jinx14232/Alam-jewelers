@@ -1,9 +1,8 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { apiFetch } from '../api.js';
 import ProductDetails from '../../../shared/ProductDetails.jsx';
-
+import { apiFetch } from '../../../shared/api.js';
 export default function ProductDetail() {
 
     const { id } = useParams();
@@ -14,20 +13,14 @@ export default function ProductDetail() {
 
         async function getProduct() {
             try {
-                
-                const response = await apiFetch(`/client/product/${id}`)
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch bars')
-                }
-
-                const data = await response.json()
-                console.log('recieved product: ', data)
-                setProduct(data)
+                const result = await apiFetch(`/client/product/${id}`)
+                console.log('recieved product: ', result.data)
+                setProduct(result.data)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occured')
+                alert(error.message)
             }
             finally {
                 setLoading(false)
@@ -64,8 +57,8 @@ export default function ProductDetail() {
     ]
     return (
         <ProductDetails
-            loading = {loading}
-            breadCrumbs ={breadCrumbs}
+            loading={loading}
+            breadCrumbs={breadCrumbs}
             product={product}
         />
     )

@@ -1,7 +1,7 @@
 import Loader from './Loader'
 import DetailProductCard from './DetailProductCard'
 import DetailBarCard from './DetailBarCard'
-import { apiFetch } from '../api'
+import { apiFetch } from '../../../shared/api'
 import react from 'react'
 
 
@@ -15,18 +15,12 @@ export default function Featured() {
 
             try {
 
-                const response = await apiFetch('/client/featured')
-
-                if (!response.ok) {
-                    throw new Error('Failed to fetch products')
-                }
-
-                const res = await response.json()
-                setRecents(res)
+                const result = await apiFetch('/client/featured')
+                setRecents(result.data)
 
             } catch (error) {
                 console.error(error)
-                alert('Error occored in inventory')
+                alert(error.message)
             } finally {
                 setLoading(false)
             }

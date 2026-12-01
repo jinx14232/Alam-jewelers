@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { apiFetch } from '../api';
+import { apiFetch } from '../../../shared/api'
 import Loader from './Loader';
 
 const formatPKR = (price) =>
@@ -30,12 +30,8 @@ function LiveRates() {
                 setError('');
 
                 const res = await apiFetch('/client/goldRates')
-
-                if (!res.ok) throw new Error('Failed to load rates');
-
-                const data = await res.json();
-                console.log(data)
-                setRates(data[0]);
+                console.log(res.data)
+                setRates(res.data[0]);
 
             } catch (err) {
                 setError(err.message);
