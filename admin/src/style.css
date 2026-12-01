@@ -899,6 +899,7 @@ html {
     }
 }
 
+/* 
 .loader-container {
     display: flex;
     justify-content: center;
@@ -919,7 +920,7 @@ html {
     border-top-color: goldenrod;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
-}
+} */
 
 @keyframes spin {
     to {

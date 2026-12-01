@@ -1,5 +1,5 @@
 import '../style.css'
-import logoImg from '../assets/logo.png'
+// import logoImg from '../assets/logo.png'
 import { NavLink } from 'react-router-dom'
 
 function Header(props) {
@@ -10,7 +10,7 @@ function Header(props) {
 
                 <div className="links links-left">
 
-                     <NavLink to="/">
+                    <NavLink to="/">
                         Home
                     </NavLink>
                     <NavLink to="/collection" end>
@@ -28,7 +28,7 @@ function Header(props) {
                 </button>
 
                 <div className="logo">
-                    <img src={logoImg} className='logo-img' alt="logo" />
+                    <img src='/logo.png' className='logo-img' alt="logo" />
                     <div className="text">
                         <h2>ALAM</h2>
                         <span>JEWELLERS</span>
@@ -37,7 +37,7 @@ function Header(props) {
 
                 <div className="links links-right">
 
-                     <NavLink to="/liverates">
+                    <NavLink to="/liverates">
                         Live Rates
                     </NavLink>
 

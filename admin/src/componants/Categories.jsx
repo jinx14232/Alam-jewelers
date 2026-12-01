@@ -1,6 +1,7 @@
 import { apiFetch } from '../../../shared/api'
 import Header from "./Header"
 import react from "react"
+import Loader from '../../../shared/Loader'
 
 export default function () {
 
@@ -9,6 +10,10 @@ export default function () {
         'men': 'Men',
         'newBorn': 'New Born'
     }
+
+    const [loadingCat, setLoadingCat] = react.useState(true)
+    const [loading, setLoading] = react.useState(false)
+    const [currentCategories, setCurrentCategories] = react.useState({})
 
     function handleSubmit(e) {
         e.preventDefault()
@@ -69,9 +74,6 @@ export default function () {
         }
     }
 
-    const [loading, setLoading] = react.useState(true)
-    const [currentCategories, setCurrentCategories] = react.useState({})
-
     react.useEffect(() => {
         async function getCategory() {
             try {
@@ -96,13 +98,12 @@ export default function () {
                 alert(error.message)
             }
             finally {
-                setLoading(false)
+                setLoadingCat(false)
             }
         }
 
-        setLoading(true)
+        setLoadingCat(true)
         getCategory()
-
 
     }, [])
 
@@ -110,6 +111,7 @@ export default function () {
 
     return (
         <>
+            {loading && <Loader variant='screen' message='Please Wait...' />}
             <div className="admin-page">
                 <Header
                     heading='Add New Categories'
@@ -162,7 +164,7 @@ export default function () {
 
                     <section className="form-section">
                         <h2>Current Categories</h2>
-                        {!loading &&
+                        {loadingCat ? <Loader variant='section' message='Loading Categories...' /> :
                             <>
                                 {
                                     Object.entries(currentCategories).map(([audience, cats]) => (
@@ -189,8 +191,6 @@ export default function () {
                         }
                     </section>
                 </section>
-
-
             </div>
 
         </>

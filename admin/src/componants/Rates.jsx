@@ -1,10 +1,8 @@
 import React from "react"
-import Loader from "./Loader.jsx"
+import Loader from "../../../shared/Loader";
 import { apiFetch } from '../../../shared/api'
 
 export default function Rates() {
-
-    const [changing, setChanging] = React.useState(false)
 
     const formatPKR = (price) =>
         new Intl.NumberFormat('en-PK', {
@@ -22,12 +20,14 @@ export default function Rates() {
     const [goldRates, setGoldRates] = React.useState([])
     const [iGoldRate, setIGoldRate] = React.useState(0)
     const [exRate, setExRate] = React.useState(0)
+    const [changing, setChanging] = React.useState(false)
+    const [loadindRates, setLoadindRates] = React.useState(false)
 
     React.useEffect(() => {
 
         async function geRates() {
             try {
-                setChanging(true)
+
                 const res = await apiFetch(`/admin/getRates`)
                 console.log('rates data ', res)
                 setGoldRates(
@@ -43,9 +43,10 @@ export default function Rates() {
                 console.log(error)
                 alert(error.message)
             } finally {
-                setChanging(false)
+                setLoadindRates(false)
             }
         }
+        setLoadindRates(true)
         geRates()
     }, [])
 
@@ -54,16 +55,8 @@ export default function Rates() {
         const purity = formData.get('purity')
         const rate = formData.get('rate')
 
-        setGoldRates(prev =>
-            prev.map(rateData =>
-                rateData.purity == purity ?
-                    { ...rateData, rate: rate } :
-                    rateData
-            )
-        )
-
+        setChanging(true)
         try {
-            setChanging(true)
             const result = await apiFetch('/admin/changeGoldRate', {
                 method: 'POST',
                 headers: {
@@ -75,6 +68,14 @@ export default function Rates() {
                 })
 
             })
+
+            setGoldRates(prev =>
+                prev.map(rateData =>
+                    rateData.purity == purity ?
+                        { ...rateData, rate: rate } :
+                        rateData
+                )
+            )
 
             alert(result.message)
 
@@ -88,10 +89,9 @@ export default function Rates() {
     async function handleIGoldSubmit(formData) {
 
         const rate = formData.get('rate')
-        setIGoldRate(rate)
 
+        setChanging(true)
         try {
-            setChanging(true)
             const res = await apiFetch('/admin/changeIGoldRate', {
                 method: 'POST',
                 headers: {
@@ -102,6 +102,7 @@ export default function Rates() {
                 })
 
             })
+            setIGoldRate(rate)
             alert(res.message)
 
         } catch (error) {
@@ -115,10 +116,8 @@ export default function Rates() {
     async function handleExcSubmit(formData) {
 
         const rate = formData.get('rate')
-        setExRate(rate)
-
+        setChanging(true)
         try {
-            setChanging(true)
             const res = await apiFetch('/admin/changeExcRate', {
                 method: 'POST',
                 headers: {
@@ -129,6 +128,7 @@ export default function Rates() {
                 })
 
             })
+            setExRate(rate)
 
             alert(res.message)
 
@@ -140,48 +140,57 @@ export default function Rates() {
         }
 
     }
-
     return (
         <>
-            {changing && <Loader />}
+            {changing &&
+                <Loader variant="screen" message="Changing Rate..." />
+            }
+
             <section className="add-form">
                 <section className="form-section">
                     <h2>Current Rates</h2>
-                    <section className="form-grid">
-                        {
-                            goldRates.map((data, id) =>
-                                <div className="overview rate-card" key={id}>
-                                    <span>{data.purity}K GOLD</span>
-                                    <h3>
-                                        {formatPKR(data.rate)}
-                                    </h3>
-                                    <small>Per Tola</small>
-                                </div>
-                            )
-                        }
-                        {
-                            <div className="overview rate-card">
-                                <span>International Gold</span>
-                                <h3>
-                                    {formatUSD(iGoldRate)}
-                                </h3>
-                                <small>Per ounze</small>
-                            </div>
-                        }
-                        {
-                            <div className="overview rate-card">
-                                <span>Dollar Rate</span>
-                                <h3>
-                                    {formatPKR(exRate)}
-                                </h3>
-                                <small>USK / PKR</small>
-                            </div>
-                        }
+                    <div className="container">
+                        {loadindRates ? <Loader variant="section" message="Loading Rates..." /> :
+                            <section className="form-grid">
+                                {
+                                    goldRates.map((data, id) =>
+                                        <div className="overview rate-card" key={id}>
+                                            <span>{data.purity}K GOLD</span>
+                                            <h3>
+                                                {formatPKR(data.rate)}
+                                            </h3>
+                                            <small>Per Tola</small>
+                                        </div>
+                                    )
+                                }
+                                {
+                                    <div className="overview rate-card">
+                                        <span>International Gold</span>
+                                        <h3>
+                                            {formatUSD(iGoldRate)}
+                                        </h3>
+                                        <small>Per ounze</small>
+                                    </div>
+                                }
+                                {
+                                    <div className="overview rate-card">
+                                        <span>Dollar Rate</span>
+                                        <h3>
+                                            {formatPKR(exRate)}
+                                        </h3>
+                                        <small>USK / PKR</small>
+                                    </div>
+                                }
 
-                    </section>
+                            </section>
+                        }
+                    </div>
                 </section>
 
-                <form className="form-section" action={handleGoldSubmit}>
+                <form className="form-section" onSubmit={(e) => {
+                    e.preventDefault();
+                    handleGoldSubmit(new FormData(e.currentTarget));
+                }}>
                     <h2>Change Gold Rate</h2>
                     <section className="form-grid">
                         <div className="form-field">
@@ -225,7 +234,10 @@ export default function Rates() {
 
                 </form>
 
-                <form className="form-section" action={handleIGoldSubmit}>
+                <form className="form-section" onSubmit={(e) => {
+                    e.preventDefault();
+                    handleIGoldSubmit(new FormData(e.currentTarget));
+                }}>
                     <h2>Change International Gold Rate</h2>
                     <section className="form-grid">
 
@@ -251,7 +263,10 @@ export default function Rates() {
 
                 </form>
 
-                <form className="form-section" action={handleExcSubmit}>
+                <form className="form-section" onSubmit={(e) => {
+                    e.preventDefault();
+                    handleExcSubmit(new FormData(e.currentTarget));
+                }}>
                     <h2>Change Dollar exchange Rate</h2>
                     <section className="form-grid">
 

@@ -1,8 +1,8 @@
-
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import ProductDetails from '../../../shared/ProductDetails.jsx';
 import { apiFetch } from '../../../shared/api.js';
+
 export default function ProductDetail() {
 
     const { id } = useParams();

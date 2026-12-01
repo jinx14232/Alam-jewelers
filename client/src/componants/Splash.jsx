@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import "../splash.css";
-import logoImg from '../assets/logo.png'
 
 
 export default function SplashScreen() {
@@ -17,30 +16,30 @@ export default function SplashScreen() {
 
   return (
     <>
-    {visible && 
-    <div className="splash-screen">
-      <div className="splash-content">
-        <img
-          src={logoImg}
-          alt="Logo"
-          className="splash-logo"
-        />
+      {visible &&
+        <div className="splash-screen">
+          <div className="splash-content">
+            <img
+              src='/logo.png'
+              alt="Logo"
+              className="splash-logo"
+            />
 
-        <h1>ALAM JEWELLERS</h1>
+            <h1>ALAM JEWELLERS</h1>
 
-        <div className="splash-divider"></div>
+            <div className="splash-divider"></div>
 
-        <p>
-          Shop #7A, Block #7, Bahria Town Phase 7–8,
-          Islamabad
-        </p>
+            <p>
+              Shop #7A, Block #7, Bahria Town Phase 7–8,
+              Islamabad
+            </p>
 
-        <p className="splash-phone">
-          0333 3867934 · 0313 5452115
-        </p>
-      </div>
-    </div>
-    }
+            <p className="splash-phone">
+              0333 3867934 · 0313 5452115
+            </p>
+          </div>
+        </div>
+      }
     </>
   );
 }

@@ -1,6 +1,6 @@
 import Header from "./Header"
 import react from "react"
-import Loader from "./Loader"
+import Loader from "../../../shared/Loader"
 import Inventory from "./Inventory"
 import { apiFetch } from '../../../shared/api'
 import Overview from "./Overview"
@@ -152,7 +152,7 @@ export default function () {
 
     return (
         <>
-            {(featuring || loadingFeat) && <Loader />}
+            {featuring && <Loader variant="screen" message="Updating Status.." />}
             <div className="admin-page">
 
                 <Header
@@ -166,6 +166,7 @@ export default function () {
                     products={ftProducts}
                     bars={ftBars}
                     onFeature={handleFeature}
+                    loading={loadingFeat}
                 />
 
                 <Inventory

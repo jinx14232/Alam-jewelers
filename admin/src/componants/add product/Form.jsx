@@ -3,14 +3,14 @@ import MaterialInfo from './MaterialInfo.jsx'
 import ImageUpload from '../ImageUpload.jsx'
 import Actions from '../Actions.jsx'
 import PreviewProduct from './PreviewProduct.jsx'
-import Loader from '../Loader.jsx'
 import VideoUpload from '../VideoUpload.jsx'
 import { apiFetch } from '../../../../shared/api.js'
 import { useState, useEffect } from 'react'
+import Loader from '../../../../shared/Loader.jsx'
 
 export default function ({ metals }) {
 
-    const [loading, setLoading] = useState(false)
+    const [submitting, setSubmitting] = useState(false)
 
     // ------forms-------
 
@@ -104,10 +104,10 @@ export default function ({ metals }) {
         e.preventDefault()
         setShowPreview(false)
 
-        setLoading(true)
+        setSubmitting(true)
 
         if (images.length === 0) {
-            setLoading(false)
+            setSubmitting(false)
             alert('Please select at least one product image.')
             return
         }
@@ -131,7 +131,7 @@ export default function ({ metals }) {
         } catch (e) {
             alert(e.message)
         } finally {
-            setLoading(false)
+            setSubmitting(false)
         }
     }
 
@@ -155,7 +155,7 @@ export default function ({ metals }) {
 
     return (
         <>
-            {loading && <Loader />}
+            {submitting && <Loader variant='screen' message='Adding Item...' />}
             <form className="add-form" onSubmit={handleSubmit}>
 
                 <BasicInfo

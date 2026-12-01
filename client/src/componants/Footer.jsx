@@ -1,5 +1,4 @@
 import '../style.css'
-import logoImg from '../assets/logo.png'
 
 function Footer() {
 
@@ -10,7 +9,7 @@ function Footer() {
   return (
     <footer className="foot" id="contact">
       <div className="wrap">
-        <img src={logoImg} className='logo-img' alt="logo" />
+        <img src='/logo.png' className='logo-img' alt="logo" />
         <h3>{BRAND}</h3>
         <p>{ADDRESS}</p>
         <p>{PHONES.join("  ·  ")}</p>

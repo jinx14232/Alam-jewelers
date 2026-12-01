@@ -2,7 +2,7 @@
 import { NavLink } from 'react-router-dom'
 import Header from './Header'
 import react from 'react'
-import Loader from './Loader'
+import Loader from '../../../shared/Loader'
 import InventoryCard from './InventoryCard'
 import { apiFetch } from '../../../shared/api'
 
@@ -98,7 +98,7 @@ export default function () {
 
     return (
         <>
-            {(deletingItems || featuring) && <Loader />}
+            {(deletingItems && <Loader variant='screen' message='Deleting Item...' />) || (featuring && <Loader variant='screen' message='Updating Feature Status' />)}
 
             <div className="admin-page">
                 <div className="bread-crumbs">
@@ -118,7 +118,7 @@ export default function () {
                     <section className="form-section">
                         <h2>Gold/Silver Bars</h2>
 
-                        {loading ? <Loader /> :
+                        {loading ? <Loader variant='section' message='Loading Bars...' /> :
                             <>
                                 {bars.length > 0 ?
                                     <div className="grid">

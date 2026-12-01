@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import InventoryCard from './InventoryCard';
-import Loader from './Loader';
+import Loader from '../../../shared/Loader';
 import { apiFetch } from '../../../shared/api'
 
 function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, setFeatureItems }) {
@@ -42,7 +42,7 @@ function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, set
     return (
         <>
 
-            {deletingItems && <Loader />}
+            {deletingItems && <Loader variant='screen' message='Deleting Item...' />}
 
             <section className="add-form">
 
@@ -68,7 +68,7 @@ function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, set
                     <div className="inventory">
                         <h2>Recent Uploads</h2>
 
-                        {loadingItems ? <Loader /> :
+                        {loadingItems ? <Loader variant='section' message='Loading Recent Uploads' /> :
 
                             items.length > 0 ?
                                 <>

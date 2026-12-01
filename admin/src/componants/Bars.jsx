@@ -2,7 +2,7 @@ import Header from "./Header"
 import { useState } from "react"
 import ImageUpload from "./ImageUpload"
 import Actions from "./Actions"
-import Loader from "./Loader"
+import Loader from "../../../shared/Loader"
 import { apiFetch } from '../../../shared/api'
 import PreviewBar from "./PreviewBar"
 export default function () {
@@ -87,7 +87,7 @@ export default function () {
     }
     return (
         <>
-            {loading && <Loader />}
+            {loading && <Loader variant="screen" message="Adding Bar..." />}
             <div className="admin-page">
                 <Header
                     heading='Add New Bar'

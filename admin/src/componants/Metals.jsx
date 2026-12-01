@@ -2,28 +2,28 @@ import { apiFetch } from '../../../shared/api'
 import Header from "./Header"
 import react from 'react'
 import Rates from "./Rates"
+import Loader from '../../../shared/Loader'
 
 export default function () {
 
     const [currentMetals, setCurrentMetals] = react.useState([])
-
+    const [loading, setLoading] = react.useState(true)
     react.useEffect(() => {
 
         async function getMetals() {
+            setLoading(true)
             try {
                 const result = await apiFetch(
                     `/metals`
                 )
-
                 setCurrentMetals(result.data)
-
             } catch (error) {
                 console.error(error)
                 alert(error.message)
+            } finally {
+                setLoading(false)
             }
-
         }
-
         getMetals()
 
     }, [])
@@ -42,19 +42,23 @@ export default function () {
                 <section className="add-form">
                     <section className="form-section">
                         <h2>Current Metals</h2>
-                        {currentMetals.map(metal => (
-                            <div className="category-group" key={metal.id}>
-                                <table>
-                                    <tbody>
+                        {loading ? <Loader variant='section' message='Loading Metals...' /> :
 
-                                        <tr>
-                                            <td>{metal.name}</td>
+                            currentMetals.map(metal => (
+                                <div className="category-group" key={metal.id}>
+                                    <table>
+                                        <tbody>
 
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        ))}
+                                            <tr>
+                                                <td>{metal.name}</td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            ))
+
+                        }
                     </section>
                 </section>
 

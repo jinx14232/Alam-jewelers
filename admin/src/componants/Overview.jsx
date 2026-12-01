@@ -1,5 +1,5 @@
 import react from "react"
-import Loader from "./Loader"
+import Loader from "../../../shared/Loader"
 import { apiFetch } from '../../../shared/api'
 
 export default function Overview({ tracker }) {
@@ -9,8 +9,8 @@ export default function Overview({ tracker }) {
 
     react.useEffect(() => {
         async function gettData() {
+            setLoading(true)
             try {
-
                 const result = await apiFetch(
                     '/admin/overview'
                 )
@@ -57,7 +57,7 @@ export default function Overview({ tracker }) {
                                 <p>Metals</p>
                             </div>
                         </section>
-                        : <Loader />}
+                        : <Loader variant="section" message="Loading Overview..." />}
 
                 </section>
                 <section className="form-section">
@@ -87,7 +87,7 @@ export default function Overview({ tracker }) {
                                 ))
                             }
                         </>
-                        : <Loader />}
+                        : <Loader variant="section" message="Loading Overview..." />}
 
                 </section>
             </section>

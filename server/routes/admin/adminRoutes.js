@@ -45,7 +45,7 @@ rounter.post('/addproduct', upload.fields([
         )
 
     } catch (e) {
-        console.error('Insert product error:', error)
+        console.error('Insert product error:', e)
         return errorResponse(
             res,
             'Could not insert product'
