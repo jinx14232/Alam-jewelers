@@ -2,41 +2,41 @@ import './details.css'
 import BreadCrumbs from './BreadCrumbs.jsx';
 import ProductGallery from './ProductGallery.jsx';
 import ProductInfo from './ProductInfo.jsx';
-import Loader from '../client/src/componants/Loader.jsx';
+import Loader from './Loader.jsx';
 export default function ProductDetails({
     loading,
     breadCrumbs,
     product,
     preview = false
-}){
-    return(
+}) {
+    return (
         <>
-        <section className={`${preview? 'preview-details': 'product-details'}`}>
+            <section className={`${preview ? 'preview-details' : 'product-details'}`}>
 
-            <BreadCrumbs
-                breadCrumbs= {breadCrumbs}
-            />
+                <BreadCrumbs
+                    breadCrumbs={breadCrumbs}
+                />
 
-            <div className="product-layout">
+                <div className="product-layout">
 
-                {loading ? <Loader /> :
-                    <>
-                        <ProductGallery
-                            images={product['images']}
-                            videoUrl={product['video_url']}
-                            preview={preview}
-                        />
+                    {loading ? <Loader /> :
+                        <>
+                            <ProductGallery
+                                images={product['images']}
+                                videoUrl={product['video_url']}
+                                preview={preview}
+                            />
 
-                        <ProductInfo
-                            product={product}
-                            preview={preview}
-                        />
-                    </>
-                }
+                            <ProductInfo
+                                product={product}
+                                preview={preview}
+                            />
+                        </>
+                    }
 
-            </div>
+                </div>
 
-        </section>
+            </section>
         </>
     )
 } 

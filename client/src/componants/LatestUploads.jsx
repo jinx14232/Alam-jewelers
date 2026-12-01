@@ -1,4 +1,4 @@
-import Loader from './Loader'
+import Loader from '../../../shared/Loader'
 import DetailProductCard from './DetailProductCard'
 import DetailBarCard from './DetailBarCard'
 import { apiFetch } from '../../../shared/api'
@@ -35,7 +35,7 @@ export default function LatestUploads() {
         <>
             <section className="home-section">
                 <h2>Latest Uploads</h2>
-                {loading ? <Loader /> :
+                {loading ? <Loader message='Loading Latest Uploads...' /> :
                     <div className="grid-wrap">
                         {
                             (recents.bars?.length == 0 &&

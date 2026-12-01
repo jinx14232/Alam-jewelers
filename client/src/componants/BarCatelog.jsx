@@ -1,5 +1,5 @@
 import Card from './Card.jsx'
-import Loader from './Loader.jsx'
+import Loader from '../../../shared/Loader.jsx'
 import React from 'react'
 import { apiFetch } from '../../../shared/api.js'
 function BarCatelog({ currentTab }) {
@@ -38,7 +38,7 @@ function BarCatelog({ currentTab }) {
                     <h2>Bars</h2>
                     <div className="orn" />
 
-                    {loadingBars ? <Loader /> :
+                    {loadingBars ? <Loader variant='section' message='Loading Bars...' /> :
 
                         <div className="grid-wrap">
 

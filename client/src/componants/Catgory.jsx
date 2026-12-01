@@ -1,7 +1,7 @@
 import Card from './Card.jsx'
 import Model from './Model.jsx'
 import { useState, useEffect } from 'react'
-import Loader from './Loader.jsx'
+import Loader from '../../../shared/Loader.jsx'
 
 function Catgory(props) {
 
@@ -76,9 +76,9 @@ function Catgory(props) {
                             )
                         )
                     }
-                    else{
+                    else {
                         //take bars of current tab
-                        items = items.filter(p=> p.metal == props.currentTab)
+                        items = items.filter(p => p.metal == props.currentTab)
                     }
 
                     if (props.allowFilter) {
@@ -91,7 +91,7 @@ function Catgory(props) {
                             <h2>{cat.name}</h2>
                             <div className="orn" />
 
-                            {props.loadingPro ? <Loader /> :
+                            {props.loadingPro ? <Loader message='Getting Products...' /> :
                                 <>
 
                                     <div className="grid-wrap">
@@ -113,7 +113,7 @@ function Catgory(props) {
 
                     )
 
-                }) : <Loader />}
+                }) : <Loader message='Loading Categories' />}
 
             </section>
 

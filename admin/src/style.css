@@ -37,6 +37,12 @@ html {
     scroll-behavior: smooth;
 }
 
+.loader p {
+    font-size: .9rem;
+    margin: 0;
+    color: #2d2422;
+}
+
 /* //------------------------------ */
 .admin-layout {
     display: flex;

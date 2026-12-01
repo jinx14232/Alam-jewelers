@@ -1,5 +1,5 @@
 import Card from './Card.jsx'
-import Loader from './Loader.jsx'
+import Loader from '../../../shared/Loader.jsx'
 import React from 'react'
 import Filter from './Filter.jsx'
 import { apiFetch } from '../../../shared/api'
@@ -132,7 +132,7 @@ function ProductCatelog(props) {
                             <h2>{cat.name}</h2>
                             <div className="orn" />
 
-                            {loadingPro ? <Loader /> :
+                            {loadingPro ? <Loader message='Loading Products...' /> :
 
                                 <div className="grid-wrap">
                                     {items.length == 0 && <p>No item found!</p>}
@@ -153,7 +153,7 @@ function ProductCatelog(props) {
 
                     )
 
-                }) : <Loader />}
+                }) : <Loader message='Loading Categories' />}
 
             </section>
 

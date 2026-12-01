@@ -2,7 +2,7 @@ import './details.css'
 import BreadCrumbs from './BreadCrumbs.jsx';
 import ProductGallery from './ProductGallery.jsx';
 import BarInfo from './BarInfo.jsx';
-import Loader from '../client/src/componants/Loader.jsx';
+import Loader from './Loader.jsx';
 export default function ProductDetails({
     loading,
     breadCrumbs,

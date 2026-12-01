@@ -7,7 +7,6 @@
     justify-content: center;
     gap: 15px;
     background: #97909234;
-    color: #2d2422;
     font-family: 'Jost', Arial, Helvetica, sans-serif;
 }
 
@@ -18,11 +17,6 @@
     border-top-color: #c29534;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
-}
-
-.loader p {
-    font-size: .9rem;
-    margin: 0;
 }
 
 @keyframes spin {

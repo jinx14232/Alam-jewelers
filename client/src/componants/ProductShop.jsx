@@ -1,5 +1,4 @@
 import Tabs from './Tabs.jsx'
-import react from 'react'
 import ProductCatelog from './ProductCatelog.jsx'
 import { tabsText } from '../Utility.js'
 import { useSearchParams } from 'react-router-dom'
@@ -21,7 +20,7 @@ function ProductShop() {
                 handleClick={(e) => {
                     if (currentTab == tabsText[e.currentTarget.innerText])
                         return
-                    setSearchParams({ tab: tabsText[e.currentTarget.innerText]})
+                    setSearchParams({ tab: tabsText[e.currentTarget.innerText] })
                 }
                 }
             />

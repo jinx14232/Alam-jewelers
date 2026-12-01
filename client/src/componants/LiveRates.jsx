@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../../shared/api'
-import Loader from './Loader';
+import Loader from '../../../shared/Loader';
 
 const formatPKR = (price) =>
     new Intl.NumberFormat('en-PK', {
@@ -18,10 +18,11 @@ const formatUSD = (price) =>
     }).format(price);
 
 function LiveRates() {
+
     const [rates, setRates] = useState(null);
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-
 
     useEffect(() => {
         async function loadRates() {
@@ -56,7 +57,7 @@ function LiveRates() {
                 </div>
 
                 {loading && !rates && (
-                    <Loader />
+                    <Loader message="Loading Current Rates..." />
                 )}
 
                 {error && (

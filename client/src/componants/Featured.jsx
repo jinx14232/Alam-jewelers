@@ -1,4 +1,4 @@
-import Loader from './Loader'
+import Loader from '../../../shared/Loader'
 import DetailProductCard from './DetailProductCard'
 import DetailBarCard from './DetailBarCard'
 import { apiFetch } from '../../../shared/api'
@@ -39,7 +39,7 @@ export default function Featured() {
                     <p>Look our Featured Collection</p>
                 </div>
 
-                {loading ? <Loader /> :
+                {loading ? <Loader message='Loading Featured Collection...' /> :
                     <div className="grid-wrap">
                         {
                             (recents.bars?.length == 0 &&
