@@ -282,6 +282,11 @@ html {
     margin-top: 36px;
 }
 
+.field-btns {
+    display: flex;
+    gap: 10px;
+}
+
 .form-section h2 {
     margin: 0 0 24px;
     padding-bottom: 14px;

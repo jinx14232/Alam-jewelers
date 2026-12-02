@@ -30,11 +30,17 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
     }
 
 
-    function addMetalDetailField(metalIndex) {
+    function addMetalDetailField(_metal) {
 
-        setForm(prev =>
-            prev.map((metal, i) =>
-                i == metalIndex ?
+        setForm(prev => {
+            if (prev.length == 0) return [{
+                ..._metal,
+                details: [
+                    { field: '', value: '' }
+                ]
+            }]
+            return prev.map((metal, i) =>
+                metal.id == _metal.id ?
                     {
                         ...metal,
                         details: [
@@ -44,9 +50,25 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
                     }
                     : metal
             )
+        }
         )
 
     }
+    function removeMetalDetailField(id) {
+        setForm(prev => {
+
+            return prev.map((metal, i) =>
+                metal.id == id ?
+                    {
+                        ...metal,
+                        details: metal.details.length > 1 ? metal.details.slice(0, -1) : metal.details
+                    }
+                    : metal
+            )
+        }
+        )
+    }
+    console.log(form)
 
     return (
         <>
@@ -73,13 +95,13 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
                 {selectedMetals.map((metal, index) => (
                     <section key={index} className="form-section">
                         <h2 className="partition sub-heading" >{metal.name} Details</h2>
-                        <p style={{color: "var(--muted)"}}>Write exact words you want in field and value (purtity: 21k) etc. <br /> This information will be show as it is to client site</p>
+                        <p style={{ color: "var(--muted)" }}>Write exact words you want in field and value (purtity: 21k) etc. <br /> This information will be show as it is to client site</p>
 
                         {
                             form.map((metalInfo, metalIdx) => {
 
                                 return (
-                                    metalInfo.metal_id == metal.id &&
+                                    metalInfo.id == metal.id &&
 
                                     <section className="form-grid" key={metalIdx}>
 
@@ -121,9 +143,15 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
                                 )
                             })
                         }
-                        <button className="btn filled" style={{ marginTop: '20px' }} onClick={(e) => { e.preventDefault(); addMetalDetailField(index) }}>
-                            + Add Field
-                        </button>
+
+                        <div className="field-btns">
+                            <button className="btn filled" style={{ marginTop: '20px' }} onClick={(e) => { e.preventDefault(); addMetalDetailField(metal) }}>
+                                + Add Field
+                            </button>
+                            <button className="btn filled" style={{ marginTop: '20px' }} onClick={(e) => { e.preventDefault(); removeMetalDetailField(metal.id) }}>
+                                Delete Field
+                            </button>
+                        </div>
 
                     </section>
                 ))}

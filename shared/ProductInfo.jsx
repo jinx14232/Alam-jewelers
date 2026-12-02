@@ -1,7 +1,7 @@
 import { useOutletContext } from 'react-router-dom'
 
 export default function ProductInfo({ product, preview = false }) {
-
+    console.log('product recieved for preview: ', product)
     const {
         addItemInCart,
         removeItemInCart,

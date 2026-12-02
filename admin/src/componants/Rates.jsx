@@ -51,7 +51,7 @@ export default function Rates() {
         geRates()
     }, [])
 
-    async function handleGoldSubmit(formData) {
+    async function handleGoldSubmit(formData, form) {
 
         const purity = formData.get('purity')
         const rate = formData.get('rate')
@@ -78,6 +78,8 @@ export default function Rates() {
                             rateData
                     )
                 )
+                form.reset()
+
             } else
                 toast(result.message, 'warning')
 
@@ -89,7 +91,7 @@ export default function Rates() {
             setChanging(false)
         }
     }
-    async function handleIGoldSubmit(formData) {
+    async function handleIGoldSubmit(formData, form) {
 
         const rate = formData.get('rate')
 
@@ -106,10 +108,11 @@ export default function Rates() {
 
             })
             if (res.success) {
-                toast(result.message)
+                toast(res.message)
                 setIGoldRate(rate)
+                form.reset()
             } else
-                toast(result.message, 'warning')
+                toast(res.message, 'warning')
 
         } catch (error) {
             toast(error.message, 'warning')
@@ -119,7 +122,7 @@ export default function Rates() {
         }
 
     }
-    async function handleExcSubmit(formData) {
+    async function handleExcSubmit(formData, form) {
 
         const rate = formData.get('rate')
         setChanging(true)
@@ -135,12 +138,11 @@ export default function Rates() {
 
             })
             if (res.success) {
-                toast(result.message)
+                toast(res.message)
                 setExRate(rate)
+                form.reset()
             } else
-                toast(result.message, 'warning')
-
-
+                toast(res.message, 'warning')
 
         } catch (error) {
             toast(error.message, 'warning')
@@ -199,7 +201,7 @@ export default function Rates() {
 
                 <form className="form-section" onSubmit={(e) => {
                     e.preventDefault();
-                    handleGoldSubmit(new FormData(e.currentTarget));
+                    handleGoldSubmit(new FormData(e.currentTarget), e.currentTarget);
                 }}>
                     <h2>Change Gold Rate</h2>
                     <section className="form-grid">
@@ -246,7 +248,7 @@ export default function Rates() {
 
                 <form className="form-section" onSubmit={(e) => {
                     e.preventDefault();
-                    handleIGoldSubmit(new FormData(e.currentTarget));
+                    handleIGoldSubmit(new FormData(e.currentTarget), e.currentTarget);
                 }}>
                     <h2>Change International Gold Rate</h2>
                     <section className="form-grid">
@@ -275,7 +277,7 @@ export default function Rates() {
 
                 <form className="form-section" onSubmit={(e) => {
                     e.preventDefault();
-                    handleExcSubmit(new FormData(e.currentTarget));
+                    handleExcSubmit(new FormData(e.currentTarget), e.currentTarget);
                 }}>
                     <h2>Change Dollar exchange Rate</h2>
                     <section className="form-grid">

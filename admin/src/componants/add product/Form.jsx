@@ -31,11 +31,12 @@ export default function ({ metals }) {
         setMetalInfo(prev => {
             return selectedMetals.map(metal => {
                 const existing = prev.find(
-                    item => item.metal_id === metal.id
+                    item => item.id === metal.id
                 );
 
                 return existing || {
-                    metal_id: metal.id,
+                    id: metal.id,
+                    name: metal.name,
                     details: [{ field: '', value: '' }]
                 };
             });
