@@ -2,6 +2,7 @@ import { apiFetch } from '../../../shared/api'
 import Header from "./Header"
 import react from "react"
 import Loader from '../../../shared/Loader'
+import { toast, confirmAction } from '../../../shared/notify'
 
 export default function () {
 
@@ -33,14 +34,16 @@ export default function () {
                         body: JSON.stringify(categories)
                     }
                 )
+                if (result.success) {
+                    toast(result.message)
+                    // Refresh categories
+                    window.location.reload()
 
-                alert(result.message)
+                } else toast(result.message, 'warning')
 
-                // Refresh categories
-                window.location.reload()
 
             } catch (err) {
-                alert(err.message)
+                toast(err.message, 'warning')
             }
             finally {
                 setLoading(false)
@@ -51,6 +54,15 @@ export default function () {
     }
 
     async function deleteCat(id) {
+
+        const confirmed = await confirmAction(
+            'Delete Category?',
+            'This action cannot be undone.',
+            'Yes, delete it'
+        )
+
+        if (!confirmed) return;
+
         setLoading(true)
 
         try {
@@ -61,13 +73,15 @@ export default function () {
                 }
             )
 
-            alert(result.message)
+            if (result.success) {
+                toast(result.message)
+                // Refresh categories
+                window.location.reload()
 
-            // Refresh categories
-            window.location.reload()
+            } else toast(result.message, 'warning')
 
         } catch (err) {
-            alert(err.message);
+            toast(err.message, 'warning');
         }
         finally {
             setLoading(false)
@@ -95,7 +109,7 @@ export default function () {
 
             } catch (error) {
                 console.error(error)
-                alert(error.message)
+                toast(error.message, 'warning')
             }
             finally {
                 setLoadingCat(false)

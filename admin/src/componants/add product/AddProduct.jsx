@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import Header from '../Header.jsx'
 import Form from './Form.jsx'
 import { apiFetch } from '../../../../shared/api.js'
+import { toast } from '../../../../shared/notify.js'
 
 export default function AddProduct() {
 
@@ -17,7 +18,7 @@ export default function AddProduct() {
             }
             catch (e) {
                 console.error('error mateials', e.message)
-                alert(e.message)
+                toast(e.message, 'warning')
             }
         }
 

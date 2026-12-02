@@ -1,4 +1,3 @@
-
 import './Loader.css'
 export default function Loader({
     variant = 'section',
@@ -9,5 +8,5 @@ export default function Loader({
             <div className="loader-spinner"></div>
             {message && <p>{message}</p>}
         </div>
-    );
+    )
 }

@@ -7,6 +7,7 @@ import VideoUpload from '../VideoUpload.jsx'
 import { apiFetch } from '../../../../shared/api.js'
 import { useState, useEffect } from 'react'
 import Loader from '../../../../shared/Loader.jsx'
+import { toast } from '../../../../shared/notify.js'
 
 export default function ({ metals }) {
 
@@ -66,7 +67,7 @@ export default function ({ metals }) {
                 setCategories(_categories)
 
             } catch (e) {
-                alert(e.message)
+                toast(e.message, 'warning')
 
             }
         }
@@ -108,7 +109,7 @@ export default function ({ metals }) {
 
         if (images.length === 0) {
             setSubmitting(false)
-            alert('Please select at least one product image.')
+            toast('Please select at least one product image.', 'warning')
             return
         }
 
@@ -121,15 +122,14 @@ export default function ({ metals }) {
                     body: data
                 }
             )
-
-            alert(result.message)
+            toast(result.message, !result.success && 'warning')
 
             if (result.success) {
                 handleCancel()
             }
 
         } catch (e) {
-            alert(e.message)
+            toast(e.message, 'warning')
         } finally {
             setSubmitting(false)
         }

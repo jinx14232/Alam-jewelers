@@ -1,6 +1,7 @@
 import react from "react"
 import Loader from "../../../shared/Loader"
 import { apiFetch } from '../../../shared/api'
+import { toast } from '../../../shared/notify'
 
 export default function Overview({ tracker }) {
 
@@ -18,7 +19,7 @@ export default function Overview({ tracker }) {
 
             } catch (error) {
                 console.error(error)
-                alert(error.message)
+                toast(error.message, 'warning')
             } finally {
                 setLoading(false)
             }

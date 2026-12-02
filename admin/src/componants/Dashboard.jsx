@@ -6,6 +6,8 @@ import { apiFetch } from '../../../shared/api'
 import Overview from "./Overview"
 import Featured from "./Featured"
 import { useState } from "react"
+import { toast, confirmAction } from '../../../shared/notify'
+
 
 export default function () {
 
@@ -37,7 +39,7 @@ export default function () {
 
             } catch (error) {
                 console.error(error)
-                alert(error.message)
+                toast(error.message, 'warning')
             } finally {
                 setLoadingInv(false)
             }
@@ -62,7 +64,7 @@ export default function () {
 
             } catch (error) {
                 console.error(error)
-                alert(error.message)
+                toast(error.message, 'warning')
             } finally {
                 setLoadingFeat(false)
             }
@@ -88,15 +90,16 @@ export default function () {
                 })
             })
 
-            alert(result.message)
-
-            //set local inventory
-            onFeature(item, isProduct)
+            if (result.success) {
+                toast(result.message)
+                onFeature(item, isProduct)
+            }
+            else toast(result.message, 'warning')
 
         } catch (error) {
 
             console.error(error)
-            alert(error.message)
+            toast(error.message, 'warning')
 
         } finally {
             setFeaturing(false)

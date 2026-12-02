@@ -3,6 +3,7 @@ import Header from "./Header"
 import react from 'react'
 import Rates from "./Rates"
 import Loader from '../../../shared/Loader'
+import { toast } from '../../../shared/notify'
 
 export default function () {
 
@@ -19,7 +20,7 @@ export default function () {
                 setCurrentMetals(result.data)
             } catch (error) {
                 console.error(error)
-                alert(error.message)
+                toast(error.message, 'warning')
             } finally {
                 setLoading(false)
             }

@@ -5,6 +5,8 @@ import Actions from "./Actions"
 import Loader from "../../../shared/Loader"
 import { apiFetch } from '../../../shared/api'
 import PreviewBar from "./PreviewBar"
+import { toast } from "../../../shared/notify"
+
 export default function () {
 
     const [selectedMetal, setSelectedMetal] = useState('gold')
@@ -52,7 +54,7 @@ export default function () {
 
         if (images.length === 0) {
             setLoading(false)
-            alert('Please select at least one product image.')
+            toast('Please select one Bar image.', 'warning')
             return
         }
 
@@ -70,7 +72,7 @@ export default function () {
                     body: data
                 }
             )
-            alert(result.message)
+            toast(result.message, !result.success && 'warning')
 
             if (result.success) {
                 handleCancel()
@@ -78,7 +80,7 @@ export default function () {
 
         } catch (e) {
             console.log('error sending product')
-            alert(e.error)
+            toast(e.message, 'warning')
         } finally {
             setLoading(false)
         }

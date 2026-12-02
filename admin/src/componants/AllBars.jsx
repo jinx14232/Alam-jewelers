@@ -5,6 +5,7 @@ import react from 'react'
 import Loader from '../../../shared/Loader'
 import InventoryCard from './InventoryCard'
 import { apiFetch } from '../../../shared/api'
+import { toast, confirmAction } from '../../../shared/notify'
 
 export default function () {
 
@@ -25,7 +26,7 @@ export default function () {
 
             } catch (e) {
                 console.log(error)
-                alert(e.message)
+                toast(e.message, 'warning')
             } finally {
                 setLoading(false)
             }
@@ -36,6 +37,14 @@ export default function () {
 
     async function handleDelete(item, _) {
 
+        const confirmed = await confirmAction(
+            'Delete Bar?',
+            'This action cannot be undone.',
+            'Yes, delete it'
+        )
+
+        if (!confirmed) return;
+
         setDeletingItems(true)
         try {
 
@@ -43,12 +52,15 @@ export default function () {
                 method: 'DELETE'
             })
 
-            alert(result.message)
-            setTracker(prev => prev + 1)
+            if (result.success) {
+                toast(result.message)
+                setTracker(prev => prev + 1)
+            } else
+                toast(result.message, 'warning')
 
         } catch (error) {
             console.log(error)
-            alert(error.message)
+            toast(error.message, 'warning')
         }
         finally {
             setDeletingItems(false)
@@ -72,14 +84,16 @@ export default function () {
                 })
             })
 
-            alert(result.message)
-
-            onFeature(bar)
+            if (result.success) {
+                toast(result.message)
+                onFeature(bar)
+            }
+            else toast(result.message, 'warning')
 
         } catch (error) {
 
             console.log(error)
-            alert(e.message)
+            toast(e.message, 'warning')
 
         } finally {
             setFeaturing(false)

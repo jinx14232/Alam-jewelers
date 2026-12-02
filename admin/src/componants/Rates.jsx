@@ -1,6 +1,7 @@
 import React from "react"
 import Loader from "../../../shared/Loader";
 import { apiFetch } from '../../../shared/api'
+import { toast } from '../../../shared/notify'
 
 export default function Rates() {
 
@@ -41,7 +42,7 @@ export default function Rates() {
 
             } catch (error) {
                 console.log(error)
-                alert(error.message)
+                toast(error.message, 'warning')
             } finally {
                 setLoadindRates(false)
             }
@@ -68,19 +69,21 @@ export default function Rates() {
                 })
 
             })
-
-            setGoldRates(prev =>
-                prev.map(rateData =>
-                    rateData.purity == purity ?
-                        { ...rateData, rate: rate } :
-                        rateData
+            if (result.success) {
+                toast(result.message)
+                setGoldRates(prev =>
+                    prev.map(rateData =>
+                        rateData.purity == purity ?
+                            { ...rateData, rate: rate } :
+                            rateData
+                    )
                 )
-            )
+            } else
+                toast(result.message, 'warning')
 
-            alert(result.message)
 
         } catch (error) {
-            alert(error.message)
+            toast(error.message, 'warning')
             console.log(error)
         } finally {
             setChanging(false)
@@ -102,11 +105,14 @@ export default function Rates() {
                 })
 
             })
-            setIGoldRate(rate)
-            alert(res.message)
+            if (res.success) {
+                toast(result.message)
+                setIGoldRate(rate)
+            } else
+                toast(result.message, 'warning')
 
         } catch (error) {
-            alert(error.message)
+            toast(error.message, 'warning')
             console.log(error)
         } finally {
             setChanging(false)
@@ -128,12 +134,16 @@ export default function Rates() {
                 })
 
             })
-            setExRate(rate)
+            if (res.success) {
+                toast(result.message)
+                setExRate(rate)
+            } else
+                toast(result.message, 'warning')
 
-            alert(res.message)
+
 
         } catch (error) {
-            alert(error.message)
+            toast(error.message, 'warning')
             console.log(error)
         } finally {
             setChanging(false)

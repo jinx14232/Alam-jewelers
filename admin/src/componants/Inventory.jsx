@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom'
 import InventoryCard from './InventoryCard';
 import Loader from '../../../shared/Loader';
 import { apiFetch } from '../../../shared/api'
+import { toast, confirmAction } from '../../../shared/notify'
 
 function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, setFeatureItems }) {
 
@@ -14,6 +15,14 @@ function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, set
 
     async function handleDelete(item, isProduct) {
 
+        const confirmed = await confirmAction(
+            'Delete Item?',
+            'This action cannot be undone.',
+            'Yes, delete it'
+        )
+
+        if (!confirmed) return;
+
         setDeletingItems(true)
         try {
 
@@ -21,18 +30,20 @@ function Inventory({ products, bars, loadingItems, setInvTracker, onFeature, set
                 method: 'DELETE'
             })
 
-            alert(result.message)
+            if (result.success) {
+                toast(result.message)
+                //filtering existing featured items, because items will not change otherwise
+                if (item.isFeatured)
+                    setFeatureItems(item.id, isProduct)
 
-            //filtering existing featured items, because items will not change otherwise
-            if (item.isFeatured)
-                setFeatureItems(item.id, isProduct)
-
-            //refetch the items
-            setInvTracker(prev => prev + 1)
+                //refetch the items
+                setInvTracker(prev => prev + 1)
+            } else
+                toast(result.message, 'warning')
 
         } catch (error) {
             console.log(error)
-            alert(error.message)
+            toast(error.message, 'warning')
         }
         finally {
             setDeletingItems(false)

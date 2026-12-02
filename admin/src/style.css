@@ -43,6 +43,10 @@ html {
     color: #2d2422;
 }
 
+.swal2-popup {
+    font-family: 'Jost' !important;
+}
+
 /* //------------------------------ */
 .admin-layout {
     display: flex;
