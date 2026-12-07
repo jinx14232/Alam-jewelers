@@ -1,6 +1,7 @@
 import ProductDetails from "../../../../shared/ProductDetails"
 
 export default function ({
+    ref,
     basicInfo,
     category,
     metals,
@@ -37,6 +38,7 @@ export default function ({
     return (
         <>
             <ProductDetails
+                ref={ref}
                 loading={false}
                 breadCrumbs={breadCrumbs}
                 product={product}

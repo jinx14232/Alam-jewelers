@@ -1,12 +1,12 @@
 
-export default function BasicInfo({form, setForm, categoriesGroup}) {
+export default function BasicInfo({ form, setForm, categoriesGroup }) {
     const genderText = {
-    'women': 'Women',
-    'men': 'Men',
-    'newBorn': 'New Born'
-  }
+        'women': 'Women',
+        'men': 'Men',
+        'newBorn': 'New Born'
+    }
 
-  function handleBasicInfoChange(e) {
+    function handleBasicInfoChange(e) {
         const { name, value } = e.target
 
         setForm(prev => ({
@@ -133,9 +133,7 @@ export default function BasicInfo({form, setForm, categoriesGroup}) {
                         <small className="character-count muted">
                             {form.description.length}/500
                         </small>
-
                     </div>
-                
                 </div>
             </section>
 

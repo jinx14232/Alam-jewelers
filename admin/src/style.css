@@ -5,13 +5,13 @@
     --gold-light: #e7d8b8;
     --ink: #25241f;
     --muted: #77766f;
+    --muted-li: #77766f8e;
     --line: #e8e4dc;
     --surface: #ffffff;
     --page: #f7f6f2;
     --maroon: #33030a;
     --cream: #faf5ea;
     --card: #faf5ea;
-    --mute: #77766f;
     --wtsapp: #25805a;
 
 }
@@ -704,7 +704,7 @@ html {
     }
 
     .data>.meta {
-        color: var(--mute);
+        color: var(--muted);
     }
 
     .product-action {
@@ -740,12 +740,31 @@ html {
     color: var(--muted);
 }
 
-.empty-inventory {
+.error-state,
+.empty-state {
     text-align: center;
     padding: 30px;
-    font-size: 1.3rem;
     color: var(--muted);
+
+    h3 {
+        font-size: 1.7rem;
+        margin-bottom: 5px;
+    }
 }
+
+.error-state>button {
+    padding: 5px 10px;
+    background: var(--muted-li);
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50%;
+    margin-top: 5px;
+}
+
+.error-state>h3 {
+    color: rgb(145, 5, 5);
+}
+
 
 .view-all {
     text-wrap: nowrap;
@@ -791,7 +810,7 @@ html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scroll-snap-type: x proximity;
-    scrollbar-color: var(--mute) transparent;
+    scrollbar-color: var(--muted) transparent;
 }
 
 /* Responsive layout */
@@ -950,6 +969,6 @@ html {
     background: none;
     border: 0;
     font-size: 1.8rem;
-    color: var(--mute);
+    color: var(--muted);
     z-index: 2
 }

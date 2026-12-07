@@ -9,22 +9,29 @@ export default function AddProduct() {
 
 
     const [metals, setMetals] = useState([])
+    const [loadingMetals, setLoadingMetals] = useState(true)
+    const [metalError, setMetalError] = useState(null)
+
     useEffect(() => {
-
-        async function getMetals() {
-            try {
-                const data = await apiFetch('/metals')
-                setMetals(data.data)
-            }
-            catch (e) {
-                console.error('error mateials', e.message)
-                toast(e.message, 'warning')
-            }
-        }
-
         getMetals()
-
     }, [])
+
+    async function getMetals() {
+        try {
+            setLoadingMetals(true)
+            setMetalError(null)
+            const data = await apiFetch('/metals')
+            setMetals(data.data)
+        }
+        catch (e) {
+            setLoadingMetals(e.message)
+            toast(e.message, 'warning')
+        }
+        finally {
+            setLoadingMetals(false)
+        }
+    }
+
 
     return (
         <>
@@ -35,6 +42,9 @@ export default function AddProduct() {
                 />
                 <Form
                     metals={metals}
+                    loadingMetals={loadingMetals}
+                    metalError={metalError}
+                    getMetals={getMetals}
                 />
             </div>
         </>

@@ -32,7 +32,6 @@ app.get('/rawCategories', (req, res) => {
         const categories = db.prepare(`
             SELECT * FROM categories
         `).all()
-
         return successResponse(res, "Fetched Raw Categories", categories)
 
     } catch (error) {

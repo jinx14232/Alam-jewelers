@@ -4,6 +4,7 @@ import ProductGallery from './ProductGallery.jsx';
 import ProductInfo from './ProductInfo.jsx';
 import Loader from './Loader.jsx';
 export default function ProductDetails({
+    ref,
     loading,
     breadCrumbs,
     product,
@@ -11,7 +12,7 @@ export default function ProductDetails({
 }) {
     return (
         <>
-            <section className={`${preview ? 'preview-details' : 'product-details'}`}>
+            <section ref={ref} className={`${preview ? 'preview-details' : 'product-details'}`}>
 
                 <BreadCrumbs
                     breadCrumbs={breadCrumbs}

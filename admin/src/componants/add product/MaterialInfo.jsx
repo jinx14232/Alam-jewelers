@@ -1,5 +1,7 @@
+import Loader from "../../../../shared/Loader"
+import { EmptyState, ErrorState } from '../../../../shared/StateMessages.jsx'
 
-export default function MaterialInfo({ form, setForm, metals, selectedMetals, changeSelectedMetals }) {
+export default function MaterialInfo({ form, setForm, metals, loadingMetals, metalError, getMetals, selectedMetals, changeSelectedMetals }) {
 
     const handleMetalCheck = (mat) => {
         changeSelectedMetals((prevSelected) =>
@@ -28,7 +30,6 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
             )
         )
     }
-
 
     function addMetalDetailField(_metal) {
 
@@ -68,7 +69,6 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
         }
         )
     }
-    console.log(form)
 
     return (
         <>
@@ -77,18 +77,27 @@ export default function MaterialInfo({ form, setForm, metals, selectedMetals, ch
                 <div className="metal-selection">
                     <p>Choose metals from following:</p>
                     <div className="metals">
-                        {metals.map((metal) => (
-                            <div key={metal.name} className="metal">
-                                <label>
-                                    <input
-                                        type="checkbox"
-                                        checked={selectedMetals.some(mat => mat.id == metal.id)}
-                                        onChange={() => handleMetalCheck(metal)}
-                                    />
-                                    <span>{metal.name}</span>
-                                </label>
-                            </div>
-                        ))}
+                        {loadingMetals ? <Loader message="Loading Metals..." /> :
+                            metalError ?
+                                <ErrorState
+                                    message={metalError}
+                                    onRetry={getMetals}
+                                /> :
+
+                                metals.map((metal) => (
+                                    <div key={metal.name} className="metal">
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedMetals.some(mat => mat.id == metal.id)}
+                                                onChange={() => handleMetalCheck(metal)}
+                                            />
+                                            <span>{metal.name}</span>
+                                        </label>
+                                    </div>
+                                ))
+                        }
+
                     </div>
                 </div>
 

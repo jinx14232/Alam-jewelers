@@ -6,7 +6,7 @@ import { apiFetch } from '../../../shared/api'
 import Overview from "./Overview"
 import Featured from "./Featured"
 import { useState } from "react"
-import { toast, confirmAction } from '../../../shared/notify'
+import { toast } from '../../../shared/notify'
 
 
 export default function () {
@@ -15,70 +15,31 @@ export default function () {
     const [loadingFeat, setLoadingFeat] = react.useState(true)
     const [featuring, setFeaturing] = useState(false)
 
+    const [featureError, setFeatureError] = useState(null)
+    const [invError, setInvError] = useState(null)
+
     const [products, setProducts] = react.useState([])
     const [bars, setBras] = react.useState([])
-
     const [ftProducts, setFtProducts] = react.useState([])
     const [ftBars, setFtBras] = react.useState([])
 
     const [invTracker, setInvTracker] = react.useState(0)
 
     react.useEffect(() => {
-        setLoadingInv(true)
-        async function gettInv() {
-
-            try {
-
-                const result = await apiFetch(
-                    '/admin/inventory?limit=5'
-                )
-
-                console.log('recieved data: ', result)
-                setProducts(result.data.products)
-                setBras(result.data.bars)
-
-            } catch (error) {
-                console.error(error)
-                toast(error.message, 'warning')
-            } finally {
-                setLoadingInv(false)
-            }
-        }
         gettInv()
     }, [invTracker])
 
-    //getting feature products once
     react.useEffect(() => {
-        setLoadingFeat(true)
-        async function getFeat() {
-
-            try {
-
-                const result = await apiFetch(
-                    '/admin/featureItems'
-                )
-
-                console.log('recieved features: ', result)
-                setFtProducts(result.data.products)
-                setFtBras(result.data.bars)
-
-            } catch (error) {
-                console.error(error)
-                toast(error.message, 'warning')
-            } finally {
-                setLoadingFeat(false)
-            }
-        }
         getFeat()
     }, [])
 
 
     async function handleFeature(item, isProduct) {
 
-        setFeaturing(true)
         item = { ...item, isFeatured: !item.isFeatured }
-        try {
 
+        try {
+            setFeaturing(true)
             const result = await apiFetch(isProduct ? `/admin/updateFeatureProduct` : `/admin/updateFeatureBar`, {
                 method: 'PATCH',
                 headers: {
@@ -98,7 +59,7 @@ export default function () {
 
         } catch (error) {
 
-            console.error(error)
+            console.log(error)
             toast(error.message, 'warning')
 
         } finally {
@@ -137,6 +98,7 @@ export default function () {
 
         }
     }
+
     //also call when deleting an item
     function setFeatureItems(id, isProduct) {
         if (isProduct)
@@ -156,6 +118,7 @@ export default function () {
     return (
         <>
             {featuring && <Loader variant="screen" message="Updating Status.." />}
+
             <div className="admin-page">
 
                 <Header
@@ -169,12 +132,16 @@ export default function () {
                     products={ftProducts}
                     bars={ftBars}
                     onFeature={handleFeature}
+                    featureError={featureError}
                     loading={loadingFeat}
+                    refresh={getFeat}
                 />
 
                 <Inventory
                     products={products}
                     bars={bars}
+                    invError={invError}
+                    refresh={gettInv}
                     loadingItems={loadingInv}
                     setInvTracker={setInvTracker}
                     onFeature={handleFeature}
@@ -184,4 +151,41 @@ export default function () {
             </div>
         </>
     )
+
+    async function getFeat() {
+        try {
+            setLoadingFeat(true)
+            setFeatureError(null)
+            const result = await apiFetch(
+                '/admin/featureItems'
+            )
+            setFtProducts(result.data.products)
+            setFtBras(result.data.bars)
+
+        } catch (error) {
+            console.error(error)
+            setFeatureError(error.message)
+            toast(error.message, 'warning')
+        } finally {
+            setLoadingFeat(false)
+        }
+    }
+
+    async function gettInv() {
+        try {
+            setLoadingInv(true)
+            setInvError(null)
+            const result = await apiFetch(
+                '/admin/inventory?limit=5'
+            )
+            setProducts(result.data.products)
+            setBras(result.data.bars)
+
+        } catch (error) {
+            setInvError(error.message)
+            toast(error.message, 'warning')
+        } finally {
+            setLoadingInv(false)
+        }
+    }
 }

@@ -5,13 +5,14 @@ import Actions from '../Actions.jsx'
 import PreviewProduct from './PreviewProduct.jsx'
 import VideoUpload from '../VideoUpload.jsx'
 import { apiFetch } from '../../../../shared/api.js'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Loader from '../../../../shared/Loader.jsx'
 import { toast } from '../../../../shared/notify.js'
 
-export default function ({ metals }) {
+export default function ({ metals, loadingMetals, metalError, getMetals }) {
 
     const [submitting, setSubmitting] = useState(false)
+    const previewRef = useRef(null)
 
     // ------forms-------
 
@@ -26,6 +27,13 @@ export default function ({ metals }) {
     })
 
     const [metalInfo, setMetalInfo] = useState([])
+    const [images, setImages] = useState([])
+    const [video, setVideo] = useState('')
+
+    const [showPreview, setShowPreview] = useState(false)
+
+    //------------use effetcts-----------------
+
     //initialize metal info with ids
     useEffect(() => {
         setMetalInfo(prev => {
@@ -43,12 +51,6 @@ export default function ({ metals }) {
         });
     }, [selectedMetals])
 
-    const [images, setImages] = useState([])
-    const [video, setVideo] = useState('')
-
-    //------------------------------------------------
-
-    //------------get categories-----------------
     const [categoriesGroup, setCategories] = useState({})
 
     useEffect(() => {
@@ -76,14 +78,19 @@ export default function ({ metals }) {
 
     }, [])
 
-    //--------------------------
-    //---------------preview--------------------
+    useEffect(() => {
+        if (showPreview && previewRef.current) {
+            previewRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            })
+        }
+    }, [showPreview])
+
+    //---------------preview images videos--------------------
 
     const [previewImages, setPreviewImages] = useState([])
-    const [previewVideo, setPreviewVideo] = useState('')
-
-
-    const [showPreview, setShowPreview] = useState(false)
+    const [previewVideo, setPreviewVideo] = useState('') //only url
 
     function createProductData() {
         const data = new FormData()
@@ -101,6 +108,7 @@ export default function ({ metals }) {
 
         return data
     }
+
     //---------------------------
     async function handleSubmit(e) {
         e.preventDefault()
@@ -149,6 +157,7 @@ export default function ({ metals }) {
         setVideo(null)
         setSelectedMetals([])
     }
+
     //for preview
     function getCategoryNameFromId(id) {
         return categoriesGroup[basicInfo.gender]?.find(cV => cV.id == id)?.name || '';
@@ -157,6 +166,7 @@ export default function ({ metals }) {
     return (
         <>
             {submitting && <Loader variant='screen' message='Adding Item...' />}
+
             <form className="add-form" onSubmit={handleSubmit}>
 
                 <BasicInfo
@@ -169,6 +179,9 @@ export default function ({ metals }) {
                     form={metalInfo}
                     setForm={setMetalInfo}
                     metals={metals}
+                    loadingMetals={loadingMetals}
+                    metalError={metalError}
+                    getMetals={getMetals}
                     selectedMetals={selectedMetals}
                     changeSelectedMetals={setSelectedMetals}
                 />
@@ -191,11 +204,13 @@ export default function ({ metals }) {
 
                 <Actions
                     handleCancel={handleCancel}
-                    handlePreview={() => setShowPreview(prev => !prev)}
+                    handlePreview={() => setShowPreview(prev => !prev)
+                    }
                 />
 
                 {showPreview &&
                     <PreviewProduct
+                        ref={previewRef}
                         basicInfo={basicInfo}
                         category={getCategoryNameFromId(basicInfo.category_id)}
                         metals={metalInfo}

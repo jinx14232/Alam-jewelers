@@ -2,6 +2,7 @@ import React from "react"
 import Loader from "../../../shared/Loader";
 import { apiFetch } from '../../../shared/api'
 import { toast } from '../../../shared/notify'
+import { ErrorState } from "../../../shared/StateMessages";
 
 export default function Rates() {
 
@@ -21,33 +22,13 @@ export default function Rates() {
     const [goldRates, setGoldRates] = React.useState([])
     const [iGoldRate, setIGoldRate] = React.useState(0)
     const [exRate, setExRate] = React.useState(0)
+
     const [changing, setChanging] = React.useState(false)
     const [loadindRates, setLoadindRates] = React.useState(false)
 
+    const [rateError, setRateError] = React.useState(null)
+
     React.useEffect(() => {
-
-        async function geRates() {
-            try {
-
-                const res = await apiFetch(`/admin/getRates`)
-                console.log('rates data ', res)
-                setGoldRates(
-                    [18, 20, 21, 22, 24].map(purity => ({
-                        purity,
-                        rate: res.data[`price_${purity}`]
-                    }))
-                )
-                setIGoldRate(res.data['international_rate'])
-                setExRate(res.data['exchange_rate'])
-
-            } catch (error) {
-                console.log(error)
-                toast(error.message, 'warning')
-            } finally {
-                setLoadindRates(false)
-            }
-        }
-        setLoadindRates(true)
         geRates()
     }, [])
 
@@ -163,38 +144,44 @@ export default function Rates() {
                     <h2>Current Rates</h2>
                     <div className="container">
                         {loadindRates ? <Loader variant="section" message="Loading Rates..." /> :
-                            <section className="form-grid">
-                                {
-                                    goldRates.map((data, id) =>
-                                        <div className="overview rate-card" key={id}>
-                                            <span>{data.purity}K GOLD</span>
-                                            <h3>
-                                                {formatPKR(data.rate)}
-                                            </h3>
-                                            <small>Per Tola</small>
-                                        </div>
-                                    )
-                                }
-                                {
-                                    <div className="overview rate-card">
-                                        <span>International Gold</span>
-                                        <h3>
-                                            {formatUSD(iGoldRate)}
-                                        </h3>
-                                        <small>Per ounze</small>
-                                    </div>
-                                }
-                                {
-                                    <div className="overview rate-card">
-                                        <span>Dollar Rate</span>
-                                        <h3>
-                                            {formatPKR(exRate)}
-                                        </h3>
-                                        <small>USK / PKR</small>
-                                    </div>
-                                }
+                            rateError ?
+                                <ErrorState
+                                    message={rateError}
+                                    onRetry={geRates}
+                                /> :
+                                <section className="form-grid">
+                                    {
 
-                            </section>
+                                        goldRates.map((data, id) =>
+                                            <div className="overview rate-card" key={id}>
+                                                <span>{data.purity}K GOLD</span>
+                                                <h3>
+                                                    {formatPKR(data.rate)}
+                                                </h3>
+                                                <small>Per Tola</small>
+                                            </div>
+                                        )
+                                    }
+                                    {
+                                        <div className="overview rate-card">
+                                            <span>International Gold</span>
+                                            <h3>
+                                                {formatUSD(iGoldRate)}
+                                            </h3>
+                                            <small>Per ounze</small>
+                                        </div>
+                                    }
+                                    {
+                                        <div className="overview rate-card">
+                                            <span>Dollar Rate</span>
+                                            <h3>
+                                                {formatPKR(exRate)}
+                                            </h3>
+                                            <small>USK / PKR</small>
+                                        </div>
+                                    }
+
+                                </section>
                         }
                     </div>
                 </section>
@@ -308,4 +295,25 @@ export default function Rates() {
             </section>
         </>
     )
+    async function geRates() {
+        try {
+            setLoadindRates(true)
+            setRateError(null)
+            const res = await apiFetch(`/admin/getRates`)
+            setGoldRates(
+                [18, 20, 21, 22, 24].map(purity => ({
+                    purity,
+                    rate: res.data[`price_${purity}`]
+                }))
+            )
+            setIGoldRate(res.data['international_rate'])
+            setExRate(res.data['exchange_rate'])
+
+        } catch (error) {
+            setRateError(error.message)
+            toast(error.message, 'warning')
+        } finally {
+            setLoadindRates(false)
+        }
+    }
 }

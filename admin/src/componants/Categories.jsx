@@ -3,6 +3,7 @@ import Header from "./Header"
 import react from "react"
 import Loader from '../../../shared/Loader'
 import { toast, confirmAction } from '../../../shared/notify'
+import { ErrorState, EmptyState } from '../../../shared/StateMessages'
 
 export default function () {
 
@@ -13,17 +14,19 @@ export default function () {
     }
 
     const [loadingCat, setLoadingCat] = react.useState(true)
-    const [loading, setLoading] = react.useState(false)
+    const [action, setAction] = react.useState(false)
     const [currentCategories, setCurrentCategories] = react.useState({})
+    const [refresh, setRefresh] = react.useState(0)
+    const [catError, setCatError] = react.useState(null)
 
     function handleSubmit(e) {
         e.preventDefault()
-        setLoading(true)
         const formData = new FormData(e.target)
         const categories = Object.fromEntries(formData)
 
         async function addCategory() {
             try {
+                setAction(true)
                 const result = await apiFetch(
                     '/admin/addCategory',
                     {
@@ -36,17 +39,15 @@ export default function () {
                 )
                 if (result.success) {
                     toast(result.message)
-                    // Refresh categories
-                    window.location.reload()
+                    setRefresh(prev => prev + 1)
 
                 } else toast(result.message, 'warning')
-
 
             } catch (err) {
                 toast(err.message, 'warning')
             }
             finally {
-                setLoading(false)
+                setAction(false)
             }
         }
         addCategory()
@@ -63,9 +64,9 @@ export default function () {
 
         if (!confirmed) return;
 
-        setLoading(true)
-
         try {
+            setAction(true)
+
             const result = await apiFetch(
                 `/admin/category/${id}`,
                 {
@@ -75,8 +76,7 @@ export default function () {
 
             if (result.success) {
                 toast(result.message)
-                // Refresh categories
-                window.location.reload()
+                setRefresh(prev => prev + 1)
 
             } else toast(result.message, 'warning')
 
@@ -84,48 +84,46 @@ export default function () {
             toast(err.message, 'warning');
         }
         finally {
-            setLoading(false)
+            setAction(false)
         }
     }
 
     react.useEffect(() => {
-        async function getCategory() {
-            try {
-                const result = await apiFetch(
-                    `/rawCategories`
-                )
-
-                const groupedCategories = result.data.reduce((acc, cat) => {
-                    if (!acc[cat.audience]) {
-                        acc[cat.audience] = [];
-                    }
-
-                    acc[cat.audience].push(cat);
-
-                    return acc;
-                }, {});
-
-                setCurrentCategories(groupedCategories)
-
-            } catch (error) {
-                console.error(error)
-                toast(error.message, 'warning')
-            }
-            finally {
-                setLoadingCat(false)
-            }
-        }
-
-        setLoadingCat(true)
         getCategory()
+    }, [refresh])
 
-    }, [])
+    async function getCategory() {
+        try {
+            setLoadingCat(true)
+            setCatError(null)
+            const result = await apiFetch(
+                `/rawCategories`
+            )
 
+            const groupedCategories = result.data.reduce((acc, cat) => {
+                if (!acc[cat.audience]) {
+                    acc[cat.audience] = [];
+                }
 
+                acc[cat.audience].push(cat);
+
+                return acc;
+            }, {});
+
+            setCurrentCategories(groupedCategories)
+
+        } catch (error) {
+            setCatError(error.message)
+            toast(error.message, 'warning')
+        }
+        finally {
+            setLoadingCat(false)
+        }
+    }
 
     return (
         <>
-            {loading && <Loader variant='screen' message='Please Wait...' />}
+            {action && <Loader variant='screen' message='Please Wait...' />}
             <div className="admin-page">
                 <Header
                     heading='Add New Categories'
@@ -179,29 +177,41 @@ export default function () {
                     <section className="form-section">
                         <h2>Current Categories</h2>
                         {loadingCat ? <Loader variant='section' message='Loading Categories...' /> :
-                            <>
-                                {
-                                    Object.entries(currentCategories).map(([audience, cats]) => (
-                                        <div className="category-group" key={audience}>
-                                            <table>
-                                                <thead>
-                                                    <tr>
-                                                        <th>{Audience[audience]}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {cats.map(cat => (
-                                                        <tr key={cat.id}>
-                                                            <td>{cat.name}</td>
-                                                            <td><button onClick={() => deleteCat(cat.id)} >delete</button></td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    ))
-                                }
-                            </>
+                            catError ?
+                                <ErrorState
+                                    message={catError}
+                                    onRetry={getCategory}
+                                /> :
+                                <>
+                                    {
+
+                                        Object.entries(currentCategories).length == 0 ?
+
+                                            <EmptyState
+                                                title='No catgeories found!'
+                                                message="There are no categories to display!"
+                                            /> :
+                                            Object.entries(currentCategories).map(([audience, cats]) => (
+                                                <div className="category-group" key={audience}>
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th>{Audience[audience]}</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {cats.map(cat => (
+                                                                <tr key={cat.id}>
+                                                                    <td>{cat.name}</td>
+                                                                    <td><button onClick={() => deleteCat(cat.id)} >delete</button></td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            ))
+                                    }
+                                </>
                         }
                     </section>
                 </section>
