@@ -6,6 +6,7 @@ import Loader from '../../../shared/Loader'
 import InventoryCard from './InventoryCard'
 import { apiFetch } from '../../../shared/api'
 import { toast, confirmAction } from '../../../shared/notify'
+import { EmptyState, ErrorState } from '../../../shared/StateMessages'
 
 export default function () {
 
@@ -16,23 +17,10 @@ export default function () {
     const [deletingItems, setDeletingItems] = react.useState(false)
     const [featuring, setFeaturing] = react.useState(false)
 
+    const [barError, setBarError] = react.useState(null)
+
     react.useEffect(() => {
-
-        async function getBars() {
-            try {
-                const result = await apiFetch(`/admin/allBars`)
-
-                setBars(result.data)
-
-            } catch (e) {
-                console.log(error)
-                toast(e.message, 'warning')
-            } finally {
-                setLoading(false)
-            }
-        }
         getBars()
-
     }, [tracker])
 
     async function handleDelete(item, _) {
@@ -133,28 +121,34 @@ export default function () {
                         <h2>Gold/Silver Bars</h2>
 
                         {loading ? <Loader variant='section' message='Loading Bars...' /> :
-                            <>
-                                {bars.length > 0 ?
-                                    <div className="grid">
+                            barError ?
+                                <ErrorState
+                                    message={barError}
+                                    onRetry={getBars}
+                                /> :
+                                <>
+                                    {bars.length > 0 ?
+                                        <div className="grid">
 
-                                        {
-                                            bars.map((item, id) => (
-                                                <InventoryCard
-                                                    key={id}
-                                                    item={item}
-                                                    isProduct={false}
-                                                    handleDelete={handleDelete}
-                                                    handleFeature={handleFeature}
-                                                />
-                                            ))
-                                        }
-                                    </div>
-                                    :
-                                    <p className="empty-inventory">
-                                        No items found.
-                                    </p>
-                                }
-                            </>
+                                            {
+                                                bars.map((item, id) => (
+                                                    <InventoryCard
+                                                        key={id}
+                                                        item={item}
+                                                        isProduct={false}
+                                                        handleDelete={handleDelete}
+                                                        handleFeature={handleFeature}
+                                                    />
+                                                ))
+                                            }
+                                        </div>
+                                        :
+                                        <EmptyState
+                                            title="No Data Found"
+                                            message='There are no Items to display'
+                                        />
+                                    }
+                                </>
                         }
                     </section>
                 </section>
@@ -163,4 +157,18 @@ export default function () {
 
         </>
     )
+    async function getBars() {
+        try {
+            setLoading(true)
+            setBarError(null)
+            const result = await apiFetch(`/admin/allBars`)
+            setBars(result.data)
+
+        } catch (e) {
+            setBarError(e.message)
+            toast(e.message, 'warning')
+        } finally {
+            setLoading(false)
+        }
+    }
 }

@@ -6,6 +6,7 @@ import Loader from '../../../shared/Loader'
 import InventoryCard from './InventoryCard'
 import { apiFetch } from '../../../shared/api'
 import { toast, confirmAction } from '../../../shared/notify'
+import { EmptyState, ErrorState } from '../../../shared/StateMessages'
 
 
 export default function () {
@@ -17,24 +18,11 @@ export default function () {
     const [deletingItems, setDeletingItems] = react.useState(false)
     const [featuring, setFeaturing] = react.useState(false)
 
+    const [proError, setProError] = react.useState(null)
+
 
     react.useEffect(() => {
-        console.log('refetching products')
-        setLoading(true)
-        async function getProducts() {
-            try {
-                const result = await apiFetch(`/admin/allProducts`)
-                setProducts(result.data)
-
-            } catch (e) {
-                console.log(error)
-                toast(e.message, 'warning')
-            } finally {
-                setLoading(false)
-            }
-        }
         getProducts()
-
     }, [tracker])
 
     async function handleDelete(item, _) {
@@ -133,29 +121,35 @@ export default function () {
                         <h2>Jewellery</h2>
 
                         {loading ? <Loader variant='section' message='Loading Jewellery...' /> :
-                            <>
-                                {products.length > 0 ?
-                                    <div className="grid">
+                            proError ?
+                                <ErrorState
+                                    message={proError}
+                                    onRetry={getProducts}
+                                /> :
+                                <>
+                                    {products.length > 0 ?
+                                        <div className="grid">
 
-                                        {
-                                            products.map((item, id) => (
-                                                <InventoryCard
-                                                    key={id}
-                                                    item={item}
-                                                    isProduct={true}
-                                                    handleDelete={handleDelete}
-                                                    handleFeature={handleFeature}
-                                                />
-                                            ))
-                                        }
+                                            {
+                                                products.map((item, id) => (
+                                                    <InventoryCard
+                                                        key={id}
+                                                        item={item}
+                                                        isProduct={true}
+                                                        handleDelete={handleDelete}
+                                                        handleFeature={handleFeature}
+                                                    />
+                                                ))
+                                            }
 
-                                    </div>
-                                    :
-                                    <p className="empty-inventory">
-                                        No items found.
-                                    </p>
-                                }
-                            </>
+                                        </div>
+                                        :
+                                        <EmptyState
+                                            title="No Data Found"
+                                            message='There are no Items to display'
+                                        />
+                                    }
+                                </>
                         }
 
                     </section>
@@ -165,4 +159,18 @@ export default function () {
 
         </>
     )
+    async function getProducts() {
+        try {
+            setLoading(true)
+            setProError(null)
+            const result = await apiFetch(`/admin/allProducts`)
+            setProducts(result.data)
+
+        } catch (e) {
+            setProError(e.message)
+            toast(e.message, 'warning')
+        } finally {
+            setLoading(false)
+        }
+    }
 }

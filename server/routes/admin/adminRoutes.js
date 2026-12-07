@@ -160,6 +160,7 @@ rounter.get('/overview', (req, res) => {
 rounter.get('/allProducts', (_, res) => {
     try {
         const products = getInventoryProducts(-1)
+
         return successResponse(
             res,
             'All Products Data',
