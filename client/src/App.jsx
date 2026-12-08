@@ -6,7 +6,7 @@ import {
 import Layout from './Layout.jsx'
 import Collection from './pages/Collection.jsx'
 import Bars from './pages/Bars.jsx'
-import LiveRates from './componants/LiveRates.jsx'
+import LiveRates from './pages/LiveRates.jsx'
 import Home from './pages/Home.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import BarDetail from './pages/BarDetail.jsx'
@@ -29,7 +29,7 @@ function App() {
               element={<Collection />}
             />
 
-             <Route
+            <Route
               path='/bars'
               element={<Bars />}
             />

@@ -8,6 +8,8 @@ export default function ProductDetails({
     loading,
     breadCrumbs,
     product,
+    error,
+    refresh,
     preview = false
 }) {
     return (
@@ -20,19 +22,24 @@ export default function ProductDetails({
 
                 <div className="product-layout">
 
-                    {loading ? <Loader /> :
-                        <>
-                            <ProductGallery
-                                images={product['images']}
-                                videoUrl={product['video_url']}
-                                preview={preview}
-                            />
+                    {loading ? <Loader variant='screen' message='Loading product Data...' /> :
+                        error ?
+                            <ErrorState
+                                message={error}
+                                onRetry={refresh}
+                            /> :
+                            <>
+                                <ProductGallery
+                                    images={product['images']}
+                                    videoUrl={product['video_url']}
+                                    preview={preview}
+                                />
 
-                            <ProductInfo
-                                product={product}
-                                preview={preview}
-                            />
-                        </>
+                                <ProductInfo
+                                    product={product}
+                                    preview={preview}
+                                />
+                            </>
                     }
 
                 </div>

@@ -37,6 +37,8 @@ export default function ({
                 loading={false}
                 breadCrumbs={breadCrumbs}
                 bar={bar}
+                error={null}
+                refresh={null}
                 preview={true}
             />
         </>

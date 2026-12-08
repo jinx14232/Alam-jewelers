@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../../shared/api'
 import Loader from '../../../shared/Loader';
+import { toast } from '../../../shared/notify';
+import { ErrorState } from '../../../shared/StateMessages';
 
 const formatPKR = (price) =>
     new Intl.NumberFormat('en-PK', {
@@ -25,21 +27,6 @@ function LiveRates() {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        async function loadRates() {
-            try {
-                setLoading(true)
-                setError('');
-
-                const res = await apiFetch('/client/goldRates')
-                console.log(res.data)
-                setRates(res.data[0]);
-
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        }
         loadRates()
     }, [])
 
@@ -61,7 +48,10 @@ function LiveRates() {
                 )}
 
                 {error && (
-                    <p className="rates-error">{error}</p>
+                    <ErrorState
+                        message={error}
+                        onRetry={loadRates}
+                    />
                 )}
 
                 {rates && (
@@ -138,6 +128,21 @@ function LiveRates() {
         </section>
 
     )
+    async function loadRates() {
+        try {
+            setLoading(true)
+            setError('');
+
+            const res = await apiFetch('/client/goldRates')
+            setRates(res.data[0]);
+
+        } catch (err) {
+            setError(err.message);
+            toast(err.message)
+        } finally {
+            setLoading(false);
+        }
+    }
 }
 
 export default LiveRates;

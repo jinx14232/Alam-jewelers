@@ -6,19 +6,17 @@ import LatestUploads from '../componants/LatestUploads'
 import Featured from '../componants/Featured'
 export default function () {
 
-    
-
     return (
         <>
-            <Hero/>
+            <Hero />
             <section className="home">
-                
-                <LatestUploads/>
 
-                <ShopDisplay/>
+                <LatestUploads />
 
-                <Featured/>
-               
+                <ShopDisplay />
+
+                <Featured />
+
                 <Poster
                     heading="Finest Collection"
                     para="Explore out top rated collection with ratings"

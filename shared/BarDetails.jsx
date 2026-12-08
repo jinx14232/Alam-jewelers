@@ -3,10 +3,14 @@ import BreadCrumbs from './BreadCrumbs.jsx';
 import ProductGallery from './ProductGallery.jsx';
 import BarInfo from './BarInfo.jsx';
 import Loader from './Loader.jsx';
+import { ErrorState } from './StateMessages.jsx'
+
 export default function ProductDetails({
     loading,
     breadCrumbs,
     bar,
+    error,
+    refresh,
     preview = false
 }) {
     return (
@@ -19,23 +23,27 @@ export default function ProductDetails({
 
                 <div className="product-layout">
 
-                    {loading ? <Loader /> :
-                        <>
-                            <ProductGallery
-                                images={[{ image_url: preview ? bar.images[0]?.image_url : bar.image_url }]}
-                                videoUrl=''
-                                preview={preview}
-                            />
+                    {loading ? <Loader variant='screen' message='Loading Bar Data...' /> :
+                        error ?
+                            <ErrorState
+                                message={error}
+                                onRetry={refresh}
+                            /> :
+                            <>
+                                <ProductGallery
+                                    images={[{ image_url: preview ? bar.images[0]?.image_url : bar.image_url }]}
+                                    videoUrl=''
+                                    preview={preview}
+                                />
 
-                            <BarInfo
-                                bar={bar}
-                                preview={preview}
-                            />
-                        </>
+                                <BarInfo
+                                    bar={bar}
+                                    preview={preview}
+                                />
+                            </>
                     }
 
                 </div>
-
             </section>
         </>
     )

@@ -1,8 +1,8 @@
 
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import InventoryCard from './InventoryCard';
-import Loader from '../../../shared/Loader';
+import InventoryCard from './InventoryCard'
+import Loader from '../../../shared/Loader'
 import { apiFetch } from '../../../shared/api'
 import { toast, confirmAction } from '../../../shared/notify'
 import { EmptyState, ErrorState } from '../../../shared/StateMessages.jsx';
@@ -67,7 +67,6 @@ function Inventory({ products, bars, invError, refresh, loadingItems, setInvTrac
                         >
                             Jewelry
                         </button>
-
                         <button
                             className={activeTab === 'bars' ? 'filled btn' : 'simple btn'}
                             onClick={() => setActiveTab('bars')}
@@ -115,11 +114,8 @@ function Inventory({ products, bars, invError, refresh, loadingItems, setInvTrac
                                         </NavLink>
                                     </>
                         }
-
                     </div>
-
                 </div>
-
             </section>
         </>
     )

@@ -42,6 +42,8 @@ export default function ({
                 loading={false}
                 breadCrumbs={breadCrumbs}
                 product={product}
+                error={null}
+                refresh={null}
                 preview={true}
             />
         </>
