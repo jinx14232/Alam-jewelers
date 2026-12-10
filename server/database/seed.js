@@ -1,4 +1,4 @@
-import db from '../config/db.js'
+import db from './db.js'
 
 const categories = {
     women: ['Rings',
@@ -37,6 +37,6 @@ materials.forEach(mat => {
     insertMat.run(mat)
 })
 
-db.exec(`INSERT INTO gold_rates DEFAULT VALUES`)
+db.exec(`INSERT OR IGNORE INTO gold_rates DEFAULT VALUES`)
 
 console.log('Categories, gold rates and materials seeded successfully!')

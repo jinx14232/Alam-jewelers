@@ -8,6 +8,7 @@ import { apiFetch } from '../../../../shared/api.js'
 import { useState, useEffect, useRef } from 'react'
 import Loader from '../../../../shared/Loader.jsx'
 import { toast } from '../../../../shared/notify.js'
+import StoneInfo from './StoneInfo.jsx'
 
 export default function ({ metals, loadingMetals, metalError, getMetals }) {
 
@@ -26,6 +27,9 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
         category_id: '',
     })
 
+    const [hasStones, setHasStones] = useState(false)
+    const [stoneInfo, setStoneInfo] = useState([])
+
     const [metalInfo, setMetalInfo] = useState([])
     const [images, setImages] = useState([])
     const [video, setVideo] = useState('')
@@ -40,16 +44,27 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
             return selectedMetals.map(metal => {
                 const existing = prev.find(
                     item => item.id === metal.id
-                );
+                )
 
                 return existing || {
                     id: metal.id,
                     name: metal.name,
                     details: [{ field: '', value: '' }]
-                };
+                }
             });
         });
     }, [selectedMetals])
+
+    useEffect(() => {
+        setStoneInfo(prev => {
+            if (!hasStones) return []
+            return [{
+                name: '',
+                carat: ''
+            }]
+
+        })
+    }, [hasStones])
 
     const [categoriesGroup, setCategories] = useState({})
 
@@ -152,6 +167,8 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
             gender: '',
             category_id: '',
         })
+        setHasStones(false)
+        setStoneInfo([])
         setMetalInfo([])
         setImages([])
         setVideo(null)
@@ -184,6 +201,13 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
                     getMetals={getMetals}
                     selectedMetals={selectedMetals}
                     changeSelectedMetals={setSelectedMetals}
+                />
+
+                <StoneInfo
+                    form={stoneInfo}
+                    setForm={setStoneInfo}
+                    hasStones={hasStones}
+                    setHasStones={setHasStones}
                 />
 
                 <ImageUpload

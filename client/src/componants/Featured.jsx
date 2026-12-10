@@ -1,10 +1,10 @@
-import Loader from '../../../shared/Loader'
-import DetailProductCard from './DetailProductCard'
-import DetailBarCard from './DetailBarCard'
-import { apiFetch } from '../../../shared/api'
+import Loader from '../../../shared/Loader.jsx'
+import DetailProductCard from './DetailProductCard.jsx'
+import DetailBarCard from './DetailBarCard.jsx'
+import { apiFetch } from '../../../shared/api.js'
 import react from 'react'
 import { EmptyState, ErrorState } from '../../../shared/StateMessages.jsx'
-import { toast } from '../../../shared/notify'
+import { toast } from '../../../shared/notify.js'
 
 export default function Featured() {
 

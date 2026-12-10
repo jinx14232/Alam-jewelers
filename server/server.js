@@ -1,13 +1,14 @@
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
-import db from './config/db.js'
+import db from './database/db.js'
 import adminRoutes from './routes/admin/adminRoutes.js'
 import clientRoutes from './routes/client/clientRoutes.js'
 import { successResponse, errorResponse } from './utils/response.js'
 import notFound from './middleware/notFound.js'
 import handleInvalidJson from './middleware/invalidJson.js'
 import errorHandler from './middleware/errorHandler.js'
+import runMigrations from './database/migrate.js'
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -23,6 +24,8 @@ app.use(cors({
     ],
     credentials: true
 }))
+
+runMigrations()
 
 app.get('/', (req, res) => {
     res.send(`<h1>Server</>`)

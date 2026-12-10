@@ -1,5 +1,5 @@
 import express from "express"
-import db from "../../config/db.js"
+import db from "../../database/db.js"
 import multer from 'multer'
 import { uploadMedia, deleteMedia } from '../../utils/uploadImage.js'
 import { successResponse, errorResponse } from '../../utils/response.js'

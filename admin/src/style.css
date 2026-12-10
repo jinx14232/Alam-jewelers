@@ -539,13 +539,13 @@ html {
     background: #403b30;
 }
 
-.metals {
+.select-con {
     padding: 10px;
+}
 
-    .metal span {
-        text-transform: capitalize;
-        margin-left: 10px;
-    }
+.select span {
+    text-transform: capitalize;
+    margin-left: 10px;
 }
 
 .category-group {

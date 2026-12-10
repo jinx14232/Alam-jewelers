@@ -8,7 +8,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "seed": "node ./utils/seedCategoriesMaterials.js",
+    "seed": "node ./utils/seed.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

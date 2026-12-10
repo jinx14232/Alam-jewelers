@@ -76,7 +76,7 @@ export default function MaterialInfo({ form, setForm, metals, loadingMetals, met
                 <h2>Metal Information</h2>
                 <div className="metal-selection">
                     <p>Choose metals from following:</p>
-                    <div className="metals">
+                    <div className="metals select-con">
                         {loadingMetals ? <Loader message="Loading Metals..." /> :
                             metalError ?
                                 <ErrorState
@@ -85,7 +85,7 @@ export default function MaterialInfo({ form, setForm, metals, loadingMetals, met
                                 /> :
 
                                 metals.map((metal) => (
-                                    <div key={metal.name} className="metal">
+                                    <div key={metal.name} className="metal select">
                                         <label>
                                             <input
                                                 type="checkbox"
