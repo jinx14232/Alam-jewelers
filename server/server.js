@@ -5,18 +5,23 @@ import db from './config/db.js'
 import adminRoutes from './routes/admin/adminRoutes.js'
 import clientRoutes from './routes/client/clientRoutes.js'
 import { successResponse, errorResponse } from './utils/response.js'
+import notFound from './middleware/notFound.js'
+import handleInvalidJson from './middleware/invalidJson.js'
+import errorHandler from './middleware/errorHandler.js'
 
 const app = express()
 const PORT = process.env.PORT || 5000
 
 app.use(express.json())
+app.use(handleInvalidJson)
 app.use(express.urlencoded({ extended: true }))
 app.use(cors({
     origin: ['http://localhost:5173',
         'http://localhost:5174',
         'https://0mlxmjxd-5173.inc1.devtunnels.ms',
         'https://0mlxmjxd-5174.inc1.devtunnels.ms'
-    ]
+    ],
+    credentials: true
 }))
 
 app.get('/', (req, res) => {
@@ -25,7 +30,6 @@ app.get('/', (req, res) => {
 
 app.use('/admin', adminRoutes)
 app.use('/client', clientRoutes)
-
 app.get('/rawCategories', (req, res) => {
 
     try {
@@ -41,7 +45,6 @@ app.get('/rawCategories', (req, res) => {
     }
 
 })
-
 app.get('/genderCategories', (req, res) => {
 
     const audience = req.query.gender
@@ -61,7 +64,6 @@ app.get('/genderCategories', (req, res) => {
         return errorResponse(res, "Failed Fetched gender Categories")
     }
 })
-
 app.get('/metals', (req, res) => {
     try {
 
@@ -77,6 +79,9 @@ app.get('/metals', (req, res) => {
 
     }
 })
+
+app.use(notFound)
+app.use(errorHandler)
 
 app.listen(PORT, () => {
     console.log("server is active")
