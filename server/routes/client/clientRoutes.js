@@ -52,7 +52,13 @@ router.get('/productCard', (req, res) => {
                     WHERE pi.product_id = p.id
                     ORDER BY pi.is_primary DESC
                     LIMIT 1
-                ) AS image_url
+                ) AS image_url,
+
+                (
+                    SELECT GROUP_CONCAT(ps.name, ', ')
+                    FROM product_stones ps
+                    WHERE ps.product_id = p.id
+                ) AS stoneNames
 
             FROM products p
             JOIN categories c
@@ -191,7 +197,15 @@ router.get('/product/:id', (req, res) => {
             FROM product_metal pm
             JOIN metals m ON pm.metal_id = m.id
             WHERE pm.product_id = ?
-        `).all(id);
+        `).all(id)
+
+        const stoneInfo = db.prepare(`
+            SELECT
+                stone.name,
+                stone.carat
+            FROM product_stones stone
+            WHERE stone.product_id = ?
+        `).all(id)
 
         // Attach related data
         const result = {
@@ -201,7 +215,8 @@ router.get('/product/:id', (req, res) => {
                 id: metal.id,
                 name: metal.name,
                 details: JSON.parse(metal.details)
-            }))
+            })),
+            stoneInfo
         };
 
         return successResponse(
@@ -299,6 +314,12 @@ function getDetailCardProducts(limit) {
         JOIN metals m ON m.id = pm.metal_id
         WHERE pm.product_id = p.id) AS metals,
 
+        (
+            SELECT GROUP_CONCAT(ps.name, ', ')
+            FROM product_stones ps
+            WHERE ps.product_id = p.id
+        ) AS stoneNames,
+
         (SELECT pi.image_url
         FROM product_images pi
         WHERE pi.product_id = p.id
@@ -379,6 +400,12 @@ function getFeatureProducts() {
         FROM product_metal pm
         JOIN metals m ON m.id = pm.metal_id
         WHERE pm.product_id = p.id) AS metals,
+
+        (
+            SELECT GROUP_CONCAT(ps.name, ', ')
+            FROM product_stones ps
+            WHERE ps.product_id = p.id
+        ) AS stoneNames,
 
         (SELECT pi.image_url
         FROM product_images pi

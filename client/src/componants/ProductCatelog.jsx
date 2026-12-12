@@ -43,12 +43,33 @@ function ProductCatelog({ currentTab }) {
     //filters, -1 = all
     const [metalFilter, setMetalFilter] = React.useState(-1)
     const [catFilter, setCatFilter] = React.useState(-1)
+    const [stoneFilter, setStoneFilter] = React.useState(-1)
 
     //reset filters when tab changes
     React.useEffect(() => {
         setCatFilter(-1)
         setMetalFilter(-1)
     }, [currentTab])
+
+    const categoryData = React.useMemo(() => {
+
+        return categories.map(cat => {
+            const items = getFilteredItems(cat)
+            return {
+                ...cat,
+                items
+            }
+
+        })
+
+    }, [currentTab, products, categories, catFilter, metalFilter, stoneFilter])
+
+    const sortedCategories = React.useMemo(() => {
+        return [...categoryData].sort(
+            (a, b) => b.items.length - a.items.length
+        );
+
+    }, [categoryData])
 
     return (
         <>
@@ -57,7 +78,7 @@ function ProductCatelog({ currentTab }) {
                 <Filter
                     filters={[
                         {
-                            name: 'Category',
+                            name: 'Select Category',
                             value: catFilter,
                             setFilter: setCatFilter,
                             options: categories,
@@ -66,13 +87,22 @@ function ProductCatelog({ currentTab }) {
                             refetch: getCategory
                         },
                         {
-                            name: 'Metal',
+                            name: 'Select Metal',
                             value: metalFilter,
                             setFilter: setMetalFilter,
                             options: metals,
                             loading: loadingMet,
                             error: metError,
                             refetch: getMetals
+                        },
+                        {
+                            name: 'Stones',
+                            value: stoneFilter,
+                            setFilter: setStoneFilter,
+                            options: [{ name: 'Only Stones', id: 0 }, { name: 'No Stones', id: 1 }],
+                            loading: false,
+                            error: null,
+                            refetch: null
                         }
                     ]}
                 />
@@ -90,24 +120,12 @@ function ProductCatelog({ currentTab }) {
                                 message='No categories found'
                             /> :
 
-                            categories.map((cat) => {
-
-                                //filter items of specific category and metal
-                                let items = products.filter(p => (
-                                    p.gender == currentTab &&
-                                    (catFilter != '-1' ? p.category_id == catFilter : p.category_id == cat.id)
-                                    &&
-                                    //metal filter
-                                    (
-                                        metalFilter != -1 ?
-                                            p.metals.some(id => id == metalFilter) :
-                                            true
-                                    )
-                                )
-                                )
+                            sortedCategories.map((cat) => {
 
                                 if (catFilter != -1 && cat.id != catFilter)
-                                    return <></>
+                                    return null
+
+                                const items = cat.items
 
                                 return (
                                     <section className="category" key={cat.id}>
@@ -132,7 +150,6 @@ function ProductCatelog({ currentTab }) {
                                                                     key={idx}
                                                                     product={p}
                                                                     link={`/product/${p.id}`}
-
                                                                 />
                                                             )}
                                                         </div>
@@ -188,6 +205,29 @@ function ProductCatelog({ currentTab }) {
         finally {
             setLoadingPro(false)
         }
+    }
+    function getFilteredItems(cat) {
+        return products.filter(p => (
+            p.gender === currentTab &&
+            (catFilter != -1
+                ? p.category_id == catFilter
+                : p.category_id == cat.id
+            )
+            &&
+            // Metal filter
+            (
+                metalFilter != -1
+                    ? p.metals.some(id => id == metalFilter)
+                    : true
+            )
+            &&
+            // Stone filter
+            (
+                stoneFilter == -1 ? true
+                    : stoneFilter == 0 ? p.stoneNames != null
+                        : p.stoneNames == null
+            )
+        ))
     }
 
 }

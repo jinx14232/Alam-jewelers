@@ -240,6 +240,7 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
                         basicInfo={basicInfo}
                         category={getCategoryNameFromId(basicInfo.category_id)}
                         metals={metalInfo}
+                        stoneInfo={stoneInfo}
                         images={previewImages}
                         video_url={previewVideo}
                     />

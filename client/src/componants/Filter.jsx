@@ -18,7 +18,7 @@ export default function Filter(props) {
                                 /> :
                                 <>
                                     <label htmlFor="filter-select">
-                                        Select {filter.name}
+                                        {filter.name}
                                     </label>
                                     <select
                                         className="filter-select"

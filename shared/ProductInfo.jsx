@@ -1,7 +1,6 @@
 import { useOutletContext } from 'react-router-dom'
 
 export default function ProductInfo({ product, preview = false }) {
-    console.log('product recieved for preview: ', product)
     const {
         addItemInCart,
         removeItemInCart,
@@ -72,6 +71,29 @@ export default function ProductInfo({ product, preview = false }) {
                                             <td>{detail.value == '' ? 'NAN' : detail.value}</td>
                                         </tr>
                                     ))}
+                                </tbody>
+                            </table>
+                        ))
+                        }
+                    </div>
+
+                </div>
+            )}
+
+            {product.stoneInfo?.length > 0 && (
+                <div className="metal-details">
+                    <h2>Stone Details</h2>
+                    <div className="spec-container">
+                        {product.stoneInfo?.map((stone, idx) => (
+                            <table className="info" key={idx}>
+
+                                <tbody>
+
+                                    <tr >
+                                        <td>{stone.name}</td>
+                                        <td>{stone.carat}c</td>
+                                    </tr>
+
                                 </tbody>
                             </table>
                         ))

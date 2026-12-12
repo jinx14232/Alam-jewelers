@@ -1,20 +1,25 @@
-import {titleCase} from '../Utility.js'
+import { titleCase } from '../Utility.js'
 import { Link } from 'react-router-dom';
 
-function Card(props) {
+function Card({ product, link, bar = false }) {
 
     return (
 
-        <Link className="card" to={props.link}>
-            
-            <img src={props.product.image_url} alt={props.product.name} className='cover' /> 
+        <Link className="card" to={link}>
+
+            <img src={product.image_url} alt={product.name} className='cover' />
 
             <div className="data">
-                <h3 className={!props.product.gender? 'bar-name': ''}>{titleCase(props.product.name)}</h3>
+                <h3 className={!bar ? 'bar-name' : ''}>{titleCase(product.name)}</h3>
                 {
-                    props.product.metal?
-                    <div className="meta">{props.product.brand} . {props.product.weight} {props.product.unit}</div> :
-                    <div className="meta">{props.product.gender} . {props.product.category}</div> 
+                    bar
+                        ? <div className="meta">{product.brand} . {product.weight} {product.unit}</div>
+                        : <>
+                            {product.stoneNames && <div className="meta">Stones:  {product.stoneNames}</div>
+                            }
+                            <div className="meta">{product.gender} . {product.category}</div>
+
+                        </>
                 }
             </div>
         </Link>

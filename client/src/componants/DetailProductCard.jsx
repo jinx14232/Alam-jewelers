@@ -8,8 +8,11 @@ export default function ({ product }) {
             <img src={product.image_url} className='cover' />
 
             <div className="data">
-                <h3
-                >{product.name}</h3>
+                <h3>{product.name}</h3>
+
+                <p className="meta">
+                    Stones: {product.stoneNames || 'No Stones'}
+                </p>
 
                 <p className="meta">
                     {product.audience} · {product.category}

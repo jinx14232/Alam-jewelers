@@ -5,6 +5,7 @@ export default function ({
     basicInfo,
     category,
     metals,
+    stoneInfo,
     images,
     video_url = ''
 }) {
@@ -13,7 +14,8 @@ export default function ({
         category,
         images,
         video_url,
-        metals
+        metals,
+        stoneInfo
     }
     const breadCrumbs = [
         {

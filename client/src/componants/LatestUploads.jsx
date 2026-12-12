@@ -65,7 +65,6 @@ export default function LatestUploads() {
             setRecentError(null)
             const result = await apiFetch('/client/home')
             setRecents(result.data)
-
         } catch (error) {
             setRecentError(error.message)
             toast(error.message, 'warning')
