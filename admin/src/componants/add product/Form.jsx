@@ -121,6 +121,8 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
         if (video)
             data.append('video', video)
 
+        data.append('stoneInfo', JSON.stringify(stoneInfo))
+
         return data
     }
 

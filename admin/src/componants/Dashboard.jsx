@@ -178,6 +178,7 @@ export default function () {
             const result = await apiFetch(
                 '/admin/inventory?limit=5'
             )
+            console.log(result.data.products)
             setProducts(result.data.products)
             setBras(result.data.bars)
 

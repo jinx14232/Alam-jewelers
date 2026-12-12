@@ -19,6 +19,11 @@ export default function InventoryCard({ item, isProduct, handleDelete, handleFea
 
                         {isProduct ?
                             <>
+
+                                <p className="meta">
+                                    Stones: {item.stoneNames || 'No Stones'}
+                                </p>
+
                                 <p className="meta">
                                     {item.audience} · {item.category}
                                 </p>

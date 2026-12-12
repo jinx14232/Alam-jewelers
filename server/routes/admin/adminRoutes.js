@@ -21,10 +21,12 @@ rounter.post('/addproduct', upload.fields([
         description,
         gender,
         category_id,
-        metalInfo
+        metalInfo,
+        stoneInfo
     } = req.body
 
     const metals = JSON.parse(metalInfo);
+    const stones = stoneInfo ? JSON.parse(stoneInfo) : []
 
     try {
 
@@ -36,7 +38,7 @@ rounter.post('/addproduct', upload.fields([
             await uploadMedia(req.files.video[0], 'video') :
             null
 
-        const productId = insertProduct({ name, code, description, gender, category_id }, metals, imagesData, videoData)
+        const productId = insertProduct({ name, code, description, gender, category_id }, metals, imagesData, videoData, stones)
 
         return successResponse(
             res,
@@ -105,22 +107,27 @@ rounter.get('/overview', (req, res) => {
         //total product
         const totalProducts = db.prepare(`
             SELECT COUNT(*) AS totalProducts FROM products
-        `).all()
+        `).get()
 
         //total bars
         const totalBars = db.prepare(`
             SELECT COUNT(*) AS totalBars FROM bars
-        `).all()
+        `).get()
 
         //total cats
         const totalCat = db.prepare(`
             SELECT COUNT(*) AS totalCat FROM categories
-        `).all()
+        `).get()
 
         //total metals
         const totalMetals = db.prepare(`
             SELECT COUNT(*) AS totalMetals FROM metals
-        `).all()
+        `).get()
+
+        const totalStonesPro = db.prepare(`
+            SELECT COUNT(DISTINCT product_id) AS totalStonesPro
+            FROM product_stones
+        `).get()
 
         const categoryGroup = db.prepare(`
         SELECT
@@ -144,7 +151,8 @@ rounter.get('/overview', (req, res) => {
                 totalBars,
                 totalCat,
                 totalMetals,
-                categoryGroup
+                categoryGroup,
+                totalStonesPro
             }
         )
     } catch (e) {
@@ -628,6 +636,12 @@ function getFeatureItems() {
         JOIN metals m ON m.id = pm.metal_id
         WHERE pm.product_id = p.id) AS metals,
 
+        (
+            SELECT GROUP_CONCAT(ps.name, ', ')
+            FROM product_stones ps
+            WHERE ps.product_id = p.id
+        ) AS stoneNames,
+
         (SELECT pi.image_url
         FROM product_images pi
         WHERE pi.product_id = p.id
@@ -686,6 +700,12 @@ function getInventoryProducts(limit) {
         JOIN metals m ON m.id = pm.metal_id
         WHERE pm.product_id = p.id) AS metals,
 
+        (
+            SELECT GROUP_CONCAT(ps.name, ', ')
+            FROM product_stones ps
+            WHERE ps.product_id = p.id
+        ) AS stoneNames,
+
         (SELECT pi.image_url
         FROM product_images pi
         WHERE pi.product_id = p.id
@@ -736,7 +756,7 @@ function getInventoryBars(limit) {
 }
 
 
-function insertProduct(product, metals, imageData, videoData) {
+function insertProduct(product, metals, imageData, videoData, stoneInfo) {
     db.exec('BEGIN TRANSACTION')
     try {
 
@@ -766,9 +786,18 @@ function insertProduct(product, metals, imageData, videoData) {
         `)
 
         metals.forEach(metal => {
-            insertMetalInfo.run(lastRowID, metal.metal_id, JSON.stringify(metal.details))
+            insertMetalInfo.run(lastRowID, metal.id, JSON.stringify(metal.details))
         })
 
+        if (stoneInfo) {
+            const insertStoneInfo = db.prepare(`
+                INSERT INTO product_stones(product_id, name, carat) 
+                VALUES (?,?,?)
+            `)
+            stoneInfo.forEach(info =>
+                insertStoneInfo.run(lastRowID, info.name, info.carat)
+            )
+        }
         db.exec('COMMIT')
 
         return lastRowID

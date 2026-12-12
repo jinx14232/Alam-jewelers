@@ -34,19 +34,23 @@ export default function Overview({ tracker }) {
                             :
                             <section className="form-grid">
                                 <div className="overview">
-                                    <h1>{data['totalProducts'] ? data['totalProducts'][0].totalProducts : null}</h1>
+                                    <h1>{data['totalProducts'] ? data['totalProducts'].totalProducts : null}</h1>
                                     <p>Total Products</p>
                                 </div>
                                 <div className="overview">
-                                    <h1>{data['totalBars'] ? data['totalBars'][0].totalBars : null}</h1>
+                                    <h1>{data['totalBars'] ? data['totalBars'].totalBars : null}</h1>
                                     <p>Total Bars</p>
                                 </div>
                                 <div className="overview">
-                                    <h1>{data['totalCat'] ? data['totalCat'][0].totalCat : null}</h1>
+                                    <h1>{data['totalStonesPro'] ? data['totalStonesPro'].totalStonesPro : null}</h1>
+                                    <p>Total Stoned Products</p>
+                                </div>
+                                <div className="overview">
+                                    <h1>{data['totalCat'] ? data['totalCat'].totalCat : null}</h1>
                                     <p>Categories across Audiences</p>
                                 </div>
                                 <div className="overview">
-                                    <h1>{data['totalMetals'] ? data['totalMetals'][0].totalMetals : null}</h1>
+                                    <h1>{data['totalMetals'] ? data['totalMetals'].totalMetals : null}</h1>
                                     <p>Metals</p>
                                 </div>
                             </section>
@@ -79,7 +83,7 @@ export default function Overview({ tracker }) {
                                                     <div
                                                         className="chart-bar"
                                                         style={{
-                                                            width: `${(item.total / data['totalProducts'][0].totalProducts) * 100}%`
+                                                            width: `${(item.total / data['totalProducts'].totalProducts) * 100}%`
                                                         }}
                                                     />
                                                 </div>
@@ -104,6 +108,7 @@ export default function Overview({ tracker }) {
             const result = await apiFetch(
                 '/admin/overview'
             )
+            console.log(result.data)
             setData(result.data)
 
         } catch (error) {
