@@ -26,8 +26,9 @@ function Inventory({ products, bars, invError, refresh, loadingItems, setInvTrac
         try {
             setDeletingItems(true)
 
-            const result = await apiFetch(`/admin/${isProduct ? 'product' : 'bar'}/${item.id}`, {
-                method: 'DELETE'
+            const result = await apiFetch(`/admin/auth/${isProduct ? 'product' : 'bar'}/${item.id}`, {
+                method: 'DELETE',
+                credentials: 'include'
             })
 
             if (result.success) {

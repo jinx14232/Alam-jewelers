@@ -40,7 +40,7 @@ export default function () {
 
         try {
             setFeaturing(true)
-            const result = await apiFetch(isProduct ? `/admin/updateFeatureProduct` : `/admin/updateFeatureBar`, {
+            const result = await apiFetch(isProduct ? `/admin/auth/updateFeatureProduct` : `/admin/auth/updateFeatureBar`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -48,7 +48,8 @@ export default function () {
                 body: JSON.stringify({
                     id: item.id,
                     isFeatured: item.isFeatured
-                })
+                }),
+                credentials: 'include'
             })
 
             if (result.success) {
@@ -157,7 +158,7 @@ export default function () {
             setLoadingFeat(true)
             setFeatureError(null)
             const result = await apiFetch(
-                '/admin/featureItems'
+                '/admin/auth/featureItems', { credentials: 'include' }
             )
             setFtProducts(result.data.products)
             setFtBras(result.data.bars)
@@ -176,7 +177,7 @@ export default function () {
             setLoadingInv(true)
             setInvError(null)
             const result = await apiFetch(
-                '/admin/inventory?limit=5'
+                '/admin/auth/inventory?limit=5', { credentials: 'include' }
             )
             console.log(result.data.products)
             setProducts(result.data.products)

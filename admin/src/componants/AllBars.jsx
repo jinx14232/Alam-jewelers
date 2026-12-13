@@ -36,8 +36,9 @@ export default function () {
         setDeletingItems(true)
         try {
 
-            const result = await apiFetch(`/admin/bar/${item.id}`, {
-                method: 'DELETE'
+            const result = await apiFetch(`/admin/auth/bar/${item.id}`, {
+                method: 'DELETE',
+                credentials: 'include'
             })
 
             if (result.success) {
@@ -61,7 +62,7 @@ export default function () {
         bar = { ...bar, isFeatured: !bar.isFeatured }
         try {
 
-            const result = await apiFetch(`/admin/updateFeatureBar`, {
+            const result = await apiFetch(`/admin/auth/updateFeatureBar`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -69,7 +70,8 @@ export default function () {
                 body: JSON.stringify({
                     id: bar.id,
                     isFeatured: bar.isFeatured
-                })
+                }),
+                credentials: 'include'
             })
 
             if (result.success) {
@@ -161,7 +163,7 @@ export default function () {
         try {
             setLoading(true)
             setBarError(null)
-            const result = await apiFetch(`/admin/allBars`)
+            const result = await apiFetch(`/admin/auth/allBars`, { credentials: 'include' })
             setBars(result.data)
 
         } catch (e) {

@@ -13,6 +13,13 @@ db.exec(`
 
     PRAGMA foreign_keys = ON;
 
+    CREATE TABLE IF NOT EXISTS admin (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        phone TEXT NOT NULL UNIQUE,
+        password TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS gold_rates(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         international_rate REAL NOT NULL DEFAULT 0.0,

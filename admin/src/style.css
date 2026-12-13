@@ -89,13 +89,13 @@ html {
     width: 60px;
 }
 
-.sidebar-logo h2 {
+.logo>h2 {
     margin: 0;
     letter-spacing: 4px;
     font-size: clamp(2rem, 3vw, 4rem);
 }
 
-.sidebar-logo span {
+.logo>span {
     letter-spacing: 5px;
     color: var(--gold);
     font-size: clamp(1rem, 2vw, 1.3rem);
@@ -932,28 +932,6 @@ html {
     }
 }
 
-/* 
-.loader-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 50px;
-    background-color: #97909234;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 100;
-}
-
-.loader {
-    width: 40px;
-    height: 40px;
-    border: 4px solid #fffdfd;
-    border-top-color: goldenrod;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-} */
 
 @keyframes spin {
     to {
@@ -970,4 +948,236 @@ html {
     font-size: 1.8rem;
     color: var(--muted);
     z-index: 2
+}
+
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 44% 56%;
+    background: #f8f7f4;
+}
+
+/* LEFT PANEL */
+
+.login-brand {
+    background: #252525;
+    color: #fff;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-content {
+    margin: auto 0;
+    text-align: center;
+}
+
+.login-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.brand-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 500;
+    margin: 0;
+}
+
+.brand-tagline {
+    font-family: 'Jost', sans-serif;
+    color: #bdbdbd;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.brand-footer {
+    text-align: center;
+    color: #999;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+}
+
+.brand-footer p {
+    margin-bottom: 8px;
+}
+
+/* RIGHT PANEL */
+
+.login-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 390px;
+}
+
+.login-heading {
+    margin-bottom: 38px;
+}
+
+.login-eyebrow {
+    color: #ad8950;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.login-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: #252525;
+    margin: 10px 0 5px;
+}
+
+.login-heading p {
+    font-family: 'Jost', sans-serif;
+    color: #777;
+    font-size: 14px;
+}
+
+/* FORM */
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: #333;
+    font-weight: 500;
+}
+
+.login-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #dedbd5;
+    border-radius: 4px;
+    background: #fff;
+    outline: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: #252525;
+}
+
+.login-field input:focus {
+    border-color: #ad8950;
+}
+
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8b7045;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+}
+
+.login-error {
+    color: #b42318;
+    font-size: 13px;
+    font-family: 'Jost', sans-serif;
+    margin: -5px 0 18px;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 15px;
+    background: #252525;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-submit:hover {
+    background: #3b3b3b;
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.login-note {
+    text-align: center;
+    color: #999;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand {
+        padding: 30px 20px;
+        min-height: 190px;
+    }
+
+    .brand-content {
+        margin: 0;
+    }
+
+    .login-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .brand-content h1 {
+        font-size: 30px;
+    }
+
+    .brand-tagline {
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .brand-footer {
+        display: none;
+    }
+
+    .login-content {
+        padding: 55px 25px;
+        align-items: flex-start;
+    }
+
+    .login-heading h2 {
+        font-size: 36px;
+    }
 }

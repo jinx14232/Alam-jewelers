@@ -13,11 +13,32 @@ function Hero() {
             link: '/'
         },
         {
+            image: '/hero7.png',
+            title: 'Elegance in every detail',
+            description: 'Discover timeless rings crafted to make every moment special.',
+            button: 'View Collections',
+            link: '/'
+        },
+        {
             image: '/hero5.png',
             title: 'A timeless investment',
             description: 'Explore our collection of gold and silver bars.',
             button: 'Explore Bars',
             link: '/bars'
+        },
+        {
+            image: '/hero8.png',
+            title: 'Elegance in every detail',
+            description: 'Discover timeless rings crafted to make every moment special.',
+            button: 'View Collections',
+            link: '/'
+        },
+        {
+            image: '/hero9.png',
+            title: 'Elegance in every detail',
+            description: 'Discover timeless rings crafted to make every moment special.',
+            button: 'View Collections',
+            link: '/'
         },
         {
             image: '/hero2.png',
@@ -26,7 +47,7 @@ function Hero() {
             button: 'View Collections',
             link: '/'
         },
-        
+
         {
             image: '/hero3.png',
             title: 'Gold, part of nature',
@@ -41,7 +62,7 @@ function Hero() {
             button: 'Explore Bars',
             link: '/bars'
         }
-        
+
     ]
 
     const [activeSlide, setActiveSlide] = useState(0)
@@ -71,7 +92,7 @@ function Hero() {
 
             <div className="markers">
                 {slides.map((_, i) => (
-                    <div className={`marker ${activeSlide== i? 'on': ''} `} key={i}></div>
+                    <div className={`marker ${activeSlide == i ? 'on' : ''} `} key={i}></div>
                 ))}
             </div>
 

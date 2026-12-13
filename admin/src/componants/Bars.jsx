@@ -66,10 +66,11 @@ export default function () {
         data.append('image', images[0])
 
         try {
-            const result = await apiFetch('/admin/addbar',
+            const result = await apiFetch('/admin/auth/addbar',
                 {
                     method: 'POST',
-                    body: data
+                    body: data,
+                    credentials: 'include'
                 }
             )
             toast(result.message, !result.success && 'warning')

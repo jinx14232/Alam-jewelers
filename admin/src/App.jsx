@@ -6,7 +6,8 @@ import Categories from './componants/Categories.jsx'
 import Metals from './componants/Metals.jsx'
 import AllBars from "./componants/AllBars.jsx"
 import AllProducts from "./componants/AllProducts.jsx"
-
+import ProtectedRoute from "./ProtectedRoute.jsx"
+import LoginPage from "./Login.jsx"
 import './style.css'
 import {
     BrowserRouter,
@@ -18,40 +19,50 @@ function App() {
     return (
         <BrowserRouter>
             <Routes>
+
                 <Route
-                    path="/"
-                    element={<AdminLayout />}
-                >
+                    path="/login"
+                    element={<LoginPage />}
+                />
+
+                <Route element={<ProtectedRoute />} >
 
                     <Route
-                      index
-                      element={<Dashboard />}
-                    />
-                    
-                    <Route
-                        path="/admin/products"
-                        element={<AddProduct />}
-                    />
-                    <Route
-                        path="/admin/bars"
-                        element={<Bars />}
-                    />
-                    <Route
-                        path="/admin/categories"
-                        element={<Categories />}
-                    />
-                    <Route
-                        path="/admin/metals"
-                        element={<Metals />}
-                    />
-                    <Route
-                        path="/admin/inventory/products"
-                        element={<AllProducts />}
-                    />
-                    <Route
-                        path="/admin/inventory/bars"
-                        element={<AllBars />}
-                    />
+                        path="/"
+                        element={<AdminLayout />}
+                    >
+
+                        <Route
+                            index
+                            element={<Dashboard />}
+                        />
+
+                        <Route
+                            path="/admin/products"
+                            element={<AddProduct />}
+                        />
+                        <Route
+                            path="/admin/bars"
+                            element={<Bars />}
+                        />
+                        <Route
+                            path="/admin/categories"
+                            element={<Categories />}
+                        />
+                        <Route
+                            path="/admin/metals"
+                            element={<Metals />}
+                        />
+                        <Route
+                            path="/admin/inventory/products"
+                            element={<AllProducts />}
+                        />
+                        <Route
+                            path="/admin/inventory/bars"
+                            element={<AllBars />}
+                        />
+                    </Route>
+
                 </Route>
 
             </Routes>

@@ -28,13 +28,14 @@ export default function () {
             try {
                 setAction(true)
                 const result = await apiFetch(
-                    '/admin/addCategory',
+                    '/admin/auth/addCategory',
                     {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
                         },
-                        body: JSON.stringify(categories)
+                        body: JSON.stringify(categories),
+                        credentials: 'include'
                     }
                 )
                 if (result.success) {
@@ -68,9 +69,10 @@ export default function () {
             setAction(true)
 
             const result = await apiFetch(
-                `/admin/category/${id}`,
+                `/admin/auth/category/${id}`,
                 {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    credentials: 'include'
                 }
             )
 

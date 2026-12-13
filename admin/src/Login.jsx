@@ -1,0 +1,133 @@
+
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+
+export default function Login() {
+
+    const { login } = useAuth();
+    const navigate = useNavigate();
+
+    const [phone, setPhone] = React.useState('');
+    const [password, setPassword] = React.useState('');
+    const [showPassword, setShowPassword] = React.useState(false);
+
+    const [loading, setLoading] = React.useState(false);
+    const [error, setError] = React.useState('');
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        setError('');
+        setLoading(true);
+
+        try {
+            await login(String(phone), String(password));
+            navigate('/', { replace: true });
+        } catch (err) {
+            setError(err.message || 'Unable to login. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <main className="login-page">
+
+            <section className="login-brand">
+                <div className="brand-content">
+
+                    <div className="logo">
+                        <img src="/logo.png" alt="logo" className='login-logo' />
+                        <h2>ALAM</h2>
+                        <span>JEWELERS</span>
+                    </div>
+
+                    <p className="brand-tagline">
+                        Timeless elegance, crafted with care.
+                    </p>
+
+                </div>
+
+                <div className="brand-footer">
+                    <p>Bahria Town Phase 7–8, Islamabad</p>
+                    <span>© {new Date().getFullYear()} Alam Jewelers</span>
+                </div>
+            </section>
+
+
+            <section className="login-content">
+
+                <div className="login-form-wrapper">
+
+                    <div className="login-heading">
+                        <span className="login-eyebrow">ADMINISTRATION</span>
+                        <h2>Welcome back</h2>
+                        <p>Sign in to manage your store.</p>
+                    </div>
+
+                    <form onSubmit={handleSubmit}>
+
+                        <div className="login-field">
+                            <label htmlFor="phone">Phone number</label>
+
+                            <input
+                                id="phone"
+                                type="tel"
+                                placeholder="03XX XXXXXXX"
+                                value={phone}
+                                onChange={e => setPhone(e.target.value)}
+                                required
+                                autoComplete="username"
+                            />
+                        </div>
+
+                        <div className="login-field">
+                            <label htmlFor="password">Password</label>
+
+                            <div className="password-input">
+                                <input
+                                    id="password"
+                                    type={showPassword ? 'text' : 'password'}
+                                    placeholder="Enter your password"
+                                    value={password}
+                                    onChange={e => setPassword(e.target.value)}
+                                    required
+                                    autoComplete="current-password"
+                                />
+
+                                <button
+                                    type="button"
+                                    className="password-toggle"
+                                    onClick={() => setShowPassword(prev => !prev)}
+                                >
+                                    {showPassword ? 'Hide' : 'Show'}
+                                </button>
+                            </div>
+                        </div>
+
+                        {error && (
+                            <p className="login-error">{error}</p>
+                        )}
+
+                        <button
+                            type="submit"
+                            className="login-submit"
+                            disabled={loading}
+                        >
+                            {loading ? 'Signing in...' : 'Sign in'}
+                        </button>
+
+                    </form>
+
+                    <p className="login-note">
+                        Authorized personnel only.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+    );
+}

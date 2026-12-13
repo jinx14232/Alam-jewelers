@@ -142,10 +142,11 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
         const data = createProductData()
 
         try {
-            const result = await apiFetch('/admin/addproduct',
+            const result = await apiFetch('/admin/auth/addproduct',
                 {
                     method: 'POST',
-                    body: data
+                    body: data,
+                    credentials: 'include'
                 }
             )
             toast(result.message, !result.success && 'warning')

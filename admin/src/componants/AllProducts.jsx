@@ -37,8 +37,9 @@ export default function () {
         setDeletingItems(true)
         try {
 
-            const result = await apiFetch(`/admin/product/${item.id}`, {
-                method: 'DELETE'
+            const result = await apiFetch(`/admin/auth/product/${item.id}`, {
+                method: 'DELETE',
+                credentials: 'include'
             })
 
             if (result.success) {
@@ -61,7 +62,7 @@ export default function () {
         product = { ...product, isFeatured: !product.isFeatured }
         try {
 
-            const result = await apiFetch(`/admin/updateFeatureProduct`, {
+            const result = await apiFetch(`/admin/auth/updateFeatureProduct`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -69,7 +70,8 @@ export default function () {
                 body: JSON.stringify({
                     id: product.id,
                     isFeatured: product.isFeatured
-                })
+                }),
+                credentials: 'include'
             })
             if (result.success) {
                 toast(result.message)
@@ -163,7 +165,7 @@ export default function () {
         try {
             setLoading(true)
             setProError(null)
-            const result = await apiFetch(`/admin/allProducts`)
+            const result = await apiFetch(`/admin/auth/allProducts`, { credentials: 'include' })
             setProducts(result.data)
 
         } catch (e) {

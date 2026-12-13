@@ -10,12 +10,12 @@ function Sidebar(props) {
                 ✕
             </button>
 
-            <div className="sidebar-logo">
-                <img src="/logo.png" alt="logo" className='logo-img'/>
+            <div className="sidebar-logo logo">
+                <img src="/logo.png" alt="logo" className='logo-img' />
                 <h2>ALAM</h2>
                 <span>JEWELERS</span>
             </div>
-             
+
             <Navigation
                 class="sidebar-nav"
             />

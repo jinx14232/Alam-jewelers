@@ -106,7 +106,7 @@ export default function Overview({ tracker }) {
             setLoading(true)
             setError(null)
             const result = await apiFetch(
-                '/admin/overview'
+                '/admin/auth/overview', { credentials: 'include' }
             )
             console.log(result.data)
             setData(result.data)

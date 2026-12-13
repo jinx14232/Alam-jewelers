@@ -39,7 +39,7 @@ export default function Rates() {
 
         setChanging(true)
         try {
-            const result = await apiFetch('/admin/changeGoldRate', {
+            const result = await apiFetch('/admin/auth/changeGoldRate', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -47,7 +47,8 @@ export default function Rates() {
                 body: JSON.stringify({
                     purity,
                     rate
-                })
+                }),
+                credentials: 'include'
 
             })
             if (result.success) {
@@ -78,14 +79,15 @@ export default function Rates() {
 
         setChanging(true)
         try {
-            const res = await apiFetch('/admin/changeIGoldRate', {
+            const res = await apiFetch('/admin/auth/changeIGoldRate', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
                     rate
-                })
+                }),
+                credentials: 'include'
 
             })
             if (res.success) {
@@ -108,14 +110,15 @@ export default function Rates() {
         const rate = formData.get('rate')
         setChanging(true)
         try {
-            const res = await apiFetch('/admin/changeExcRate', {
+            const res = await apiFetch('/admin/auth/changeExcRate', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
                     rate
-                })
+                }),
+                credentials: 'include'
 
             })
             if (res.success) {
@@ -299,7 +302,7 @@ export default function Rates() {
         try {
             setLoadindRates(true)
             setRateError(null)
-            const res = await apiFetch(`/admin/getRates`)
+            const res = await apiFetch(`/admin/auth/getRates`, { credentials: 'include' })
             setGoldRates(
                 [18, 20, 21, 22, 24].map(purity => ({
                     purity,

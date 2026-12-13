@@ -9,11 +9,13 @@ import notFound from './middleware/notFound.js'
 import handleInvalidJson from './middleware/invalidJson.js'
 import errorHandler from './middleware/errorHandler.js'
 import runMigrations from './database/migrate.js'
+import cookieParser from 'cookie-parser'
 
 const app = express()
 const PORT = process.env.PORT || 5000
 
 app.use(express.json())
+app.use(cookieParser())
 app.use(handleInvalidJson)
 app.use(express.urlencoded({ extended: true }))
 app.use(cors({
