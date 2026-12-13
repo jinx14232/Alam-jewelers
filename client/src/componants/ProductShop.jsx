@@ -11,6 +11,7 @@ function ProductShop() {
     const TABS = ['Women', 'Men', 'New Born']
     const currentTab = searchParams.get('tab') || tabsText[TABS[0]]
 
+
     return (
         <section className='shop'>
 
@@ -20,7 +21,11 @@ function ProductShop() {
                 handleClick={(e) => {
                     if (currentTab == tabsText[e.currentTarget.innerText])
                         return
-                    setSearchParams({ tab: tabsText[e.currentTarget.innerText] })
+                    setSearchParams(prev => {
+                        const params = new URLSearchParams(prev)
+                        params.set('tab', tabsText[e.currentTarget.innerText])
+                        return params
+                    })
                 }
                 }
             />

@@ -18,8 +18,16 @@ export default function () {
                 <Featured />
 
                 <Poster
+                    heading="Stone Products"
+                    para="See out finest collection of stone work"
+                    button="Stones"
+                    link="/collection?stones=0"
+                    video="/video3.mp4"
+                />
+
+                <Poster
                     heading="Finest Collection"
-                    para="Explore out top rated collection with ratings"
+                    para="Explore our top rated collection with ratings"
                     button="Explore"
                     link="/collection"
                     video="/video.mp4"

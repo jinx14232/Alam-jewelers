@@ -5,8 +5,12 @@ import Filter from './Filter.jsx'
 import { apiFetch } from '../../../shared/api'
 import { ErrorState, EmptyState } from '../../../shared/StateMessages.jsx'
 import { notify, toast } from '../../../shared/notify.js'
+import { useSearchParams } from 'react-router-dom'
+
 
 function ProductCatelog({ currentTab }) {
+
+    const [searchParams, setSearchParams] = useSearchParams();
 
     //loading
     const [loadingPro, setLoadingPro] = React.useState(true)
@@ -41,15 +45,39 @@ function ProductCatelog({ currentTab }) {
     }, [])
 
     //filters, -1 = all
-    const [metalFilter, setMetalFilter] = React.useState(-1)
-    const [catFilter, setCatFilter] = React.useState(-1)
-    const [stoneFilter, setStoneFilter] = React.useState(-1)
+    const metalFilter = searchParams.get('metal') || '-1'
+    const catFilter = searchParams.get('category') || '-1'
+    const stoneFilter = searchParams.get('stones') || '-1'
 
     //reset filters when tab changes
     React.useEffect(() => {
-        setCatFilter(-1)
-        setMetalFilter(-1)
+        handleCatFilter('-1')
     }, [currentTab])
+
+    function handleStoneFilter(value) {
+        setSearchParams(prev => {
+            const params = new URLSearchParams(prev);
+            params.set('stones', value);
+            return params;
+        })
+    }
+
+    function handleMetalFilter(value) {
+        setSearchParams(prev => {
+            const params = new URLSearchParams(prev);
+            params.set('metal', value);
+            return params;
+        })
+    }
+
+    function handleCatFilter(value) {
+        setSearchParams(prev => {
+            const params = new URLSearchParams(prev);
+            params.set('category', value);
+            return params;
+        })
+    }
+
 
     const categoryData = React.useMemo(() => {
 
@@ -79,8 +107,8 @@ function ProductCatelog({ currentTab }) {
                     filters={[
                         {
                             name: 'Select Category',
-                            value: catFilter,
-                            setFilter: setCatFilter,
+                            value: Number(catFilter),
+                            setFilter: handleCatFilter,
                             options: categories,
                             loading: loadingCat,
                             error: catError,
@@ -88,8 +116,8 @@ function ProductCatelog({ currentTab }) {
                         },
                         {
                             name: 'Select Metal',
-                            value: metalFilter,
-                            setFilter: setMetalFilter,
+                            value: Number(metalFilter),
+                            setFilter: handleMetalFilter,
                             options: metals,
                             loading: loadingMet,
                             error: metError,
@@ -97,8 +125,8 @@ function ProductCatelog({ currentTab }) {
                         },
                         {
                             name: 'Stones',
-                            value: stoneFilter,
-                            setFilter: setStoneFilter,
+                            value: Number(stoneFilter),
+                            setFilter: handleStoneFilter,
                             options: [{ name: 'Only Stones', id: 0 }, { name: 'No Stones', id: 1 }],
                             loading: false,
                             error: null,

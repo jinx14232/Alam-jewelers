@@ -6,26 +6,28 @@ export default function Poster({
     button,
     link,
     video
-}){
-    return(
+}) {
+    return (
         <>
-         <section className="home-section">
-                    <div className="poster-con">
-                        <div className="content">
+            <section className="home-section">
+                <div className="poster-con">
+                    <div className="content">
 
-                            <NavLink to={link}>
-                                <h1>{heading}</h1>
-                                <p>{para}</p>
-                                <div className="btn">{button}</div>
-                            </NavLink>
-                        </div>
-                        <video autoPlay
-                            muted
-                            loop
-                            playsInline src={video}
-                        />
+                        <NavLink to={link}>
+                            <h1>{heading}</h1>
+                            <p>{para}</p>
+                            <div className="btn">{button}</div>
+                        </NavLink>
                     </div>
-                </section>
+                    <video autoPlay
+                        loadind='lazy'
+                        muted
+                        loop
+                        playsInline
+                        src={video}
+                    />
+                </div>
+            </section>
         </>
     )
 }

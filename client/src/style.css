@@ -659,6 +659,7 @@ button {
 
 .poster-con {
     position: relative;
+    height: 446px;
 }
 
 .poster-con>video {
