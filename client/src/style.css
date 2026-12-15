@@ -357,7 +357,7 @@ button {
 
     .filters {
         display: flex;
-        justify-content: start;
+        justify-content: center;
         gap: 30px;
         padding: 20px;
         padding-bottom: 0;
@@ -369,6 +369,7 @@ button {
             display: flex;
             align-items: start;
             flex-direction: column;
+            width: 100%;
 
             .filter-select {
                 background-color: var(--maroon);
@@ -379,6 +380,7 @@ button {
                 padding: 8px 24px;
                 border-radius: 20px;
                 font-size: 1rem;
+                width: 100%;
             }
         }
     }
@@ -1055,6 +1057,7 @@ button {
     .container {
         width: 100%;
         margin-left: 0;
+
     }
 
     .content {
@@ -1065,11 +1068,39 @@ button {
             display: none;
         }
     }
+
+    .poster {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .poster-con {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .shop-display {
+        padding-left: 0;
+        padding-right: 0;
+
+        h2,
+        .text {
+            padding-left: 30px;
+        }
+    }
 }
 
 @media (width > 550px) {
     .product-details {
         margin-top: 125px;
+    }
+}
+
+@media (width < 440px) {
+    .filters {
+        flex-wrap: balance;
+        gap: 5px !important;
     }
 }
 

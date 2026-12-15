@@ -54,7 +54,7 @@ export default function Login() {
                     </div>
 
                     <p className="brand-tagline">
-                        Timeless elegance, crafted with care.
+                        Bahria Town Phase 7-8, Islamabad
                     </p>
 
                 </div>

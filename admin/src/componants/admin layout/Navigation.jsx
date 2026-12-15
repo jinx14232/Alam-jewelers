@@ -1,29 +1,29 @@
 import { NavLink } from 'react-router-dom'
 //class was assign wrt mobile and desktop navigation
-function Navigation(props) {
+function Navigation({ _class, closeMenu }) {
     return (
-        <nav className={props.class}>
+        <nav className={_class}>
 
-            <NavLink to="/" end>
+            <NavLink to="/" end onClick={closeMenu}>
                 Dashboard
             </NavLink>
-            
-            <NavLink to="/admin/metals">
+
+            <NavLink to="/admin/metals" onClick={closeMenu}>
                 Metals/Rates
             </NavLink>
 
-            <NavLink to="/admin/bars">
+            <NavLink to="/admin/bars" onClick={closeMenu}>
                 Add Bar
             </NavLink>
 
-            <NavLink to="/admin/products">
+            <NavLink to="/admin/products" onClick={closeMenu}>
                 Add Product
             </NavLink>
 
-            <NavLink to="/admin/categories">
+            <NavLink to="/admin/categories" onClick={closeMenu}>
                 Categories
             </NavLink>
-    
+
 
         </nav>
     )

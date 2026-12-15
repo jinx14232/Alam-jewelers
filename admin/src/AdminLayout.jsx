@@ -11,7 +11,7 @@ function AdminLayout() {
 
             <Sidebar
                 menuOpen={menuOpen}
-                setMenuOpen={setMenuOpen}
+                closeMenu={() => setMenuOpen(false)}
             />
 
             {menuOpen && (

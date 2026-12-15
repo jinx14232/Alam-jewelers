@@ -73,7 +73,7 @@ export default function () {
             {menuOpen &&
                 <>
                     <div className="ov" style={{ zIndex: 45 }} onClick={() => setMenuOpen(false)} />
-                    <Sidebar setMenuOpen={() => setMenuOpen(false)} />
+                    <Sidebar closeMenu={() => setMenuOpen(false)} />
                 </>
             }
 

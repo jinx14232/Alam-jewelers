@@ -3,7 +3,7 @@ import { useState } from "react"
 import Loader from "../../../../shared/Loader"
 import Navigation from './Navigation.jsx'
 import { toast, confirmAction } from "../../../../shared/notify.js"
-function Sidebar(props) {
+function Sidebar({ menuOpen, closeMenu }) {
 
     const { admin, logout } = useAuth()
     const [loading, setLoading] = useState(false)
@@ -27,11 +27,11 @@ function Sidebar(props) {
         }
     }
     return (
-        <aside className={`sidebar ${props.menuOpen ? 'open' : ''}`}>
+        <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
             {loading && <Loader variant="screen" message="Logging out..." />}
             <button
                 className="x"
-                onClick={() => props.setMenuOpen(false)}
+                onClick={closeMenu}
             >
                 ✕
             </button>
@@ -43,7 +43,8 @@ function Sidebar(props) {
             </div>
 
             <Navigation
-                class="sidebar-nav"
+                _class="sidebar-nav"
+                closeMenu={closeMenu}
             />
 
             <div className="admin-button" onClick={handleLogOut}>

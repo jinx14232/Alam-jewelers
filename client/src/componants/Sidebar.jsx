@@ -1,13 +1,13 @@
 import { NavLink } from 'react-router-dom'
 
-function Sidebar(props) {
+function Sidebar({ closeMenu }) {
 
     return (
         <aside className='sidebar'>
 
             <button
                 className="x"
-                onClick={() => props.setMenuOpen(false)}
+                onClick={closeMenu}
             >
                 ✕
             </button>
@@ -22,18 +22,18 @@ function Sidebar(props) {
 
             <div className="links">
 
-                <NavLink to="/">
+                <NavLink to="/" onClick={closeMenu}>
                     Home
                 </NavLink>
-                <NavLink to="/collection" end>
+                <NavLink to="/collection" onClick={closeMenu} end>
                     Collections
                 </NavLink>
 
-                <NavLink to="/bars">
+                <NavLink to="/bars" onClick={closeMenu}>
                     Bars
                 </NavLink>
 
-                <NavLink to="/liverates">
+                <NavLink to="/liverates" onClick={closeMenu}>
                     Live Rates
                 </NavLink>
 

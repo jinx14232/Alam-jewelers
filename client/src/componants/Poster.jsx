@@ -9,7 +9,7 @@ export default function Poster({
 }) {
     return (
         <>
-            <section className="home-section">
+            <section className="home-section poster">
                 <div className="poster-con">
                     <div className="content">
 

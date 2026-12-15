@@ -34,7 +34,7 @@ export default function ShopDisplay() {
     const video = videos[activeVideo]
 
     return (
-        <section className='shop-display home-section'>
+        <section className='shop-display home-section shop-display'>
             <h2>Our Shop</h2>
 
             <div className="text">
@@ -42,7 +42,7 @@ export default function ShopDisplay() {
             </div>
 
             <div className="video-container">
-                <video 
+                <video
                     src={video}
                     autoPlay={true}
                     muted

@@ -10,7 +10,7 @@ function Card({ product, link, bar = false }) {
             <img src={product.image_url} alt={product.name} className='cover' />
 
             <div className="data">
-                <h3 className={!bar ? 'bar-name' : ''}>{titleCase(product.name)}</h3>
+                <h3 className={bar ? 'bar-name' : ''}>{titleCase(product.name)}</h3>
                 {
                     bar
                         ? <div className="meta">{product.brand} . {product.weight} {product.unit}</div>
