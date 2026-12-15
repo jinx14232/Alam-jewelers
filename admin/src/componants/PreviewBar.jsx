@@ -1,6 +1,7 @@
 import BarDetails from "../../../shared/BarDetails"
 
 export default function ({
+    ref,
     form,
     metal,
     images
@@ -34,6 +35,7 @@ export default function ({
     return (
         <>
             <BarDetails
+                ref={ref}
                 loading={false}
                 breadCrumbs={breadCrumbs}
                 bar={bar}

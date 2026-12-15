@@ -6,6 +6,7 @@ import Loader from './Loader.jsx';
 import { ErrorState } from './StateMessages.jsx'
 
 export default function ProductDetails({
+    ref,
     loading,
     breadCrumbs,
     bar,
@@ -15,7 +16,7 @@ export default function ProductDetails({
 }) {
     return (
         <>
-            <section className={`${preview ? 'preview-details' : 'product-details'}`}>
+            <section ref={ref} className={`${preview ? 'preview-details' : 'product-details'}`}>
 
                 <BreadCrumbs
                     breadCrumbs={breadCrumbs}

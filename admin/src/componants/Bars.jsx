@@ -1,5 +1,5 @@
 import Header from "./Header"
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import ImageUpload from "./ImageUpload"
 import Actions from "./Actions"
 import Loader from "../../../shared/Loader"
@@ -14,6 +14,17 @@ export default function () {
     const [previewImages, setPreviewImages] = useState([])
     const [showPreview, setShowPreview] = useState(false)
     const [loading, setLoading] = useState(false)
+
+    const previewRef = useRef(null)
+
+    useEffect(() => {
+        if (showPreview && previewRef.current) {
+            previewRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            })
+        }
+    }, [showPreview])
 
     const [form, setForm] = useState({
         weight: '',
@@ -234,12 +245,12 @@ export default function () {
 
                     {showPreview &&
                         <PreviewBar
+                            ref={previewRef}
                             form={form}
                             metal={selectedMetal}
                             images={previewImages}
                         />
                     }
-
 
 
                 </form>
