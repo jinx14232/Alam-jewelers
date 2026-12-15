@@ -18,7 +18,7 @@ export default function Featured() {
 
     return (
         <>
-            <section className="home-section">
+            <section className="home-section" id='featured-items'>
                 <h2>Forever Loved</h2>
                 <div className="text">
                     <p>Look our Featured Collection</p>

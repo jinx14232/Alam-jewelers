@@ -8,59 +8,59 @@ function Hero() {
         {
             image: '/hero.png',
             title: 'Elegance in every detail',
-            description: 'Discover timeless rings crafted to make every moment special.',
+            description: 'Discover pieces that stand out for their design and craftsmanship',
             button: 'View Collections',
-            link: '/'
+            link: '#featured-items'
         },
         {
             image: '/hero7.png',
-            title: 'Elegance in every detail',
-            description: 'Discover timeless rings crafted to make every moment special.',
+            title: 'For You',
+            description: 'Traditional designs in 21K and 22K gold',
             button: 'View Collections',
-            link: '/'
+            link: '/collection'
         },
         {
             image: '/hero5.png',
-            title: 'A timeless investment',
-            description: 'Explore our collection of gold and silver bars.',
-            button: 'Explore Bars',
+            title: 'Every Bride Deserves Her Moment',
+            description: 'Find the perfect pieces to complement your most unforgettable day',
+            button: 'Bridal',
             link: '/bars'
         },
         {
             image: '/hero8.png',
-            title: 'Elegance in every detail',
-            description: 'Discover timeless rings crafted to make every moment special.',
-            button: 'View Collections',
-            link: '/'
-        },
-        {
-            image: '/hero9.png',
-            title: 'Elegance in every detail',
-            description: 'Discover timeless rings crafted to make every moment special.',
-            button: 'View Collections',
-            link: '/'
-        },
-        {
-            image: '/hero2.png',
-            title: 'Elegance in every detail',
-            description: 'Discover timeless rings crafted to make every moment special.',
-            button: 'View Collections',
-            link: '/'
-        },
-
-        {
-            image: '/hero3.png',
-            title: 'Gold, part of nature',
-            description: 'Traditional designs in 21K and 22K gold.',
-            button: 'Explore Rings',
+            title: 'Elegance Around Your Neck',
+            description: 'Refined designs that add grace to every occasion',
+            button: 'Necklace',
             link: '/'
         },
         {
             image: '/hero4.png',
             title: 'A timeless investment',
-            description: 'Explore our collection of gold and silver bars.',
-            button: 'Explore Bars',
+            description: 'Discover our collection of premium gold and silver bars',
+            button: 'Bars',
             link: '/bars'
+        },
+        {
+            image: '/hero9.png',
+            title: 'Fresh Perspectives',
+            description: 'Explore the latest additions to our jewelry collection',
+            button: 'New Arrival',
+            link: '#latest-uploads'
+        },
+        {
+            image: '/hero2.png',
+            title: 'Made by nature, worn by you',
+            description: 'Discover our collection of natural stone jewellery',
+            button: 'Stones',
+            link: "/collection?stones=0"
+        },
+
+        {
+            image: '/hero3.png',
+            title: 'A Symbol of Forever',
+            description: 'Discover rings designed to celebrate life\'s meaningful moments',
+            button: 'Explore Rings',
+            link: '/'
         }
 
     ]
@@ -69,9 +69,7 @@ function Hero() {
 
     useEffect(() => {
         const interval = setInterval(() => {
-            setActiveSlide(prev =>
-                (prev + 1) % slides.length
-            )
+            nextSlide()
         }, 5000)
 
         return () => clearInterval(interval)
@@ -80,15 +78,28 @@ function Hero() {
 
     const slide = slides[activeSlide]
 
+    function nextSlide() {
+        setActiveSlide(prev => (prev + 1) % slides.length)
+    }
+    function prevSilide() {
+        setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)
+    }
+
     return (
         <section className="hero-section">
 
+            <div className="prev slide-btn" onClick={prevSilide}>
+                ‹
+            </div>
             <div
                 className="hero-img"
                 style={{
                     backgroundImage: `url(${slide.image})`
                 }}
             />
+            <div className="next slide-btn" onClick={nextSlide}>
+                ›
+            </div>
 
             <div className="markers">
                 {slides.map((_, i) => (

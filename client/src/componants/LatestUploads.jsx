@@ -18,7 +18,7 @@ export default function LatestUploads() {
 
     return (
         <>
-            <section className="home-section">
+            <section className="home-section" id='latest-uploads'>
                 <h2>Latest Uploads</h2>
                 {loading ? <Loader message='Loading Latest Uploads...' /> :
                     recentError ?

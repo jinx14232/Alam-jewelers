@@ -46,6 +46,7 @@ function BarCatelog({ currentTab }) {
                                                 key={idx}
                                                 product={bar}
                                                 link={`/bar/${bar.id}`}
+                                                bar={true}
                                             />
                                         )}
                                     </div>

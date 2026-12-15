@@ -18,26 +18,25 @@ export default function () {
                 <Featured />
 
                 <Poster
-                    heading="Stone Products"
-                    para="See out finest collection of stone work"
-                    button="Stones"
+                    heading="Beauty in Every Detail"
+                    para="Discover exquisite jewelry featuring carefully selected stones and intricate craftsmanship"
+                    button="Stone Jewelry"
                     link="/collection?stones=0"
                     video="/video3.mp4"
                 />
 
                 <Poster
-                    heading="Finest Collection"
-                    para="Explore our top rated collection with ratings"
+                    heading="Elegance, Curated for You"
+                    para="Explore our distinguished selection of jewelry, where timeless designs meet exceptional craftsmanship"
                     button="Explore"
                     link="/collection"
                     video="/video.mp4"
                 />
 
                 <section className="home-section">
-                    <h2>Categories</h2>
+                    <h2>Find Your Perfect Piece</h2>
                     <div className="text">
-                        <p>Want a ring for a new born? Perhaps a gift of rings?</p>
-                        <p>Find what you want with easy distributions</p>
+                        <p>From timeless rings to elegant necklaces, discover jewelry for every occasion and every generation.</p>
                     </div>
                     <div className="wrap">
                         <div className="box">
@@ -65,8 +64,8 @@ export default function () {
                 </section>
 
                 <Poster
-                    heading="Gold Silver Bars"
-                    para="Take a look at Bars collection."
+                    heading="Gold & Silver Bars"
+                    para="A collection of precious metals, selected for their purity and quality."
                     button="Bars"
                     link="/bars"
                     video="/video2.mp4"

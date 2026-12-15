@@ -257,6 +257,27 @@ button {
     transition: background-image 0.8s ease;
 }
 
+.slide-btn {
+    position: absolute;
+    font-size: 5rem;
+    top: 40%;
+    z-index: 10;
+    color: #ffffff61;
+    cursor: pointer;
+}
+
+.slide-btn:hover {
+    color: var(--gold);
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
 .markers {
     position: absolute;
     bottom: 10px;
@@ -684,6 +705,7 @@ button {
     bottom: 50px;
     z-index: 2;
     text-align: center;
+    max-width: 50%;
 
     h1,
     p,
@@ -1036,7 +1058,8 @@ button {
     }
 
     .content {
-        bottom: 10px;
+        bottom: 20px;
+        max-width: 100%;
 
         a>.btn {
             display: none;
