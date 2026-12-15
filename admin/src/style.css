@@ -135,13 +135,53 @@ html {
     display: none;
 }
 
-.header-right {
+.admin-button {
     display: flex;
     align-items: center;
     gap: 15px;
     font-family: 'Jost';
     margin-top: auto;
+    cursor: pointer;
+    padding: 5px;
+    position: relative;
 }
+
+.admin-button:hover::after {
+    content: 'Log out';
+    position: absolute;
+    right: 0;
+    top: -35px;
+    width: 50%;
+    height: 30px;
+    background-color: #4b4a4a;
+    border-radius: 7px;
+    color: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: apperar .3s;
+}
+
+@keyframes apperar {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.admin-button:hover {
+    background-color: var(--gold);
+
+    .admin-avatar {
+        background-color: var(--ink);
+        color: var(--cream);
+    }
+}
+
+
 
 .admin-avatar {
     width: 38px;
@@ -188,37 +228,32 @@ html {
 /* HEADER */
 
 .admin-header {
+    display: none;
     position: fixed;
     top: 0;
     right: 0;
-    left: 240px;
-
+    left: 0;
+    padding: 0 15px;
     height: 75px;
 
     background: white;
     border-bottom: 1px solid #e5e5e5;
 
-    display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 30px;
 
     z-index: 90;
+
 }
 
 .admin-header .logo {
-    display: none;
+    display: flex;
     align-items: center;
     gap: 5px;
     font-family: 'Cormorant Garamond', serif;
 }
 
-.header-title h3 {
-    margin: 0;
-    font-size: 2rem;
-    font-family: 'Cormorant Garamond', serif;
-}
 
 .admin-header .menu-btn {
     padding: 10px;
@@ -229,16 +264,10 @@ html {
     font-size: 1rem;
     background-color: #25241f;
     color: var(--cream);
-    display: none;
 }
 
 .admin-header .menu-btn:hover {
     background-color: #403b30;
-}
-
-
-.admin-content {
-    padding-top: 70px;
 }
 
 /* add product */
@@ -818,6 +847,16 @@ html {
     .product-action {
         opacity: 1;
     }
+
+    .admin-button {
+        background-color: var(--gold);
+
+        .admin-avatar {
+            background-color: var(--ink);
+            color: var(--cream);
+        }
+    }
+
 }
 
 @media (width < 700px) {
@@ -842,7 +881,7 @@ html {
         left: 0;
     }
 
-    .admin-header .logo {
+    .admin-header {
         display: flex;
     }
 
@@ -850,25 +889,10 @@ html {
         margin-left: 0;
     }
 
-    .header-title {
-        display: none;
+    .admin-content {
+        padding-top: 70px;
     }
 
-    /* .mobile-navbar{
-        display: flex;
-    } */
-    .admin-header {
-        left: 0;
-        padding: 0 15px;
-    }
-
-    .admin-header .menu-btn {
-        display: block;
-    }
-
-    /* .admin-content{
-        padding-top: 155px;
-    } */
 }
 
 @media (700px < width < 800px) or (width < 550px) {
@@ -1048,13 +1072,6 @@ html {
 
 /* FORM */
 
-.login-field {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 22px;
-}
-
 .login-field label {
     font-family: 'Jost', sans-serif;
     font-size: 13px;
@@ -1062,21 +1079,8 @@ html {
     font-weight: 500;
 }
 
-.login-field input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px 15px;
-    border: 1px solid #dedbd5;
-    border-radius: 4px;
-    background: #fff;
-    outline: none;
-    font-family: 'Jost', sans-serif;
-    font-size: 14px;
-    color: #252525;
-}
-
-.login-field input:focus {
-    border-color: #ad8950;
+.login-field {
+    margin-top: 10px;
 }
 
 .password-input {
@@ -1104,26 +1108,17 @@ html {
     color: #b42318;
     font-size: 13px;
     font-family: 'Jost', sans-serif;
-    margin: -5px 0 18px;
+    margin-top: 10px;
 }
+
 
 .login-submit {
+    margin-top: 20px;
     width: 100%;
     padding: 15px;
-    background: #252525;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
     font-family: 'Jost', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
 }
 
-.login-submit:hover {
-    background: #3b3b3b;
-}
 
 .login-submit:disabled {
     opacity: 0.65;

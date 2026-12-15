@@ -1,8 +1,34 @@
-import Navigation from "./Navigation"
+import { useAuth } from "../../AuthContext"
+import { useState } from "react"
+import Loader from "../../../../shared/Loader"
+import Navigation from './Navigation.jsx'
+import { toast, confirmAction } from "../../../../shared/notify.js"
 function Sidebar(props) {
+
+    const { admin, logout } = useAuth()
+    const [loading, setLoading] = useState(false)
+
+    async function handleLogOut() {
+        const confrim = await confirmAction('Log Out?', "Are you sure to logout?", 'Log Out')
+        if (!confrim)
+            return
+        setLoading(true)
+        try {
+
+            const result = await logout()
+            toast(result.message)
+
+
+        } catch (e) {
+            toast(e.message || 'Could not log out!')
+        }
+        finally {
+            setLoading(false)
+        }
+    }
     return (
         <aside className={`sidebar ${props.menuOpen ? 'open' : ''}`}>
-
+            {loading && <Loader variant="screen" message="Logging out..." />}
             <button
                 className="x"
                 onClick={() => props.setMenuOpen(false)}
@@ -20,11 +46,11 @@ function Sidebar(props) {
                 class="sidebar-nav"
             />
 
-            <div className="header-right">
+            <div className="admin-button" onClick={handleLogOut}>
                 <div className="admin-avatar">
                     A
                 </div>
-                <span>Welcome, Admin</span>
+                <span>Welcome, {admin.name}</span>
             </div>
 
         </aside>

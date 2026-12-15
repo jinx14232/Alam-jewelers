@@ -19,7 +19,6 @@ rounter.post('/login', async (req, res) => {
         }
 
         const admin = db.prepare(`SELECT * FROM admin WHERE phone = ?`).get(phone)
-
         if (!admin) {
             return errorResponse(res, 'Invalid email or password, admin not found', 401)
         }
@@ -31,7 +30,7 @@ rounter.post('/login', async (req, res) => {
         }
 
         const token = jwt.sign(
-            { id: admin.id },
+            { id: admin.id, name: admin.name },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '2h' }
         )
@@ -39,17 +38,18 @@ rounter.post('/login', async (req, res) => {
         res.cookie('adminToken', token, {
             httpOnly: true,
             secure: true,
-            sameSite: 'lax',
+            sameSite: 'none',
             maxAge: 2 * 60 * 60 * 1000
         })
 
-        return successResponse(res, 'Login successful', admin, 200)
+        return successResponse(res, 'Login successful', { id: admin.id, name: admin.name }, 200)
 
     } catch (error) {
         console.log('error ', error)
         return errorResponse(res, error.message || 'Something went wrong', 500)
     }
 })
+
 rounter.post('/logout', (req, res) => {
     res.clearCookie('adminToken', {
         httpOnly: true,

@@ -9,6 +9,7 @@ import AllProducts from "./componants/AllProducts.jsx"
 import ProtectedRoute from "./ProtectedRoute.jsx"
 import LoginPage from "./Login.jsx"
 import './style.css'
+
 import {
     BrowserRouter,
     Routes,

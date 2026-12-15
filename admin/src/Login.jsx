@@ -2,28 +2,38 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-
+import Loader from '../../shared/Loader';
+import { toast } from '../../shared/notify';
 export default function Login() {
 
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const [phone, setPhone] = React.useState('');
-    const [password, setPassword] = React.useState('');
     const [showPassword, setShowPassword] = React.useState(false);
 
     const [loading, setLoading] = React.useState(false);
     const [error, setError] = React.useState('');
 
     async function handleSubmit(e) {
-        e.preventDefault();
+        e.preventDefault()
 
-        setError('');
-        setLoading(true);
+        const formData = new FormData(e.currentTarget)
+
+        const password = formData.get('password')
+        const phone = formData.get('phone')
+
+        setError('')
+        setLoading(true)
 
         try {
-            await login(String(phone), String(password));
-            navigate('/', { replace: true });
+            const result = await login(phone, password)
+            toast(result.message, result.success ? 'success' : 'warning')
+
+            if (result.success) //to dashboard
+                navigate('/', { replace: true })
+            else
+                setError(result.message)
+
         } catch (err) {
             setError(err.message || 'Unable to login. Please try again.');
         } finally {
@@ -33,7 +43,7 @@ export default function Login() {
 
     return (
         <main className="login-page">
-
+            {loading && <Loader variant='screen' message='Trying logging in...' />}
             <section className="login-brand">
                 <div className="brand-content">
 
@@ -68,32 +78,28 @@ export default function Login() {
 
                     <form onSubmit={handleSubmit}>
 
-                        <div className="login-field">
+                        <div className="form-field login-field">
                             <label htmlFor="phone">Phone number</label>
 
                             <input
                                 id="phone"
+                                name='phone'
                                 type="tel"
                                 placeholder="03XX XXXXXXX"
-                                value={phone}
-                                onChange={e => setPhone(e.target.value)}
                                 required
-                                autoComplete="username"
                             />
                         </div>
 
-                        <div className="login-field">
+                        <div className="form-field login-field">
                             <label htmlFor="password">Password</label>
 
                             <div className="password-input">
                                 <input
                                     id="password"
+                                    name='password'
                                     type={showPassword ? 'text' : 'password'}
                                     placeholder="Enter your password"
-                                    value={password}
-                                    onChange={e => setPassword(e.target.value)}
                                     required
-                                    autoComplete="current-password"
                                 />
 
                                 <button
@@ -112,7 +118,7 @@ export default function Login() {
 
                         <button
                             type="submit"
-                            className="login-submit"
+                            className="btn filled login-submit"
                             disabled={loading}
                         >
                             {loading ? 'Signing in...' : 'Sign in'}

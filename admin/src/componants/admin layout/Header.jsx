@@ -10,14 +10,10 @@ function Header(props) {
                 </div>
             </div>
 
-            <div className="header-title">
-                <h3>Admin Panel</h3>
-            </div>
-
-            <button className="menu-btn" onClick={()=> props.setMenuOpen(true)}>
+            <button className="menu-btn" onClick={() => props.setMenuOpen(true)}>
                 ☰ Menu
             </button>
-            
+
         </header>
     )
 }

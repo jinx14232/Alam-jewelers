@@ -1,5 +1,7 @@
 import React from 'react'
-import { apiFetch } from '../../shared/api'
+import { apiFetch } from '../../shared/api.js'
+import { toast } from '../../shared/notify.js';
+
 
 const AuthContext = React.createContext();
 
@@ -14,20 +16,16 @@ export function AuthProvider({ children }) {
                 const res = await apiFetch('/admin/auth/me', {
                     credentials: 'include'
                 })
-
-                setAdmin(res.admin)
-
+                setAdmin(res.data.admin)
             } catch (error) {
-                console.log(error)
                 setAdmin(null)
             } finally {
                 setLoading(false)
             }
         }
-
         checkSession()
-    }, [])
 
+    }, [])
 
     async function login(phone, password) {
         try {
@@ -40,23 +38,26 @@ export function AuthProvider({ children }) {
                 body: JSON.stringify({ phone, password })
             })
 
-            // Login successful
-            setAdmin(res.data || { id: 1 });
-
+            setAdmin(res.data)
+            return res
         } catch (error) {
-            console.log(error)
             setAdmin(null)
+            return error.message ? error : { message: "Error occured in Login", status: false }
+
         }
     }
 
     async function logout() {
         try {
-            await apiFetch('/admin/logout', {
+            const response = await apiFetch('/admin/logout', {
                 method: 'POST',
                 credentials: 'include'
-            });
-        } finally {
-            setAdmin(null);
+            })
+            setAdmin(null)
+            return response
+
+        } catch (e) {
+            return e.message ? e : { message: "Failed to log out!", status: false }
         }
     }
 

@@ -15,7 +15,8 @@ router.get('/me', (req, res) => {
     return successResponse(res, 'Authentication successful', {
         authenticated: true,
         admin: {
-            id: req.admin.id
+            id: req.admin.id,
+            name: req.admin.name
         }
     }, 200)
 })
