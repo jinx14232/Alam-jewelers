@@ -10,7 +10,7 @@ function Hero() {
             title: 'Elegance in every detail',
             description: 'Discover pieces that stand out for their design and craftsmanship',
             button: 'View Collections',
-            link: '#featured-items'
+            link: '/collection'
         },
         {
             image: '/hero7.png',
@@ -24,14 +24,14 @@ function Hero() {
             title: 'Every Bride Deserves Her Moment',
             description: 'Find the perfect pieces to complement your most unforgettable day',
             button: 'Bridal',
-            link: '/bars'
+            link: '/collection'
         },
         {
             image: '/hero8.png',
             title: 'Elegance Around Your Neck',
             description: 'Refined designs that add grace to every occasion',
             button: 'Necklace',
-            link: '/'
+            link: '/collection'
         },
         {
             image: '/hero4.png',
@@ -60,7 +60,7 @@ function Hero() {
             title: 'A Symbol of Forever',
             description: 'Discover rings designed to celebrate life\'s meaningful moments',
             button: 'Explore Rings',
-            link: '/'
+            link: '/collection'
         }
 
     ]

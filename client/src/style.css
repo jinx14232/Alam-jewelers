@@ -357,7 +357,7 @@ button {
 
     .filters {
         display: flex;
-        justify-content: center;
+        justify-content: start;
         gap: 30px;
         padding: 20px;
         padding-bottom: 0;
@@ -369,7 +369,7 @@ button {
             display: flex;
             align-items: start;
             flex-direction: column;
-            width: 100%;
+
 
             .filter-select {
                 background-color: var(--maroon);
@@ -1101,6 +1101,10 @@ button {
     .filters {
         flex-wrap: balance;
         gap: 5px !important;
+
+        .filter-cont {
+            width: 100%;
+        }
     }
 }
 
