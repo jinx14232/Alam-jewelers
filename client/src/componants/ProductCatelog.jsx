@@ -60,7 +60,6 @@ function ProductCatelog({ currentTab }) {
             stone.name.toLowerCase() === searchParams.get('stones')?.toLowerCase()
     )
 
-
     //filters, -1 = all
     const metalFilterId = selectedMetal?.id ?? -1
     const catFilterId = selectedCategory?.id ?? -1
