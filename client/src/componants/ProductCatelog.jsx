@@ -44,20 +44,35 @@ function ProductCatelog({ currentTab }) {
         getProducts()
     }, [])
 
-    //filters, -1 = all
-    const metalFilter = searchParams.get('metal') || '-1'
-    const catFilter = searchParams.get('category') || '-1'
-    const stoneFilter = searchParams.get('stones') || '-1'
+    const stones = [{ name: 'Only Stones', id: 0 }, { name: 'No Stones', id: 1 }]
 
-    //reset filters when tab changes
-    React.useEffect(() => {
-        handleCatFilter('-1')
-    }, [currentTab])
+    //from url/filter
+    const selectedCategory = categories.find(
+        category =>
+            category.name.toLowerCase() === searchParams.get('category')?.toLowerCase()
+    )
+    const selectedMetal = metals.find(
+        metal =>
+            metal.name.toLowerCase() === searchParams.get('metal')?.toLowerCase()
+    )
+    const selectedStone = stones.find(
+        stone =>
+            stone.name.toLowerCase() === searchParams.get('stones')?.toLowerCase()
+    )
+
+
+    //filters, -1 = all
+    const metalFilterId = selectedMetal?.id ?? -1
+    const catFilterId = selectedCategory?.id ?? -1
+    const stoneFilterId = selectedStone?.id ?? -1
 
     function handleStoneFilter(value) {
         setSearchParams(prev => {
             const params = new URLSearchParams(prev);
-            params.set('stones', value);
+            if (value == '-1' || value == '')
+                params.delete('stones')
+            else
+                params.set('stones', value)
             return params;
         })
     }
@@ -65,7 +80,10 @@ function ProductCatelog({ currentTab }) {
     function handleMetalFilter(value) {
         setSearchParams(prev => {
             const params = new URLSearchParams(prev);
-            params.set('metal', value);
+            if (value == '-1' || value == '')
+                params.delete('metal')
+            else
+                params.set('metal', value)
             return params;
         })
     }
@@ -73,15 +91,18 @@ function ProductCatelog({ currentTab }) {
     function handleCatFilter(value) {
         setSearchParams(prev => {
             const params = new URLSearchParams(prev);
-            params.set('category', value);
+            if (value == '-1' || value == '')
+                params.delete('category')
+            else
+                params.set('category', value)
             return params;
         })
-    }
 
+    }
 
     const categoryData = React.useMemo(() => {
 
-        return categories.map(cat => {
+        return categories.filter(cat => catFilterId == -1 || cat.id == catFilterId).map(cat => {
             const items = getFilteredItems(cat)
             return {
                 ...cat,
@@ -90,7 +111,7 @@ function ProductCatelog({ currentTab }) {
 
         })
 
-    }, [currentTab, products, categories, catFilter, metalFilter, stoneFilter])
+    }, [currentTab, products, categories, catFilterId, metalFilterId, stoneFilterId])
 
     const sortedCategories = React.useMemo(() => {
         return [...categoryData].sort(
@@ -99,6 +120,7 @@ function ProductCatelog({ currentTab }) {
 
     }, [categoryData])
 
+    console.log('category ', selectedCategory, 'metal ', selectedMetal, 'stone ', selectedStone)
     return (
         <>
             <section className='catelog' id='catelog'>
@@ -107,7 +129,7 @@ function ProductCatelog({ currentTab }) {
                     filters={[
                         {
                             name: 'Select Category',
-                            value: Number(catFilter),
+                            value: selectedCategory?.name ?? 'All',
                             setFilter: handleCatFilter,
                             options: categories,
                             loading: loadingCat,
@@ -116,7 +138,7 @@ function ProductCatelog({ currentTab }) {
                         },
                         {
                             name: 'Select Metal',
-                            value: Number(metalFilter),
+                            value: selectedMetal?.name ?? 'All',
                             setFilter: handleMetalFilter,
                             options: metals,
                             loading: loadingMet,
@@ -125,9 +147,9 @@ function ProductCatelog({ currentTab }) {
                         },
                         {
                             name: 'Stones',
-                            value: Number(stoneFilter),
+                            value: selectedStone?.name ?? 'All',
                             setFilter: handleStoneFilter,
-                            options: [{ name: 'Only Stones', id: 0 }, { name: 'No Stones', id: 1 }],
+                            options: stones,
                             loading: false,
                             error: null,
                             refetch: null
@@ -149,9 +171,6 @@ function ProductCatelog({ currentTab }) {
                             /> :
 
                             sortedCategories.map((cat) => {
-
-                                if (catFilter != -1 && cat.id != catFilter)
-                                    return null
 
                                 const items = cat.items
 
@@ -237,22 +256,19 @@ function ProductCatelog({ currentTab }) {
     function getFilteredItems(cat) {
         return products.filter(p => (
             p.gender === currentTab &&
-            (catFilter != -1
-                ? p.category_id == catFilter
-                : p.category_id == cat.id
-            )
+            p.category_id == cat.id
             &&
             // Metal filter
             (
-                metalFilter != -1
-                    ? p.metals.some(id => id == metalFilter)
+                metalFilterId != -1
+                    ? p.metals.some(id => id == metalFilterId)
                     : true
             )
             &&
             // Stone filter
             (
-                stoneFilter == -1 ? true
-                    : stoneFilter == 0 ? p.stoneNames != null
+                stoneFilterId == -1 ? true
+                    : stoneFilterId == 0 ? p.stoneNames != null
                         : p.stoneNames == null
             )
         ))

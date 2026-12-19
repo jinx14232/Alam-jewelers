@@ -21,7 +21,7 @@ export default function () {
                     heading="Beauty in Every Detail"
                     para="Discover exquisite jewelry featuring carefully selected stones and intricate craftsmanship"
                     button="Stone Jewelry"
-                    link="/collection?stones=0"
+                    link="/collection?stones=all+stones"
                     video="/video3.mp4"
                 />
 

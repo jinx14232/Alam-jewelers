@@ -24,14 +24,14 @@ function Hero() {
             title: 'Every Bride Deserves Her Moment',
             description: 'Find the perfect pieces to complement your most unforgettable day',
             button: 'Bridal',
-            link: '/collection'
+            link: '/collection?tab=women&category=bridal'
         },
         {
             image: '/hero8.png',
             title: 'Elegance Around Your Neck',
             description: 'Refined designs that add grace to every occasion',
             button: 'Necklace',
-            link: '/collection'
+            link: '/collection?tab=women&category=necklaces'
         },
         {
             image: '/hero4.png',
@@ -52,7 +52,7 @@ function Hero() {
             title: 'Made by nature, worn by you',
             description: 'Discover our collection of natural stone jewellery',
             button: 'Stones',
-            link: "/collection?stones=0"
+            link: "/collection?stones=only+stones"
         },
 
         {
@@ -60,7 +60,7 @@ function Hero() {
             title: 'A Symbol of Forever',
             description: 'Discover rings designed to celebrate life\'s meaningful moments',
             button: 'Explore Rings',
-            link: '/collection'
+            link: '/collection?tab=women&category=rings'
         }
 
     ]

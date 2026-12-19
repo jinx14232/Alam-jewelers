@@ -35,13 +35,13 @@ export default function Filter(props) {
                                                 </option> :
 
                                                 <>
-                                                    <option value="-1">All</option>
+                                                    <option value='-1'>All</option>
 
                                                     {
                                                         filter.options.map((opt, id) => (
                                                             <option
                                                                 key={id}
-                                                                value={opt.id}
+                                                                value={opt.name}
                                                             >
                                                                 {opt.name}
                                                             </option>
