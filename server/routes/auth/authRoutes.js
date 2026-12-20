@@ -20,6 +20,81 @@ router.get('/me', (req, res) => {
         }
     }, 200)
 })
+router.delete('/poster', async (req, res) => {
+
+    const { public_id, id } = req.body
+    db.exec('BEGIN TRANSACTION')
+    try {
+        const result = db.prepare(`
+            DELETE FROM announcements
+            WHERE id = ?
+        `).run(id)
+
+        if (result.changes === 0) {
+            throw new Error('Poster not found')
+        }
+
+        if (public_id) {
+            await deleteMedia(public_id);
+        }
+
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Poster deleted successfully',
+        )
+
+    } catch (error) {
+        db.exec('ROLLBACK')
+        console.log('poster deletion ', error)
+        return errorResponse(
+            res,
+            'Could not delete Poster'
+        )
+    }
+
+})
+router.get('/announcements', (req, res) => {
+    try {
+        const data = db.prepare(`SELECT * FROM announcements`).all()
+        return successResponse(res, 'Posters data', data)
+    } catch (error) {
+        console.error('get poster error:', e)
+        return errorResponse(
+            res,
+            'Could not get posters'
+        )
+    }
+})
+router.post('/makeAnnouncement', upload.array('image', 1), async (req, res) => {
+    db.exec('BEGIN TRANSACTION')
+    try {
+
+        const imageData = await Promise.all(
+            req.files.map(file => uploadMedia(file))
+        )
+
+        const posterId = db.prepare(`
+            INSERT INTO announcements(image_url, public_id) VALUES (?,?)
+        `).run(imageData[0].url, imageData[0].public_id)
+
+        db.exec('COMMIT')
+
+        return successResponse(
+            res,
+            'Poster Uploaded',
+            { posterId }
+        )
+
+    } catch (e) {
+        db.exec('ROLLBACK')
+        console.error('Insert poster error:', e)
+        return errorResponse(
+            res,
+            'Could not upload announcement'
+        )
+    }
+})
 
 router.post('/addproduct', upload.fields([
     { name: 'images', maxCount: 5 },

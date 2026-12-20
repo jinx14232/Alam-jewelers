@@ -9,12 +9,13 @@ import AllProducts from "./componants/AllProducts.jsx"
 import ProtectedRoute from "./ProtectedRoute.jsx"
 import LoginPage from "./Login.jsx"
 import './style.css'
-
 import {
     BrowserRouter,
     Routes,
     Route
 } from 'react-router-dom'
+import Announcements from "./componants/Announcements.jsx"
+
 
 function App() {
     return (
@@ -62,6 +63,11 @@ function App() {
                             path="/admin/inventory/bars"
                             element={<AllBars />}
                         />
+                        <Route
+                            path="/admin/announcements"
+                            element={<Announcements />}
+                        />
+
                     </Route>
 
                 </Route>

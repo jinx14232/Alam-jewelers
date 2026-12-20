@@ -1176,3 +1176,58 @@ html {
         font-size: 36px;
     }
 }
+
+
+.announcements-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 20px;
+}
+
+.announcement-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.announcement-card p {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.poster-actions {
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    button {
+        background: none;
+        border: none;
+        text-decoration: underline;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .announcements-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .announcements {
+        padding: 30px 30px;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .announcements-list {
+        grid-template-columns: 1fr;
+    }
+}

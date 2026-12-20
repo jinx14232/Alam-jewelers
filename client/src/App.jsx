@@ -10,6 +10,7 @@ import LiveRates from './pages/LiveRates.jsx'
 import Home from './pages/Home.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import BarDetail from './pages/BarDetail.jsx'
+import Announcements from './pages/Announcements.jsx'
 
 function App() {
 
@@ -32,6 +33,10 @@ function App() {
             <Route
               path='/bars'
               element={<Bars />}
+            />
+            <Route
+              path='/announcements'
+              element={<Announcements />}
             />
             <Route
               path='/liverates'

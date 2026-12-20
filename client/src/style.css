@@ -11,6 +11,7 @@
     --mute: #7d6f68;
     --line: #e8dcc2;
     --wtsapp: #25805a;
+    --mobile-position: 0%
 }
 
 * {
@@ -24,6 +25,7 @@ html {
 }
 
 body {
+    background-color: var(--maroon);
     font-family: 'Jost', Arial, Helvetica, sans-serif;
 }
 
@@ -145,10 +147,11 @@ button {
     box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.15);
 
     .links {
-        width: 250px;
+        width: 50%;
         display: flex;
         align-items: center;
         gap: 10px;
+        text-wrap: nowrap;
 
         a {
             color: var(--cream);
@@ -202,13 +205,13 @@ button {
     h2 {
         color: var(--cream);
         letter-spacing: 4px;
-        font-size: clamp(1.5rem, 3vw, 3.5rem);
+        font-size: clamp(1rem, 3vw, 2rem);
     }
 
     span {
         letter-spacing: 5px;
         color: var(--cream);
-        font-size: clamp(1rem, 2vw, 1.3rem);
+        font-size: clamp(.7rem, 2vw, 1.3rem);
         font-family: 'Cormorant Garamond';
     }
 
@@ -222,7 +225,19 @@ button {
     justify-content: end;
     position: relative;
     background-color: var(--maroon);
-    margin-top: 120px;
+    margin-top: 135px;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    display: none;
+    inset: 0;
+    background: linear-gradient(to top,
+            #33030a 0%,
+            rgba(51, 3, 10, 0.7) 30%,
+            transparent 50%);
+    pointer-events: none;
 }
 
 .container {
@@ -284,6 +299,8 @@ button {
     left: 10px;
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
+    z-index: 1;
 
     .marker {
         width: 20px;
@@ -351,7 +368,7 @@ button {
 }
 
 .catelog {
-
+    background-color: var(--card);
     position: relative;
     min-height: 200px;
 
@@ -836,6 +853,7 @@ button {
     margin-top: 120px;
     padding: 50px 0;
     gap: 20px;
+    background-color: var(--card);
 }
 
 .disclaimer {
@@ -1041,6 +1059,10 @@ button {
     .hero-img {
         background-position: -70px 10px;
     }
+
+    .nav-bar {
+        padding: 10px;
+    }
 }
 
 @media (width < 570px) {
@@ -1111,14 +1133,31 @@ button {
 @media (width < 550px) {
 
     .hero-section {
-        min-height: 460px;
+        min-height: 85vh;
         margin-top: 65px;
+    }
+
+    .hero-img {
+        background-position: var(--mobile-position, center);
+    }
+
+    .markers {
+        display: none;
+    }
+
+    .hero-section::after {
+        display: block;
     }
 
     .rate-section {
         margin-top: 65px;
         padding: 20px 0;
 
+    }
+
+    .announcements {
+        margin-top: 65px !important;
+        padding-top: 10px !important;
     }
 
     .disclaimer {
@@ -1297,5 +1336,113 @@ button {
 @keyframes spin {
     to {
         transform: rotate(360deg);
+    }
+}
+
+
+.announcement-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 15px;
+    aspect-ratio: 16 / 9;
+    padding-top: 10px;
+}
+
+.poster-large {
+    grid-row: span 2;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: .3s ease;
+}
+
+.poster,
+.view-all {
+    overflow: hidden;
+    min-height: 0;
+    cursor: pointer;
+}
+
+.poster:hover img {
+    transform: scale(1.2);
+
+}
+
+.view-all {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.announcements {
+    margin-top: 120px;
+    padding: 40px 50px;
+    background-color: var(--card);
+
+    h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2em;
+        font-weight: 400;
+        margin: 8px 0;
+    }
+
+    .text {
+        margin-bottom: 20px;
+    }
+}
+
+.announcements-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 20px;
+}
+
+.announcement-card {
+    cursor: pointer;
+}
+
+.announcement-card:hover img {
+    transform: scale(1.05);
+}
+
+.announcement-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: .3s ease;
+}
+
+.announcement-card p {
+    text-align: right;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .announcements-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .announcements {
+        padding: 30px 30px;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .announcements-list {
+        grid-template-columns: 1fr;
     }
 }

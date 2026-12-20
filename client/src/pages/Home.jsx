@@ -4,6 +4,7 @@ import Poster from '../componants/Poster'
 import ShopDisplay from '../componants/ShopDisplay'
 import LatestUploads from '../componants/LatestUploads'
 import Featured from '../componants/Featured'
+import AnnouncementPreview from '../componants/AnnouncementPreview'
 export default function () {
 
     return (
@@ -24,6 +25,8 @@ export default function () {
                     link="/collection?stones=all+stones"
                     video="/video3.mp4"
                 />
+
+                <AnnouncementPreview />
 
                 <Poster
                     heading="Elegance, Curated for You"

@@ -13,6 +13,13 @@ db.exec(`
 
     PRAGMA foreign_keys = ON;
 
+    CREATE TABLE IF NOT EXISTS announcements (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        image_url TEXT NOT NULL,
+        public_id TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+)   ;
+
     CREATE TABLE IF NOT EXISTS admin (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         phone TEXT NOT NULL UNIQUE,
@@ -41,18 +48,6 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS metals (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL UNIQUE
-    );
-
-    CREATE TABLE IF NOT EXISTS metal_rates (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-        metal_id INTEGER NOT NULL,
-        purity TEXT NOT NULL,
-        rate_per_gram REAL NOT NULL,
-
-        FOREIGN KEY (metal_id) REFERENCES metals(id),
-
-        UNIQUE(metal_id, purity)
     );
 
 

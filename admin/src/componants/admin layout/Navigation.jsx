@@ -24,6 +24,10 @@ function Navigation({ _class, closeMenu }) {
                 Categories
             </NavLink>
 
+            <NavLink to="/admin/announcements" onClick={closeMenu}>
+                Announcements
+            </NavLink>
+
 
         </nav>
     )

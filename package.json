@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "sweetalert2": "^11.26.28",
+    "yet-another-react-lightbox": "^3.33.2"
+  }
+}
