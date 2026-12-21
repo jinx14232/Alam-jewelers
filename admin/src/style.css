@@ -723,7 +723,7 @@ html {
 
 }
 
-.card:hover {
+/* .card:hover {
     box-shadow: 0 6px 18px rgba(39, 3, 9, 0.527);
     background: var(--card);
 
@@ -738,11 +738,9 @@ html {
     .product-action {
         opacity: 1;
     }
-}
+} */
 
 .product-action {
-    opacity: 0;
-    transition: opacity 0.2s ease;
     background: none;
     border: none;
     text-decoration: underline;

@@ -1,53 +1,22 @@
 import Lightbox from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import { useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { apiFetch } from '../../../shared/api.js'
+import Loader from "../../../shared/Loader.jsx";
+import { EmptyState, ErrorState } from "../../../shared/StateMessages.jsx";
 
 export default function Announcements() {
 
     const [searchParams, setSearchParams] = useSearchParams();
+    const [posters, setPosters] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
 
-    const announcements = [
-        {
-            id: 1,
-            image: "/poster1.jpeg",
-            date: "December 18, 2026"
-        },
-        {
-            id: 2,
-            image: "/poster2.jpeg",
-            date: "December 12, 2026"
-        },
-        {
-            id: 3,
-            image: "/poster1.jpeg",
-            date: "December 18, 2026"
-        },
-        {
-            id: 4,
-            image: "/poster2.jpeg",
-            date: "December 12, 2026"
-        },
-        {
-            id: 5,
-            image: "/poster1.jpeg",
-            date: "December 18, 2026"
-        },
-        {
-            id: 6,
-            image: "/poster2.jpeg",
-            date: "December 12, 2026"
-        },
-        {
-            id: 7,
-            image: "/poster1.jpeg",
-            date: "December 18, 2026"
-        },
-        {
-            id: 8,
-            image: "/poster2.jpeg",
-            date: "December 12, 2026"
-        }
-    ]
+    useEffect(() => {
+        getPosters()
+    }, [])
+
     const index = Number(searchParams.get('index') ?? -1)
 
     function setIndex(index) {
@@ -61,7 +30,7 @@ export default function Announcements() {
             return params
         })
     }
-    const slides = announcements.map(item => ({
+    const slides = posters.map(item => ({
         src: item.image
     }))
 
@@ -72,14 +41,24 @@ export default function Announcements() {
                     <h2>Updates</h2>
                     <p>Discover our latest announcements, exclusive offers and special moments</p>
                 </div>
-                <div className="announcements-list">
-                    {announcements.map((item, i) => (
-                        <article className="announcement-card" key={item.id}>
-                            <img src={item.image} alt="Announcement" onClick={() => setIndex(i)} />
-                            <p>{item.date}</p>
-                        </article>
+                <div className="posters-wrap">
+                    {
+                        loading
+                            ? <Loader message="Loading Announcements..." />
+                            : error
+                                ? <ErrorState message={error} onRetry={getPosters} />
+                                : posters.length == 0
+                                    ? <EmptyState title='No Announcements!' message='No posters available' />
+                                    : <div className="announcements-list">
+                                        {posters.map((item, i) => (
+                                            <article className="announcement-card" key={item.id}>
+                                                <img src={item.image} alt="Announcement" onClick={() => setIndex(i)} />
+                                                <p>{item.date}</p>
+                                            </article>
 
-                    ))}
+                                        ))}
+                                    </div>
+                    }
                 </div>
             </section>
             <Lightbox
@@ -92,4 +71,18 @@ export default function Announcements() {
         </>
 
     )
+
+    async function getPosters() {
+        try {
+            setLoading(true)
+            setError('')
+
+            const result = await apiFetch('/client/announcements')
+            setPosters(result.data)
+
+        } catch (error) {
+            setError(error.message)
+
+        } finally { setLoading(false) }
+    }
 }

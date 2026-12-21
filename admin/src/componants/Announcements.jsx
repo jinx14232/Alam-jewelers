@@ -148,7 +148,11 @@ export default function Announcements() {
                                                         <img src={item.image_url} alt="Announcement" />
                                                         <div className="poster-actions">
                                                             <button className="delete-pos" onClick={() => deletePoster({ public_id: item.public_id, id: item.id })} >Delete</button>
-                                                            <p>{item.created_at}</p>
+                                                            <p>{new Date(item.created_at).toLocaleDateString('en-PK', {
+                                                                day: '2-digit',
+                                                                month: 'long',
+                                                                year: 'numeric'
+                                                            })}</p>
                                                         </div>
                                                     </article>
 

@@ -4,6 +4,35 @@ import { successResponse, errorResponse } from '../../utils/response.js'
 
 const router = express.Router()
 
+router.get('/announcements', (req, res) => {
+    const limit = req.query.limit || -1
+    try {
+
+        const posters = db.prepare(`
+        SELECT 
+            id, 
+            image_url AS image, 
+            created_at AS date 
+        FROM announcements
+        LIMIT ?
+        `).all(limit)
+
+        return successResponse(
+            res,
+            'Posters Data',
+            posters
+        )
+
+    } catch (error) {
+        console.error('poster error', error)
+        return errorResponse(
+            res,
+            'Could not fetch announcements'
+        )
+    }
+
+})
+
 router.get('/barCard', (req, res) => {
 
     try {
