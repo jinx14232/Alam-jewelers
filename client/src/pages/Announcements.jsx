@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from '../../../shared/api.js'
 import Loader from "../../../shared/Loader.jsx";
 import { EmptyState, ErrorState } from "../../../shared/StateMessages.jsx";
+import { formatDate } from "../../../shared/untilities.js";
 
 export default function Announcements() {
 
@@ -53,7 +54,7 @@ export default function Announcements() {
                                         {posters.map((item, i) => (
                                             <article className="announcement-card" key={item.id}>
                                                 <img src={item.image} alt="Announcement" onClick={() => setIndex(i)} />
-                                                <p>{item.date}</p>
+                                                <p>{formatDate(item.date)}</p>
                                             </article>
 
                                         ))}

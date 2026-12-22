@@ -28,16 +28,17 @@ export default function AnnouncementPreview() {
                                     {posters.map((item, i) => (
                                         <NavLink to={`/announcements?index=${i}`} key={item.id} className='poster'>
                                             <img src={item.image} alt="Announcement" />
-                                            <p>{item.date}</p>
                                         </NavLink>
                                     ))}
+
                                 </section>
                 }
                 {
                     posters.length >= 3 &&
                     <NavLink to="/announcements" className="view-all">
                         View All Announcements
-                    </NavLink>}
+                    </NavLink>
+                }
             </div>
         </section>
     )

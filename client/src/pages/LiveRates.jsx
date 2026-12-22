@@ -4,20 +4,7 @@ import { apiFetch } from '../../../shared/api'
 import Loader from '../../../shared/Loader';
 import { toast } from '../../../shared/notify';
 import { ErrorState } from '../../../shared/StateMessages';
-
-const formatPKR = (price) =>
-    new Intl.NumberFormat('en-PK', {
-        style: 'currency',
-        currency: 'PKR',
-        maximumFractionDigits: 2
-    }).format(price)
-
-const formatUSD = (price) =>
-    new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        maximumFractionDigits: 2
-    }).format(price);
+import { formatPKR, formatUSD } from '../../../shared/untilities';
 
 function LiveRates() {
 

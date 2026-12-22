@@ -4,7 +4,6 @@ import Loader from '../../../shared/Loader'
 import { ErrorState, EmptyState } from '../../../shared/StateMessages.jsx'
 
 export default function Featured({ products, bars, onFeature, featureError, loading, refresh }) {
-    console.log('feature bars: ', bars)
     return (
         <section className="add-form">
             <div className="form-section">

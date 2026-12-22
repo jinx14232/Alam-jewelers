@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import ProductDetails from '../../../shared/ProductDetails.jsx';
 import { apiFetch } from '../../../shared/api.js';
 import { toast } from '../../../shared/notify.js';
+import { displayGenderText } from '../../../shared/untilities.js';
 
 export default function ProductDetail() {
 
@@ -15,19 +16,13 @@ export default function ProductDetail() {
         getProduct()
     }, [id])
 
-    const audience = {
-        women: 'Women',
-        men: 'Men',
-        newBorn: 'New Born'
-    }
-
     const breadCrumbs = [
         {
             name: 'Home',
             link: '/'
         },
         {
-            name: audience[product.gender],
+            name: displayGenderText[product.gender],
             link: `/collection?tab=${product.gender}`
         },
         {

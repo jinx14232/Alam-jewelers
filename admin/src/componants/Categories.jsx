@@ -4,14 +4,9 @@ import react from "react"
 import Loader from '../../../shared/Loader'
 import { toast, confirmAction } from '../../../shared/notify'
 import { ErrorState, EmptyState } from '../../../shared/StateMessages'
+import { displayGenderText } from '../../../shared/untilities'
 
 export default function () {
-
-    const Audience = {
-        'women': 'Women',
-        'men': 'Men',
-        'newBorn': 'New Born'
-    }
 
     const [loadingCat, setLoadingCat] = react.useState(true)
     const [action, setAction] = react.useState(false)
@@ -52,7 +47,6 @@ export default function () {
             }
         }
         addCategory()
-
     }
 
     async function deleteCat(id) {
@@ -198,7 +192,7 @@ export default function () {
                                                     <table>
                                                         <thead>
                                                             <tr>
-                                                                <th>{Audience[audience]}</th>
+                                                                <th>{displayGenderText[audience]}</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>

@@ -1,15 +1,14 @@
 import Tabs from './Tabs.jsx'
 import ProductCatelog from './ProductCatelog.jsx'
-import { tabsText } from '../Utility.js'
 import { useSearchParams } from 'react-router-dom'
-
+import { storeGenderText } from '../../../shared/untilities.js';
 function ProductShop() {
 
     const [searchParams, setSearchParams] = useSearchParams();
 
     //tabs
     const TABS = ['Women', 'Men', 'New Born']
-    const currentTab = searchParams.get('tab') || tabsText[TABS[0]]
+    const currentTab = searchParams.get('tab') || storeGenderText[TABS[0]]
 
 
     return (

@@ -119,7 +119,6 @@ function ProductCatelog({ currentTab }) {
 
     }, [categoryData])
 
-    console.log('category ', selectedCategory, 'metal ', selectedMetal, 'stone ', selectedStone)
     return (
         <>
             <section className='catelog' id='catelog'>

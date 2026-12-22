@@ -3,6 +3,7 @@ import Loader from "../../../shared/Loader"
 import { apiFetch } from '../../../shared/api'
 import { toast } from '../../../shared/notify'
 import { ErrorState } from "../../../shared/StateMessages"
+import { displayGenderText } from "../../../shared/untilities"
 
 export default function Overview({ tracker }) {
 
@@ -13,12 +14,6 @@ export default function Overview({ tracker }) {
     react.useEffect(() => {
         getData()
     }, [tracker])
-
-    const labels = {
-        women: 'Women',
-        men: 'Men',
-        newBorn: 'New Born'
-    }
 
     return (
         <>
@@ -75,7 +70,7 @@ export default function Overview({ tracker }) {
                                             <div className="chart-item" key={item.audience}>
 
                                                 <div className="chart-info">
-                                                    <span>{labels[item.audience]}</span>
+                                                    <span>{displayGenderText[item.audience]}</span>
                                                     <span>{item.total}</span>
                                                 </div>
 

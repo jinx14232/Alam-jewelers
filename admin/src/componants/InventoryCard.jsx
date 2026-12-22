@@ -1,3 +1,4 @@
+import { formatDate } from "../../../shared/untilities";
 
 
 export default function InventoryCard({ item, isProduct, handleDelete, handleFeature, inFeature = false }) {
@@ -52,7 +53,7 @@ export default function InventoryCard({ item, isProduct, handleDelete, handleFea
                     {!inFeature && <button className="product-action delete" onClick={() => handleDelete(item, isProduct)}>Delete</button>}
 
                 </div>
-                <p className='time'>{item.time}</p>
+                <p className='time'>{formatDate(item.time)}</p>
             </div>
         </>
     )

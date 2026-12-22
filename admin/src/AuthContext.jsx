@@ -1,6 +1,5 @@
 import React from 'react'
 import { apiFetch } from '../../shared/api.js'
-import { toast } from '../../shared/notify.js';
 
 
 const AuthContext = React.createContext();

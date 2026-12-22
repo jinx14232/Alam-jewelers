@@ -1,10 +1,6 @@
+import { displayGenderText } from "../../../../shared/untilities"
 
 export default function BasicInfo({ form, setForm, categoriesGroup }) {
-    const genderText = {
-        'women': 'Women',
-        'men': 'Men',
-        'newBorn': 'New Born'
-    }
 
     function handleBasicInfoChange(e) {
         const { name, value } = e.target
@@ -75,7 +71,7 @@ export default function BasicInfo({ form, setForm, categoriesGroup }) {
                                         key={id}
                                         value={genKey}
                                     >
-                                        {genderText[genKey]}
+                                        {displayGenderText[genKey]}
                                     </option>
 
                                 ))
