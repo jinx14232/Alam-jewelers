@@ -4,32 +4,20 @@ import { toast } from '../../../shared/notify'
 import { apiFetch } from '../../../shared/api'
 import Loader from "../../../shared/Loader"
 import { ErrorState } from "../../../shared/StateMessages"
+import { useSettings } from "../../../shared/SettingConext"
 
 export default function Settings() {
 
-    const [form, setForm] = useState({
-        business_name: '',
-        contact_1: '',
-        contact_2: '',
-        contact_3: '',
-        address: '',
-        instagram_url: '',
-        facebook_url: ''
-    })
-    const [loadingSettings, setLoadingSettings] = useState(true)
-    const [error, setError] = useState('')
-    const [updating, setUpdating] = useState(false)
+    const { settings, updateSettings, settingError, loadingSettings, fetchSettings } = useSettings()
 
-    useEffect(() => {
-        getSettings()
-    }, [])
+    const [updating, setUpdating] = useState(false)
 
     async function handleChange(formData) {
         const submitted = Object.fromEntries(formData.entries())
 
         const changed = Object.fromEntries(
             Object.entries(submitted).filter(([key, value]) =>
-                value !== String(form[key] ?? '')
+                value !== String(settings[key] ?? '')
             )
         )
 
@@ -51,7 +39,7 @@ export default function Settings() {
             })
             if (result.success) {
                 toast(result.message)
-                setForm(prev => ({ ...prev, ...changed }))
+                updateSettings(changed)
             } else
                 toast(result.message, 'warning')
 
@@ -68,7 +56,7 @@ export default function Settings() {
             {updating && <Loader variant="screen" message="Updating Settings..." />}
             <div className="admin-page">
                 <Header
-                    heading='Business Settings'
+                    heading='Business settings'
                     subHeading='Setup your business'
                 />
                 <form className="add-form" action={handleChange} >
@@ -77,7 +65,7 @@ export default function Settings() {
                         <h2>Current Settings</h2>
                         {
                             loadingSettings ? <Loader message="Loading Settings..." />
-                                : error ? <ErrorState message={error} onRetry={getSettings} />
+                                : settingError ? <ErrorState message={settingError} onRetry={fetchSettings} />
                                     :
                                     <section className="form-grid">
                                         <div className="form-field">
@@ -90,7 +78,7 @@ export default function Settings() {
                                                 name="business_name"
                                                 type="text"
                                                 placeholder="Alam Jewelers"
-                                                defaultValue={form.business_name}
+                                                defaultValue={settings.business_name}
                                             />
 
                                         </div>
@@ -104,7 +92,7 @@ export default function Settings() {
                                                 name="contact_1"
                                                 type="text"
                                                 placeholder="0323909489"
-                                                defaultValue={form.contact_1}
+                                                defaultValue={settings.contact_1}
                                             />
 
                                         </div>
@@ -118,7 +106,7 @@ export default function Settings() {
                                                 name="contact_2"
                                                 type="text"
                                                 placeholder="0323909489"
-                                                defaultValue={form.contact_2}
+                                                defaultValue={settings.contact_2}
                                             />
 
                                         </div>
@@ -132,7 +120,7 @@ export default function Settings() {
                                                 name="contact_3"
                                                 type="text"
                                                 placeholder="0323909489"
-                                                defaultValue={form.contact_3}
+                                                defaultValue={settings.contact_3}
                                             />
 
                                         </div>
@@ -146,7 +134,7 @@ export default function Settings() {
                                                 id="address"
                                                 name="address"
                                                 placeholder="shop block city"
-                                                defaultValue={form.address}
+                                                defaultValue={settings.address}
                                                 maxLength={100}
                                                 rows={3}
                                             />
@@ -162,7 +150,7 @@ export default function Settings() {
                                                 name="instagram_url"
                                                 type="text"
                                                 placeholder="Instagram Url"
-                                                defaultValue={form.instagram_url}
+                                                defaultValue={settings.instagram_url}
                                             />
 
                                         </div>
@@ -176,7 +164,7 @@ export default function Settings() {
                                                 name="facebook_url"
                                                 type="text"
                                                 placeholder="Facebook Url"
-                                                defaultValue={form.facebook_url}
+                                                defaultValue={settings.facebook_url}
                                             />
 
                                         </div>
@@ -188,22 +176,5 @@ export default function Settings() {
             </div>
         </>
     )
-    async function getSettings() {
-        try {
-            setLoadingSettings(true)
-            setError(null)
 
-            const result = await apiFetch(
-                `/businessSettings`
-            )
-            setForm(prev => ({ ...prev, ...result.data }))
-
-        } catch (error) {
-            setError(error.message)
-            toast(error.message, 'warning')
-        }
-        finally {
-            setLoadingSettings(false)
-        }
-    }
 }

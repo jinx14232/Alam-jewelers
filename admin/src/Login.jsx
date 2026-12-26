@@ -4,10 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import Loader from '../../shared/Loader';
 import { toast } from '../../shared/notify';
+import { useSettings } from '../../shared/SettingConext';
+
 export default function Login() {
 
-    const { login } = useAuth();
-    const navigate = useNavigate();
+    const { settings, loadingSettings, settingError } = useSettings()
+    const { login } = useAuth()
+    const navigate = useNavigate()
 
     const [showPassword, setShowPassword] = React.useState(false);
 
@@ -43,7 +46,9 @@ export default function Login() {
 
     return (
         <main className="login-page">
-            {loading && <Loader variant='screen' message='Trying logging in...' />}
+            {(loading && <Loader variant='screen' message='Trying logging in...' />) ||
+                (loadingSettings && <Loader variant='screen' message='Loading Settings...' />)
+            }
             <section className="login-brand">
                 <div className="brand-content">
 
@@ -54,17 +59,16 @@ export default function Login() {
                     </div>
 
                     <p className="brand-tagline">
-                        Bahria Town Phase 7-8, Islamabad
+                        The Name of Trust
                     </p>
 
                 </div>
 
                 <div className="brand-footer">
-                    <p>Bahria Town Phase 7–8, Islamabad</p>
-                    <span>© {new Date().getFullYear()} Alam Jewelers</span>
+                    <p>{settingError || settings.address}</p>
+                    <span>© {new Date().getFullYear()} {settingError || settings.business_name}</span>
                 </div>
             </section>
-
 
             <section className="login-content">
 
