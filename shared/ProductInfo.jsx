@@ -43,9 +43,9 @@ export default function ProductInfo({ product, preview = false }) {
                 </span>
             </div>
 
-            <div className="product-price">
+            {/* <div className="product-price">
                 <a href="">Calculate price</a>
-            </div>
+            </div> */}
 
             <div className="product-description">
                 <h2>Description</h2>

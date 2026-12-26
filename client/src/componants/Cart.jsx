@@ -5,6 +5,7 @@ function Cart(props) {
 
     const navigate = useNavigate()
     const whatsappNumber = "923333867934"
+
     const generateWhatsAppMessage = () => {
 
         const items = props.cartItems.map((item, index) => {
@@ -58,12 +59,12 @@ Alam Jewelers`
 
                         <div>
                             <strong>{titleCase(i.name)} ({i.code})</strong>
-                            {i.metal? 
+                            {i.metal ?
                                 <div className="meta">{i.brand} . {i.metal}</div>
-                                 :
+                                :
                                 <div className="meta">{i.gender} . {i.category}</div>
                             }
-                            
+
 
                             <button className="remove-item" onClick={(e) => { e.stopPropagation(); props.removeItem(i.code) }}>Remove</button>
                         </div>

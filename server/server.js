@@ -50,6 +50,28 @@ app.get('/rawCategories', (req, res) => {
     }
 
 })
+
+app.get('/businessSettings', (req, res) => {
+    try {
+        const rows = db.prepare(`
+            SELECT setting_key, setting_value from business_settings
+        `).all()
+
+        const settings = Object.fromEntries(
+            rows.map(({ setting_key, setting_value }) => [
+                setting_key,
+                setting_value
+            ])
+        )
+
+        return successResponse(res, "Business Settings", settings)
+
+    } catch (error) {
+        console.log(error)
+        return errorResponse(res, "Failed Business Settings")
+    }
+})
+
 app.get('/genderCategories', (req, res) => {
 
     const audience = req.query.gender

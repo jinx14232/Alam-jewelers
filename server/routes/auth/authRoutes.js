@@ -10,6 +10,37 @@ const upload = multer({
     storage: multer.memoryStorage()
 })
 
+router.post('/setSettings', (req, res) => {
+    const { changed } = req.body
+    const updateSetting = db.prepare(`
+        UPDATE business_settings
+        SET setting_value = ?
+        WHERE setting_key = ?
+    `)
+    db.exec('BEGIN TRANSACTION')
+    try {
+        const updateSettings = (changes) => {
+            for (const [key, value] of Object.entries(changes)) {
+                updateSetting.run(value, key.toString())
+            }
+        }
+        updateSettings(changed)
+        db.exec('COMMIT')
+        return successResponse(
+            res,
+            'Updated successfully',
+        )
+
+    } catch (error) {
+        db.exec('ROLLBACK')
+        console.log('Setting change error ', error)
+        return errorResponse(
+            res,
+            'Could not Update Setting!'
+        )
+    }
+})
+
 router.get('/me', (req, res) => {
 
     return successResponse(res, 'Authentication successful', {

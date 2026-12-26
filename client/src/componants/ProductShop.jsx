@@ -18,11 +18,11 @@ function ProductShop() {
                 tabs={TABS}
                 currentTab={currentTab}
                 handleClick={(e) => {
-                    if (currentTab == tabsText[e.currentTarget.innerText])
+                    if (currentTab == storeGenderText[e.currentTarget.innerText])
                         return
                     setSearchParams(prev => {
                         const params = new URLSearchParams(prev)
-                        params.set('tab', tabsText[e.currentTarget.innerText])
+                        params.set('tab', storeGenderText[e.currentTarget.innerText])
                         return params
                     })
                 }

@@ -18,7 +18,13 @@ db.exec(`
         image_url TEXT NOT NULL,
         public_id TEXT NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
-)   ;
+    );
+
+    CREATE TABLE IF NOT EXISTS business_settings (
+        setting_key TEXT PRIMARY KEY,
+        setting_value TEXT NOT NULL,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
 
     CREATE TABLE IF NOT EXISTS admin (
         id INTEGER PRIMARY KEY AUTOINCREMENT,

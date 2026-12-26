@@ -10,6 +10,7 @@
     "dev": "nodemon server.js",
     "seed": "node ./database/seed.js",
     "seedAdmin": "node ./database/seedAdmin.js",
+    "seedSettings": "node ./database/seedSettings.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

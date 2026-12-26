@@ -28,6 +28,9 @@ function Navigation({ _class, closeMenu }) {
                 Announcements
             </NavLink>
 
+            <NavLink to="/admin/settings" onClick={closeMenu}>
+                Business Settings
+            </NavLink>
 
         </nav>
     )

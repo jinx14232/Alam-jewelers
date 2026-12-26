@@ -37,6 +37,10 @@ function Sidebar({ closeMenu }) {
                     Live Rates
                 </NavLink>
 
+                <NavLink to="/announcements" onClick={closeMenu}>
+                    Announcements
+                </NavLink>
+
                 <a href="#contact">Contacts</a>
 
             </div>

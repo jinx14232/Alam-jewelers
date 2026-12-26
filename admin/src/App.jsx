@@ -15,6 +15,7 @@ import {
     Route
 } from 'react-router-dom'
 import Announcements from "./componants/Announcements.jsx"
+import Settings from "./componants/Settings.jsx"
 
 
 function App() {
@@ -66,6 +67,10 @@ function App() {
                         <Route
                             path="/admin/announcements"
                             element={<Announcements />}
+                        />
+                        <Route
+                            path="/admin/settings"
+                            element={<Settings />}
                         />
 
                     </Route>
