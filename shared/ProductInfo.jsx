@@ -1,32 +1,17 @@
 import { useOutletContext } from 'react-router-dom'
 
 export default function ProductInfo({ product, preview = false }) {
+
     const {
         addItemInCart,
         removeItemInCart,
-        cartItems
+        cartItems,
+        handleWhatsAppCheckout
     } = preview ? {} : useOutletContext()
 
     const isInCart = preview ? false : cartItems?.some(
         item => item.code === product.code
     )
-
-    const whatsappNumber = "923135452115"
-    const handleWhatsAppCheckout = () => {
-        if (preview) return
-        const productUrl = `${window.location.origin}/product/${product.id}`;
-        const message = `
-                Assalam-o-Alaikum!      
-                I would like to inquire about the following products:
-                ${product.name}
-                ${productUrl}
-                Please share the details. Thank you!
-            `
-
-        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-        window.open(url, '_blank')
-
-    };
 
     return (
         <div className="product-info">
@@ -128,7 +113,7 @@ export default function ProductInfo({ product, preview = false }) {
                     <button
                         className="action-btn whatsapp"
                         disabled={preview}
-                        onClick={handleWhatsAppCheckout}
+                        onClick={()=> handleWhatsAppCheckout(product, true)}
                     >
                         Ask On Whatsapp
                     </button>

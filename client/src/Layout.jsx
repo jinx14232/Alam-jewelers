@@ -7,10 +7,14 @@ import Cart from './componants/Cart.jsx'
 import Sidebar from './componants/Sidebar.jsx'
 import { useEffect, useState } from 'react'
 import AnnouncementBar from './componants/AnnouncementBar.jsx'
+import { useSettings } from '../../shared/SettingConext';
+import { openWhatsApp, generateProductMessage, generateCartMessage } from "./Utility.js";
 
 export default function () {
 
     const [showCart, setShowCart] = react.useState(false)
+
+    const {settings, loadingSettings} = useSettings()
 
     const [cartItems, setCartItems] = useState(() => {
         const savedCart = localStorage.getItem('cart');
@@ -38,6 +42,15 @@ export default function () {
 
     }
 
+    function handleWhatsAppCheckout(product, isProduct) {
+        const message = generateProductMessage(product, isProduct)
+        openWhatsApp(message, (settings.contact_1 || settings.contact_2 || settings.contact_3))
+    }
+    function handleCartCheckout() {
+        const message = generateCartMessage(cartItems)
+        openWhatsApp(message, (settings.contact_1 || settings.contact_2 || settings.contact_3))
+    }
+
     const [menuOpen, setMenuOpen] = react.useState(false)
 
     useEffect(() => {
@@ -63,7 +76,8 @@ export default function () {
                     {
                         addItemInCart,
                         removeItemInCart,
-                        cartItems
+                        cartItems,
+                        handleWhatsAppCheckout
                     }
                 } />
             </main>
@@ -84,6 +98,7 @@ export default function () {
                         handleCloseCart={() => setShowCart(false)}
                         cartItems={cartItems}
                         removeItem={removeItemInCart}
+                        handleCartCheckout={handleCartCheckout}
                     />
                 </>
             }

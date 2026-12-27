@@ -12,6 +12,7 @@ export default function ProductDetails({
     refresh,
     preview = false
 }) {
+
     return (
         <>
             <section ref={ref} className={`${preview ? 'preview-details' : 'product-details'}`}>

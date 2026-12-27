@@ -5,9 +5,10 @@ import { apiFetch } from '../../../shared/api.js';
 import { toast } from '../../../shared/notify.js';
 import { displayGenderText } from '../../../shared/untilities.js';
 
+
 export default function ProductDetail() {
 
-    const { id } = useParams();
+    const { id } = useParams()
     const [product, setProduct] = React.useState({})
     const [loading, setLoading] = React.useState(true)
     const [error, setError] = React.useState(null)
@@ -35,6 +36,7 @@ export default function ProductDetail() {
         }
 
     ]
+
     return (
         <ProductDetails
             loading={loading}

@@ -5,30 +5,13 @@ export default function BarInfo({ bar, preview = false }) {
     const {
         addItemInCart,
         removeItemInCart,
-        cartItems
+        cartItems,
+        handleWhatsAppCheckout
     } = preview ? {} : useOutletContext()
 
     const isInCart = preview ? false : cartItems?.some(
         item => item.code === bar.code
     )
-
-    const whatsappNumber = "923135452115"
-    const handleWhatsAppCheckout = () => {
-        if (preview) return
-        console.log('sending')
-        const productUrl = `${window.location.origin}/bar/${bar.id}`;
-        const message = `
-                Assalam-o-Alaikum!      
-                I would like to inquire about the following bar:
-                ${bar.name}
-                ${productUrl}
-                Please share the details. Thank you!
-            `
-
-        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-        window.open(url, '_blank')
-
-    };
 
     return (
         <div className="product-info">
@@ -44,9 +27,9 @@ export default function BarInfo({ bar, preview = false }) {
                 </span>
             </div>
 
-            <div className="product-price">
+            {/* <div className="product-price">
                 <a href="">Calculate price</a>
-            </div>
+            </div> */}
 
             <div className="metal-details">
                 <h2>Bar Details</h2>
@@ -106,7 +89,7 @@ export default function BarInfo({ bar, preview = false }) {
                     <button
                         className="action-btn whatsapp"
                         disabled={preview}
-                        onClick={handleWhatsAppCheckout}
+                        onClick={()=>handleWhatsAppCheckout(bar, false)}
                     >
                         Ask On Whatsapp
                     </button>

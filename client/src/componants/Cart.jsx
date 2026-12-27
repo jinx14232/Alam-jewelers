@@ -4,32 +4,7 @@ import { titleCase } from "../Utility"
 function Cart(props) {
 
     const navigate = useNavigate()
-    const whatsappNumber = "923333867934"
-
-    const generateWhatsAppMessage = () => {
-
-        const items = props.cartItems.map((item, index) => {
-
-            if (item.gender)
-                return `${index + 1}. ${item.name} . ${item.code}
-        Collection: ${item.gender} Category: ${item.category} 
-        url: ${window.location.origin}/product/${item.id} 
-            `
-            else
-                return `${index + 1}. ${item.name} . ${item.code}
-        url: ${window.location.origin}/bar/${item.id}     `
-        }).join('\n');
-
-        const message = `Assalam-o-Alaikum! 
-I would like to inquire about the following products:
-${items}
-Please provide further details about availability and ordering.
-Thank you!
-Alam Jewelers`
-
-        return encodeURIComponent(message)
-    }
-
+    
     return (
 
         <section className="cart-drawer">
@@ -65,7 +40,6 @@ Alam Jewelers`
                                 <div className="meta">{i.gender} . {i.category}</div>
                             }
 
-
                             <button className="remove-item" onClick={(e) => { e.stopPropagation(); props.removeItem(i.code) }}>Remove</button>
                         </div>
                     </div>
@@ -77,13 +51,7 @@ Alam Jewelers`
             {props.cartItems.length > 0 && (
 
                 <footer>
-                    <button className="btn whatsapp" onClick={
-                        () => {
-                            const message = generateWhatsAppMessage()
-                            const url = `https://wa.me/${whatsappNumber}?text=${message}`;
-                            window.open(url, '_blank');
-                        }
-                    }>
+                    <button className="btn whatsapp" onClick={props.handleCartCheckout}>
                         Ask on WhatsApp
                     </button>
                     <p>No payment is taken here. We will reply with availability and price.</p>
