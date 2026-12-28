@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt'
-import db from './db.js'
-import 'dotenv/config'
+import { env } from '../config/env'
 
 const seedAdmin = async () => {
-    const phone = '03209799489'
-    const password = process.env.ADMIN_PASSWORD
+    const phone = env.admin.phone
+    const password = env.admin.password
+    const name = env.admin.name
 
     if (!password)
         throw new Error('ADMIN_PASSWORD is missing')
@@ -13,9 +13,9 @@ const seedAdmin = async () => {
     try {
         const hashedPassword = await bcrypt.hash(password, 12)
         db.prepare(`
-            INSERT INTO admin (phone, password)
-            VALUES (?, ?)
-        `).run(phone, hashedPassword)
+            INSERT INTO admin (phone, password, name)
+            VALUES (?, ?, ?)
+        `).run(phone, hashedPassword, name)
         console.log('Admin created!')
         db.exec('COMMIT')
     } catch (e) {

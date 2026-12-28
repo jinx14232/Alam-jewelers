@@ -5,6 +5,7 @@ import { authMiddleware } from "../../middleware/authMiddleware.js"
 import authRoutes from '../auth/authRoutes.js'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken';
+import { env } from "../../config/env.js"
 
 const rounter = express.Router()
 
@@ -31,17 +32,16 @@ rounter.post('/login', async (req, res) => {
 
         const token = jwt.sign(
             { id: admin.id, name: admin.name },
-            process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN || '2h' }
+            env.jwt.secret,
+            { expiresIn: env.jwt.expires_in }
         )
 
         res.cookie('adminToken', token, {
             httpOnly: true,
-            secure: true,
-            sameSite: 'none',
+            secure: env.isProduction,
+            sameSite: 'lax',
             maxAge: 2 * 60 * 60 * 1000
         })
-
         return successResponse(res, 'Login successful', { id: admin.id, name: admin.name }, 200)
 
     } catch (error) {
@@ -53,7 +53,7 @@ rounter.post('/login', async (req, res) => {
 rounter.post('/logout', (req, res) => {
     res.clearCookie('adminToken', {
         httpOnly: true,
-        secure: true,
+        secure: env.isProduction,
         sameSite: 'lax'
     });
 

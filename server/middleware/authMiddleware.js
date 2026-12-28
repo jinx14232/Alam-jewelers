@@ -2,6 +2,7 @@
 import jwt from 'jsonwebtoken';
 import { errorResponse } from '../utils/response.js'
 import db from '../database/db.js';
+import { env } from '../config/env.js';
 
 export function authMiddleware(req, res, next) {
     try {
@@ -13,7 +14,7 @@ export function authMiddleware(req, res, next) {
 
         const decoded = jwt.verify(
             token,
-            process.env.JWT_SECRET
+            env.jwt.secret
         )
 
         const admin = db.prepare(

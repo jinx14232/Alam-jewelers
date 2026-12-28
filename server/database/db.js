@@ -1,13 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import { env } from '../config/env.js';
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
-const dbPath = path.join(__dirname, 'products.db')
-
-const db = new DatabaseSync(dbPath)
+const db = new DatabaseSync(env.database.path);
 
 db.exec(`
 

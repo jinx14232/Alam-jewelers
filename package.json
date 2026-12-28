@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "react-router-dom": "^7.18.8",
     "sweetalert2": "^11.26.28",
     "yet-another-react-lightbox": "^3.33.2"
   }
