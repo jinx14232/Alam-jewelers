@@ -39,7 +39,7 @@ rounter.post('/login', async (req, res) => {
         res.cookie('adminToken', token, {
             httpOnly: true,
             secure: env.isProduction,
-            sameSite: 'lax',
+            sameSite: env.isProduction ? 'none' : 'lax',
             maxAge: 2 * 60 * 60 * 1000
         })
         return successResponse(res, 'Login successful', { id: admin.id, name: admin.name }, 200)
@@ -54,7 +54,7 @@ rounter.post('/logout', (req, res) => {
     res.clearCookie('adminToken', {
         httpOnly: true,
         secure: env.isProduction,
-        sameSite: 'lax'
+        sameSite: env.isProduction ? 'none' : 'lax'
     });
 
     return successResponse(res, 'Logged out successfully', null, 200)

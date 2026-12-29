@@ -1,4 +1,5 @@
 import { useOutletContext } from 'react-router-dom'
+import { displayAvailabilityText } from './untilities';
 
 export default function ProductInfo({ product, preview = false }) {
 
@@ -28,9 +29,9 @@ export default function ProductInfo({ product, preview = false }) {
                 </span>
             </div>
 
-            {/* <div className="product-price">
-                <a href="">Calculate price</a>
-            </div> */}
+            <div className="product-availability">
+                {displayAvailabilityText[product.availability]}
+            </div>
 
             <div className="product-description">
                 <h2>Description</h2>
@@ -113,7 +114,7 @@ export default function ProductInfo({ product, preview = false }) {
                     <button
                         className="action-btn whatsapp"
                         disabled={preview}
-                        onClick={()=> handleWhatsAppCheckout(product, true)}
+                        onClick={() => handleWhatsAppCheckout(product, true)}
                     >
                         Ask On Whatsapp
                     </button>

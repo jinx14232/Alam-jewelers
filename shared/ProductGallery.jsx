@@ -114,12 +114,9 @@ export default function ProductGallery({ images = [], videoUrl = '', preview = f
         return (
             <div className="product-gallery">
 
-                <div className="gallery-primary">
+                <div className="gallery-primary gallery-primary-preview">
 
-                    <button
-                        type="button"
-
-                    >
+                    <div>
                         <img
                             src={images[0]?.image_url}
                             alt="Product"
@@ -127,7 +124,7 @@ export default function ProductGallery({ images = [], videoUrl = '', preview = f
                         <span className="gallery-zoom-hint">
                             Click to inspect
                         </span>
-                    </button>
+                    </div>
 
                 </div>
 

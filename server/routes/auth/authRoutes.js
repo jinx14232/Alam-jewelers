@@ -139,7 +139,8 @@ router.post('/addproduct', upload.fields([
         gender,
         category_id,
         metalInfo,
-        stoneInfo
+        stoneInfo,
+        availability
     } = req.body
 
     const metals = JSON.parse(metalInfo);
@@ -155,7 +156,7 @@ router.post('/addproduct', upload.fields([
             await uploadMedia(req.files.video[0], 'video') :
             null
 
-        const productId = insertProduct({ name, code, description, gender, category_id }, metals, imagesData, videoData, stones)
+        const productId = insertProduct({ name, code, description, gender, category_id, availability }, metals, imagesData, videoData, stones)
 
         return successResponse(
             res,
@@ -182,7 +183,8 @@ router.post('/addbar', upload.array('image', 1), async (req, res) => {
         brand,
         fineness,
         code,
-        karat
+        karat,
+        availability
     } = req.body
 
     const name = weight + ' ' + weight_unit + ' ' + brand + ' ' + metal + ' bar'
@@ -195,9 +197,9 @@ router.post('/addbar', upload.array('image', 1), async (req, res) => {
         )
 
         const barId = db.prepare(`
-            INSERT INTO bars(name, metal, weight, weight_unit, brand, fineness, karat, bar_code, image_url, public_id) VALUES 
-            (?,?,?,?,?,?,?,?,?, ?)
-        `).run(name, metal, weight, weight_unit, brand, fineness, karat, code, imageData[0].url, imageData[0].public_id)
+            INSERT INTO bars(name, metal, weight, weight_unit, brand, fineness, karat, bar_code, image_url, public_id, availability) VALUES 
+            (?,?,?,?,?,?,?,?,?,?,?)
+        `).run(name, metal, weight, weight_unit, brand, fineness, karat, code, imageData[0].url, imageData[0].public_id, availability)
 
         db.exec('COMMIT')
 
@@ -746,6 +748,7 @@ function getFeatureItems() {
             p.gender AS audience,
             c.name AS category,
             p.is_featured AS isFeatured,
+            p.availability,
             created_at AS time,
 
         (SELECT GROUP_CONCAT(m.name, ', ')
@@ -784,6 +787,7 @@ function getFeatureItems() {
                 weight,
                 weight_unit AS unit,
                 created_at AS time,
+                availability,
                 is_featured AS isFeatured
             FROM bars
             WHERE is_featured = 1
@@ -810,6 +814,7 @@ function getInventoryProducts(limit) {
             p.gender AS audience,
             c.name AS category,
             is_featured AS isFeatured,
+            availability,
             created_at AS time,
 
         (SELECT GROUP_CONCAT(m.name, ', ')
@@ -858,6 +863,7 @@ function getInventoryBars(limit) {
                 weight,
                 weight_unit AS unit,
                 created_at AS time,
+                availability,
                 is_featured AS isFeatured
             FROM bars
             ORDER BY id DESC
@@ -878,11 +884,11 @@ function insertProduct(product, metals, imageData, videoData, stoneInfo) {
     try {
 
         const result = db.prepare(
-            `INSERT INTO products(name, product_code, description, category_id, gender, video_url, video_public_id) 
-        VALUES (?,?,?,?,?,?,?)
+            `INSERT INTO products(name, product_code, description, category_id, gender, video_url, video_public_id, availability) 
+        VALUES (?,?,?,?,?,?,?, ?)
         `
         ).run(
-            product.name, product.code, product.description, product.category_id, product.gender, videoData?.url || null, videoData?.public_id || null
+            product.name, product.code, product.description, product.category_id, product.gender, videoData?.url || null, videoData?.public_id || null, product.availability
         )
 
         const lastRowID = result.lastInsertRowid;

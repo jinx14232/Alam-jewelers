@@ -130,6 +130,31 @@ export default function BasicInfo({ form, setForm, categoriesGroup }) {
                             {form.description.length}/500
                         </small>
                     </div>
+                    <div className="form-field">
+                        <label className="jost" htmlFor="availability">
+                            Availability <span>*</span>
+                        </label>
+
+                        <select
+                            id="availability"
+                            name="availability"
+                            value={form.availability}
+                            onChange={handleBasicInfoChange}
+                            required
+                        >
+                            <option
+                                value='in_stock'
+                            >
+                                In Stock
+                            </option>
+                            <option
+                                value='made_to_order'
+                            >
+                                Made To Order
+                            </option>
+                        </select>
+                    </div>
+
                 </div>
             </section>
 

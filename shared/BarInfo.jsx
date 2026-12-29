@@ -1,4 +1,5 @@
 import { useOutletContext } from 'react-router-dom'
+import { displayAvailabilityText } from './untilities';
 
 export default function BarInfo({ bar, preview = false }) {
 
@@ -27,9 +28,9 @@ export default function BarInfo({ bar, preview = false }) {
                 </span>
             </div>
 
-            {/* <div className="product-price">
-                <a href="">Calculate price</a>
-            </div> */}
+            <div className="product-availability">
+                {displayAvailabilityText[bar.availability]}
+            </div>
 
             <div className="metal-details">
                 <h2>Bar Details</h2>
@@ -89,7 +90,7 @@ export default function BarInfo({ bar, preview = false }) {
                     <button
                         className="action-btn whatsapp"
                         disabled={preview}
-                        onClick={()=>handleWhatsAppCheckout(bar, false)}
+                        onClick={() => handleWhatsAppCheckout(bar, false)}
                     >
                         Ask On Whatsapp
                     </button>

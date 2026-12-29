@@ -385,21 +385,13 @@ a {
     display: inline;
 }
 
-.product-price {
-    background: var(--gold);
-    padding: 10px 15px;
+.product-availability {
+    background: var(--maroon);
+    padding: 5px 10px;
+    border-radius: 15px;
     width: 35%;
     text-align: center;
-    cursor: pointer;
-    transition: .3s ease;
-
-    a {
-        color: var(--card);
-    }
-}
-
-.product-price:hover {
-    background: var(--maroon);
+    color: var(--card);
 }
 
 .product-heading span {
@@ -511,7 +503,7 @@ a {
 }
 
 .action-btn:hover {
-    background: #500b16;
+    background: var(--maroon);
 }
 
 .product-actions p {

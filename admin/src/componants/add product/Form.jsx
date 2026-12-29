@@ -16,7 +16,6 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
     const previewRef = useRef(null)
 
     // ------forms-------
-
     const [selectedMetals, setSelectedMetals] = useState([])
 
     const [basicInfo, setBasicInfo] = useState({
@@ -25,6 +24,7 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
         description: '',
         gender: '',
         category_id: '',
+        availability: 'in_stock'
     })
 
     const [hasStones, setHasStones] = useState(false)
@@ -169,6 +169,7 @@ export default function ({ metals, loadingMetals, metalError, getMetals }) {
             description: '',
             gender: '',
             category_id: '',
+            availability: 'in_stock'
         })
         setHasStones(false)
         setStoneInfo([])

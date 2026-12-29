@@ -9,6 +9,19 @@ export const storeGenderText = {
     'Men': 'men',
     'New Born': 'newBorn'
 }
+
+export const displayAvailabilityText = {
+    'in_stock': 'In Stock',
+    'made_to_order': 'Made To Order',
+    'out_of_stock': 'Out Of Stock!'
+}
+
+export const storeAvailabilityText = {
+    'In Stock': 'in_stock',
+    'Made To Order': 'made_to_order',
+    'Out Of Stock!': 'out_of_stock'
+}
+
 export const formatPKR = (price) =>
     new Intl.NumberFormat('en-PK', {
         style: 'currency',

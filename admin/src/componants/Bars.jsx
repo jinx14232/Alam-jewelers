@@ -32,7 +32,8 @@ export default function () {
         brand: 'ARY',
         fineness: '9000.9',
         code: '',
-        karat: selectedMetal == 'gold' ? 24 : 0
+        karat: selectedMetal == 'gold' ? 24 : 0,
+        availability: 'in_stock'
     })
 
     function handleChange(e) {
@@ -50,7 +51,8 @@ export default function () {
             brand: 'ARY',
             fineness: '9000.9',
             code: '',
-            karat: selectedMetal == 'gold' ? 24 : 0
+            karat: selectedMetal == 'gold' ? 24 : 0,
+            availability: 'in_stock'
         })
         setSelectedMetal('gold')
         setImages([])
@@ -226,6 +228,23 @@ export default function () {
                             </select>
 
                         </div>
+                        <div className="form-field">
+
+                            <label htmlFor="availability">
+                                Availability <span className="required">*</span>
+                            </label>
+                            <select
+                                id="availability"
+                                name="availability"
+                                value={form.availability}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="in_stock">In Stoke</option>
+                                <option value="out_of_stock">Out Of Stock</option>
+                            </select>
+
+                        </div>
 
                     </section>
 
@@ -251,7 +270,6 @@ export default function () {
                             images={previewImages}
                         />
                     }
-
 
                 </form>
             </div>

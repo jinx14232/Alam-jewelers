@@ -482,12 +482,24 @@ button {
     padding: 10px;
     transition: box-shadow .2s;
     border-radius: 5px;
+    position: relative;
 
     img {
         width: 100%;
         aspect-ratio: 1/1;
         object-fit: cover;
         display: block
+    }
+
+    .availability {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        color: var(--card);
+        padding: 3px 7px;
+        background-color: rgba(0, 0, 0, 0.6);
+        border-radius: 15px;
+        display: none;
     }
 
     .data {
@@ -519,6 +531,16 @@ button {
 
     .data>.meta {
         color: var(--mute);
+    }
+
+    .availability {
+        display: block;
+    }
+}
+
+@media (hover: none) {
+    .availability {
+        display: block;
     }
 }
 

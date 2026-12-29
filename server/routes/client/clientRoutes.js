@@ -45,6 +45,7 @@ router.get('/barCard', (req, res) => {
             metal,
             brand,
             weight,
+            availability,
             weight_unit as unit
         FROM bars
         `).all()
@@ -74,6 +75,7 @@ router.get('/productCard', (req, res) => {
                 p.name,
                 p.gender,
                 p.category_id,
+                p.availability,
                 c.name as category,
                 (
                     SELECT pi.image_url
@@ -194,6 +196,7 @@ router.get('/product/:id', (req, res) => {
                 p.description,
                 p.gender,
                 p.video_url,
+                availability,
                 p.product_code AS code,
                 c.name AS category
             FROM products p
@@ -296,7 +299,7 @@ router.get('/bar/:id', (req, res) => {
         const bar = db.prepare(`
             SELECT 
                 id, name, metal, weight,
-                weight_unit, brand, fineness,
+                weight_unit, brand, fineness, availability,
                 karat, bar_code AS code, image_url
             FROM bars
             WHERE id = ?
@@ -336,6 +339,7 @@ function getDetailCardProducts(limit) {
             p.name,
             p.gender AS audience,
             c.name AS category,
+            p.availability,
             created_at AS time,
 
         (SELECT GROUP_CONCAT(m.name, ', ')
@@ -378,6 +382,7 @@ function getDetailCardBars(limit) {
                 id,
                 name,
                 image_url,
+                availability,
                 metal,
                 brand
             FROM bars
@@ -400,6 +405,7 @@ function getFeatureBars() {
                 name,
                 image_url,
                 metal,
+                availability,
                 brand
             FROM bars
             WHERE is_featured = 1
@@ -422,6 +428,7 @@ function getFeatureProducts() {
             p.id,
             p.name,
             p.gender AS audience,
+            availability,
             c.name AS category,
             created_at AS time,
 
