@@ -695,6 +695,16 @@ html {
     border-radius: 5px;
     position: relative;
 
+    .availability {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 5px 10px;
+        border-radius: 15px;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: var(--card);
+    }
+
     img {
         width: 100%;
         aspect-ratio: 1/1;
@@ -723,22 +733,6 @@ html {
 
 }
 
-/* .card:hover {
-    box-shadow: 0 6px 18px rgba(39, 3, 9, 0.527);
-    background: var(--card);
-
-    .data>h3 {
-        color: var(--ink);
-    }
-
-    .data>.meta {
-        color: var(--muted);
-    }
-
-    .product-action {
-        opacity: 1;
-    }
-} */
 
 .product-action {
     background: none;
@@ -752,12 +746,22 @@ html {
 }
 
 .delete {
-    bottom: 35px;
+    bottom: 30px;
     right: 10px;
 }
 
 .featured {
     bottom: 10px;
+    right: 10px;
+}
+
+.availability-status {
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: right;
+    outline: none;
+    border: none;
+    bottom: 50px;
     right: 10px;
 }
 

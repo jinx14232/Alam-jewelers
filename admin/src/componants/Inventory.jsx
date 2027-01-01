@@ -7,7 +7,7 @@ import { apiFetch } from '../../../shared/api'
 import { toast, confirmAction } from '../../../shared/notify'
 import { EmptyState, ErrorState } from '../../../shared/StateMessages.jsx';
 
-function Inventory({ products, bars, invError, refresh, loadingItems, setInvTracker, onFeature, setFeatureItems }) {
+function Inventory({ products, bars, invError, refresh, loadingItems, setInvTracker, onFeature, setFeatureItems, handleAvailability }) {
 
     const [activeTab, setActiveTab] = useState('products');
     const items = activeTab === 'products' ? products : bars;
@@ -105,6 +105,9 @@ function Inventory({ products, bars, invError, refresh, loadingItems, setInvTrac
                                                         isProduct={activeTab == 'products'}
                                                         handleDelete={handleDelete}
                                                         handleFeature={onFeature}
+                                                        onAvailabilityChange={(value) =>
+                                                            handleAvailability(item.id, value, activeTab == 'products')
+                                                        }
                                                     />
                                                 ))
                                             }

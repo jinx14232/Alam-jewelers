@@ -8,18 +8,19 @@ import Featured from "./Featured"
 import { useState } from "react"
 import { toast } from '../../../shared/notify'
 
-
 export default function () {
 
     const [loadingInv, setLoadingInv] = react.useState(true)
     const [loadingFeat, setLoadingFeat] = react.useState(true)
-    const [featuring, setFeaturing] = useState(false)
+    // for featureing and availability
+    const [updating, setUpdating] = useState(false)
 
     const [featureError, setFeatureError] = useState(null)
     const [invError, setInvError] = useState(null)
 
     const [products, setProducts] = react.useState([])
     const [bars, setBras] = react.useState([])
+
     const [ftProducts, setFtProducts] = react.useState([])
     const [ftBars, setFtBras] = react.useState([])
 
@@ -33,13 +34,12 @@ export default function () {
         getFeat()
     }, [])
 
-
     async function handleFeature(item, isProduct) {
 
         item = { ...item, isFeatured: !item.isFeatured }
 
         try {
-            setFeaturing(true)
+            setUpdating(true)
             const result = await apiFetch(isProduct ? `/admin/auth/updateFeatureProduct` : `/admin/auth/updateFeatureBar`, {
                 method: 'PATCH',
                 headers: {
@@ -64,7 +64,7 @@ export default function () {
             toast(error.message, 'warning')
 
         } finally {
-            setFeaturing(false)
+            setUpdating(false)
         }
     }
 
@@ -116,9 +116,80 @@ export default function () {
             )
     }
 
+    async function handleAvailability(id, value, isProduct) {
+
+        try {
+            setUpdating(true)
+            const result = await apiFetch(`/admin/auth/${isProduct ? 'productAvailability' : 'barAvailability'}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    id,
+                    status: value
+                }),
+                credentials: 'include'
+            })
+
+            if (result.success) {
+                toast(result.message)
+                next()
+            }
+            else toast(result.message, 'warning')
+
+        } catch (error) {
+
+            console.log(error)
+            toast(error.message, 'warning')
+
+        } finally {
+            setUpdating(false)
+        }
+
+        function next() {
+            if (isProduct) {
+
+                setProducts(prev => (
+                    prev.map(item =>
+                        item.id === id
+                            ? { ...item, availability: value }
+                            : item
+                    )
+                ))
+
+                setFtProducts(prev => (
+                    prev.map(item =>
+                        item.id === id
+                            ? { ...item, availability: value }
+                            : item
+                    )
+                ))
+
+            }
+            else {
+                setBras(prev => (
+                    prev.map(item =>
+                        item.id === id
+                            ? { ...item, availability: value }
+                            : item
+                    )
+                ))
+
+                setFtBras(prev => (
+                    prev.map(item =>
+                        item.id === id
+                            ? { ...item, availability: value }
+                            : item
+                    )
+                ))
+            }
+        }
+
+    }
     return (
         <>
-            {featuring && <Loader variant="screen" message="Updating Status.." />}
+            {updating && <Loader variant="screen" message="Updating Status.." />}
 
             <div className="admin-page">
 
@@ -147,6 +218,7 @@ export default function () {
                     setInvTracker={setInvTracker}
                     onFeature={handleFeature}
                     setFeatureItems={setFeatureItems}
+                    handleAvailability={(id, value, isProduct) => handleAvailability(id, value, isProduct)}
                 />
 
             </div>

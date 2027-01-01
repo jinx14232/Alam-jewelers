@@ -240,7 +240,7 @@ export default function () {
                                 onChange={handleChange}
                                 required
                             >
-                                <option value="in_stock">In Stoke</option>
+                                <option value="in_stock">In Stock</option>
                                 <option value="out_of_stock">Out Of Stock</option>
                             </select>
 

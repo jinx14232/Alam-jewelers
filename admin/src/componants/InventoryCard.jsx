@@ -1,15 +1,23 @@
-import { formatDate } from "../../../shared/untilities";
+import { formatDate, displayAvailabilityText } from "../../../shared/untilities";
+import { useState } from "react";
 
+export default function InventoryCard({ item, isProduct, handleDelete, handleFeature, onAvailabilityChange, inFeature = false }) {
+    const [availStatus, setAvailStatus] = useState('')
 
-export default function InventoryCard({ item, isProduct, handleDelete, handleFeature, inFeature = false }) {
-
-
+    function handleAvailability(e) {
+        const value = e.target.value
+        if (value && value != availStatus) {
+            onAvailabilityChange(value)
+        }
+        setAvailStatus('')
+    }
     return (
         <>
             <div>
                 <div className="card">
 
                     <img src={item.image_url} className='cover' />
+                    <div className="availability">{displayAvailabilityText[item.availability]}</div>
 
                     <div className="data">
                         <h3
@@ -50,7 +58,23 @@ export default function InventoryCard({ item, isProduct, handleDelete, handleFea
                     >
                         {item.isFeatured ? 'Unmark Featured' : 'Mark Featured'}
                     </button>
-                    {!inFeature && <button className="product-action delete" onClick={() => handleDelete(item, isProduct)}>Delete</button>}
+                    {!inFeature &&
+                        (
+                            <>
+                                <button className="product-action delete" onClick={() => handleDelete(item, isProduct)}>Delete</button>
+
+                                <select onChange={handleAvailability} value={availStatus} className="product-action availability-status">
+                                    <option value="">Availability</option>
+                                    <option value="in_stock">In Stock</option>
+                                    {isProduct ?
+                                        <option value="made_to_order">Made To Order</option>
+                                        :
+                                        <option value="out_of_stock">Out Of Stock</option>
+                                    }
+                                </select>
+                            </>
+                        )
+                    }
 
                 </div>
                 <p className='time'>{formatDate(item.time)}</p>

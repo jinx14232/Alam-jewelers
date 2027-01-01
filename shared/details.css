@@ -386,7 +386,7 @@ a {
 }
 
 .product-availability {
-    background: var(--maroon);
+    background: rgba(201, 134, 134, 0.801);
     padding: 5px 10px;
     border-radius: 15px;
     width: 35%;

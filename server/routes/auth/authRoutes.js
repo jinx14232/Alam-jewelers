@@ -322,6 +322,75 @@ router.get('/allBars', (_, res) => {
         )
     }
 })
+router.patch('/barAvailability', (req, res) => {
+
+    const { id, status } = req.body
+
+    db.exec('BEGIN TRANSACTION')
+    try {
+
+        const result = db.prepare(`
+            UPDATE bars
+            SET availability = ?
+            WHERE id = ?
+        `).run(status, id)
+
+        if (result.changes == 0) {
+            throw new Error('Could not change availability status, result.changes is 0')
+        }
+        else {
+            db.exec('COMMIT')
+            return successResponse(
+                res,
+                'Updated availability status successfully',
+            )
+        }
+
+    } catch (error) {
+        db.exec('ROLLBACK')
+        console.log('availability update error ', error)
+        return errorResponse(
+            res,
+            'Could not change availability status'
+        )
+
+    }
+})
+router.patch('/productAvailability', (req, res) => {
+
+    const { id, status } = req.body
+
+    db.exec('BEGIN TRANSACTION')
+    try {
+
+        const result = db.prepare(`
+            UPDATE products
+            SET availability = ?
+            WHERE id = ?
+        `).run(status, id)
+
+        if (result.changes == 0) {
+            throw new Error('Could not change availability status, result.changes is 0')
+        }
+        else {
+            db.exec('COMMIT')
+            return successResponse(
+                res,
+                'Updated availability status successfully',
+            )
+        }
+
+    } catch (error) {
+        db.exec('ROLLBACK')
+        console.log('availability update error ', error)
+        return errorResponse(
+            res,
+            'Could not change availability status'
+        )
+
+    }
+})
+
 
 router.patch('/updateFeatureProduct', (req, res) => {
 
